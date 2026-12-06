@@ -1,0 +1,6 @@
+{
+  "name": "Gloria Finance",
+  "description": "Plataforma de gestión financiera y administrativa para iglesias: miembros, contribuciones, cuentas, compras, patrimonio y programación ministerial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

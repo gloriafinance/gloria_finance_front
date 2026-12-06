@@ -1,64 +1,45 @@
-name: Deploy Flutter Web to Firebase Hosting
+name: Deploy Web to Firebase Hosting
 
 on:
   push:
     branches:
-      - main  # Cambia 'main' por la rama que deseas monitorear
+      - main
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     env:
-      FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
-      FIREBASE_WEB_AUTH_DOMAIN: ${{ secrets.FIREBASE_WEB_AUTH_DOMAIN }}
-      FIREBASE_WEB_PROJECT_ID: ${{ secrets.FIREBASE_WEB_PROJECT_ID }}
-      FIREBASE_WEB_STORAGE_BUCKET: ${{ secrets.FIREBASE_WEB_STORAGE_BUCKET }}
-      FIREBASE_WEB_MESSAGING_SENDER_ID: ${{ secrets.FIREBASE_WEB_MESSAGING_SENDER_ID }}
-      FIREBASE_WEB_APP_ID: ${{ secrets.FIREBASE_WEB_APP_ID }}
-      FIREBASE_WEB_MEASUREMENT_ID: ${{ secrets.FIREBASE_WEB_MEASUREMENT_ID }}
+      GLORIA_API_BASE_URL: ${{ secrets.GLORIA_API_BASE_URL || 'https://api.gloriafinance.com.br' }}
+      GLORIA_PUBLIC_APP_URL: ${{ secrets.GLORIA_PUBLIC_APP_URL || 'https://app.gloriafinance.com.br' }}
 
     steps:
-      # 1. Checkout el código del repositorio
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
-      # 2. Instalar Flutter
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          flutter-version: '3.47.2'
-          cache: true
-      - name: Cache Flutter dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.pub-cache
-          key: ${{ runner.os }}-pub-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-pub-
+          bun-version: latest
 
-      # 3. Instalar dependencias
       - name: Install dependencies
-        run: flutter pub get
+        run: bun install --frozen-lockfile
 
-      # 4. Construir el proyecto para web
-      - name: Build Flutter Web
-        run: >
-          flutter build web -t lib/main_erp.dart --release
-          --dart-define=FIREBASE_WEB_API_KEY=$FIREBASE_WEB_API_KEY
-          --dart-define=FIREBASE_WEB_AUTH_DOMAIN=$FIREBASE_WEB_AUTH_DOMAIN
-          --dart-define=FIREBASE_WEB_PROJECT_ID=$FIREBASE_WEB_PROJECT_ID
-          --dart-define=FIREBASE_WEB_STORAGE_BUCKET=$FIREBASE_WEB_STORAGE_BUCKET
-          --dart-define=FIREBASE_WEB_MESSAGING_SENDER_ID=$FIREBASE_WEB_MESSAGING_SENDER_ID
-          --dart-define=FIREBASE_WEB_APP_ID=$FIREBASE_WEB_APP_ID
-          --dart-define=FIREBASE_WEB_MEASUREMENT_ID=$FIREBASE_WEB_MEASUREMENT_ID
+      # Vite lee .env.production en `bun run build`; escribirlo evita depender
+      # de que los secretos estén exportados en el paso del build.
+      - name: Write production env
+        run: |
+          cat > .env.production <<EOF
+          GLORIA_API_BASE_URL=$GLORIA_API_BASE_URL
+          GLORIA_PUBLIC_APP_URL=$GLORIA_PUBLIC_APP_URL
+          EOF
 
+      - name: Build
+        run: bun run build
 
-      # 5. Instalar Firebase CLI
       - name: Install Firebase CLI
         run: npm install -g firebase-tools
 
-      # 6. Desplegar en Firebase Hosting
       - name: Deploy to Firebase Hosting
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN_PROD }}

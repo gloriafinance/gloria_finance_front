@@ -1,119 +1,52 @@
-# Guía de Desarrollo para Agentes IA
+# Instrucciones para Agentes — Gloria Finance ERP
 
-## Referencia de Arquitectura
-
-- Antes de implementar o refactorizar frontend, revisa `ARCHITECTURE.md`.
-- Las reglas de arquitectura, tamaño de archivos, separación de responsabilidades, contratos estrictos y estructura por feature definidas allí son obligatorias.
-
-## Reglas Fundamentales
-
-### Política de Cambios (Obligatoria)
-
-- `No backward-compat shims`: está prohibido agregar compatibilidad temporal (alias de endpoints, campos duplicados, fallbacks silenciosos, feature flags de transición) salvo petición explícita del usuario en ese ticket.
-- `Fix at source`: corregir siempre en la fuente de verdad (contrato/API/modelo) y actualizar todos los consumidores en el mismo cambio.
-- `Schema changes`: si hay cambio estructural de datos, hacer migration/backfill formal (idempotente) y retirar la estructura anterior; no mantener ambas.
-- `No hidden transitions`: si una transición es inevitable, debe estar aprobada explícitamente, con fecha de retiro y tareas de limpieza definidas.
-
-### 1. **SIEMPRE Revisar Código Existente Antes de Crear Nuevo**
-
-Antes de crear cualquier componente nuevo (filtros, tablas, formularios, etc.), **SIEMPRE** debes:
-
-1. **Buscar componentes similares existentes** en el proyecto
-2. **Visualizar y estudiar** cómo están implementados
-3. **Copiar el patrón y estilo** exactamente
-4. **NO inventar** nuevos estilos o estructuras
-
-#### Ejemplo: Creando Filtros
-
-❌ **INCORRECTO**: Crear filtros con Container, boxShadow, y tu propio estilo
-```dart
-Container(
-  padding: const EdgeInsets.all(16),
-  decoration: BoxDecoration(
-    boxShadow: [...], // ❌ NO INVENTAR ESTILOS
-  ),
-  child: Column(...)
-)
-```
-
-✅ **CORRECTO**: Revisar primero los filtros existentes
-```bash
-# 1. Buscar filtros existentes
-lib/features/erp/contributions/pages/contributions_list/widgets/contribution_filters.dart
-lib/features/erp/patrimony/pages/list/widgets/patrimony_assets_filters.dart
-
-# 2. Ver cómo están implementados
-# 3. Copiar el patrón exacto
-```
-
-```dart
-// Patrón correcto encontrado en filtros existentes
-Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    Row(
-      children: [
-        Expanded(child: _searchInput()),
-        Expanded(child: _statusDropdown()),
-      ],
-    ),
-  ],
-)
-```
-
-### 2. Componentes que SIEMPRE Debes Revisar
-
-Cuando crees:
-- **Filtros** → Revisar `contribution_filters.dart`, `patrimony_assets_filters.dart`
-- **Tablas** → Revisar `contribution_table.dart`, `patrimony_assets_table.dart`
-- **Listados** → Revisar `contributions_list_screen.dart`, `patrimony_assets_list_screen.dart`
-- **Formularios** → Revisar formularios existentes en la misma sección
-- **Modales** → Revisar modales existentes
-
-### 3. Pasos Obligatorios Antes de Implementar
-
-1. **Buscar (find_by_name o grep_search)**: Componentes similares
-2. **Ver (view_file)**: Implementación completa de ≥2 ejemplos existentes
-3. **Identificar el patrón**: Estructura, estilos, widgets usados
-4. **Implementar igual**: Mismo patrón, ajustando solo lógica específica
-
-### 4. Widgets y Estilos Estándar del Proyecto
-
-#### Widgets Comunes
-- `Input` - Para inputs de texto
-- `Dropdown` - Para selectores
-- `ButtonActionTable` - Para botones de acción
-- `CustomTable` - Para tablas paginadas
-
-#### NO uses:
-- `Container` con `boxShadow` en filtros
-- Estilos inline personalizados
-- Widgets de Material UI directamente (usa los wrappers del proyecto)
-
-## Proceso de Desarrollo
-
-```
-1. Usuario pide nueva feature
-   ↓
-2. BUSCAR componentes similares
-   ↓
-3. VER implementación de ≥2 ejemplos
-   ↓
-4. COPIAR patrón exacto
-   ↓
-5. AJUSTAR solo la lógica específica
-   ↓
-6. Implementar
-```
-
-## Notas Importantes
-
-- La consistencia visual es CRÍTICA
-- No asumas cómo deben verse las cosas
-- Siempre hay un ejemplo existente que seguir
-- Si no estás seguro, PREGUNTA antes de crear
+Este documento contiene las reglas y directrices obligatorias para cualquier agente de inteligencia artificial o desarrollador que interactúe con el código de **Gloria Finance ERP**.
 
 ---
 
-**Fecha de creación**: 2025-12-24
-**Última actualización**: 2025-12-24
+## 1. Regla Mandatoria: Lectura y Uso de Skills
+
+Antes de proponer o ejecutar cualquier cambio en el código fuente (especialmente en frontend, UI, formularios, páginas o hooks de React), **ES OBLIGATORIO CARGAR, LEER Y APLICAR ESTRICTAMENTE LAS SIGUIENTES 2 SKILLS**:
+
+### 🎯 Skill 1: `frontend-design-system`
+- **Ubicación:** [`.agents/skills/frontend-design-system/SKILL.md`](.agents/skills/frontend-design-system/SKILL.md)
+- **Documentos de soporte obligatorios:**
+  - [`docs/design-system.md`](docs/design-system.md) (Tokens de marca, catálogo de primitivas y ejemplos).
+  - [`docs/frontend_guide.md`](docs/frontend_guide.md) (Arquitectura de pantalla, contrato de API, paginación y listados).
+- **Mandatos clave de UI/UX:**
+  1. **Cero etiquetas nativas sueltas:** Queda terminantemente prohibido usar `<button>`, `<input>`, `<select>`, `<textarea>` o `<span>` con clases de Tailwind inventadas o ad-hoc. **Todo debe consumir las primitivas de `src/components/ui/`** (`<Button>`, `<Badge>`, `<FormField>`, `<Input>`, `<Select>`, `<Textarea>`, `<Checkbox>`, `<Switch>`, `<MoneyInput>`, `<SearchInput>`).
+  2. **Doble estándar de listados:**
+     - Vistas **financieras y contables** (`/records`, `/purchases`, `/commitments`): Usar **`DataTable`** (tablas de alta densidad, toolbar superior, paginador acoplado y números monoespaciados `font-mono tabular-nums`).
+     - Vistas **no financieras y de personas** (`/members`, `/patrimony`, `/schedule`): Usar **Grid de Cards** (`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4`) con avatares, pastillas de estado y botones compactos.
+  3. **Contrato de API y Paginación unificada:** Toda pantalla con listado paginado debe respetar el contrato de Gloria Finance API (`count`, `nextPag`, `results`) y utilizar el mismo componente de paginación que `/records` (`DataTable.Pagination` / `Pagination.tsx`) con indicador de rango (`Mostrando X a Y de N`), selector de filas por página (`10, 20, 50, 100`) y botones numéricos.
+  4. **Rigor Financiero Multimoneda:** Jamás sumar balances de cuentas con símbolos de divisas diferentes en un total consolidado (como *Disponibilidade Total*). Utilizar siempre `resolveCurrencySymbol()` e `isSameCurrency()` de `src/lib/formatters.ts`.
+  5. **Fechas para API:** Normalizar siempre los filtros de fecha a formato estricto `YYYY-MM-DD` mediante `formatToApiDate()` de `src/lib/formatters.ts`.
+  6. **Estados obligatorios:** Toda pantalla debe gestionar explícitamente los estados `loading` (skeletons/spinners), `empty` ([`EmptyState`](src/components/ui/EmptyState.tsx)), `error` y `success`.
+  7. **Patrón Único para Pies de Modales (`Modal.Footer`):** Todo modal debe finalizar invariablemente con `<Modal.Footer>` (con fondo contrastado `bg-slate-50/80 dark:bg-slate-800/40`, borde superior y padding `px-6 py-4`). Queda estrictamente prohibido meter botones de acción en `div` sueltos dentro del scroll de `Modal.Body`. Todos los botones en `Modal.Footer` deben usar unificadamente `size="md"` (`variant="outline"` para Cancelar/Cerrar, `variant="primary"` para Guardar/Confirmar). Si el formulario está encapsulado en un subcomponente, conectarlo usando `id="..."` y `<Button type="submit" form="...">`.
+
+---
+
+### ⚛️ Skill 2: `react-no-use-effect`
+- **Ubicación:** [`.agents/skills/react-no-use-effect/SKILL.md`](.agents/skills/react-no-use-effect/SKILL.md)
+- **Mandatos clave de React y Arquitectura:**
+  1. **Prohibido el uso directo de `useEffect`:** No utilizar `useEffect` en componentes o hooks para derivar estado, sincronizar variables o disparar peticiones de datos.
+  2. **Regla 1 (Estado Derivado Inline):** Si un valor se calcula a partir de props o de otro estado (filtros, totales, subtotales, agrupaciones), calcularlo inline o con `useMemo`. Jamás sincronizarlo con `useEffect(() => setX(calc(y)), [y])`.
+  3. **Regla 2 (Data Fetching con React Query):** Todo fetching y mutación contra la API debe usar **TanStack React Query** (`useQuery`, `useMutation`), beneficiándose del caché, reintentos y desduplicación.
+  4. **Regla 3 (Lógica en Event Handlers):** Si una acción ocurre por interacción del usuario (clic, submit, anulación), la lógica debe ejecutarse directamente en el event handler (`onClick`, `onSubmit`), no activando una bandera para que un efecto la procese.
+  5. **Regla 4 (Único Escape Hatch Autorizado):** Para sincronización legítima con sistemas externos del navegador en el montaje (ej. listeners de DOM o inicializaciones únicas), usar exclusivamente `useMountEffect` desde [`src/hooks/use-mount-effect.ts`](src/hooks/use-mount-effect.ts).
+  6. **Regla 5 (Reinicio con `key`):** Para reiniciar el estado local de un componente ante un cambio de entidad o ID, usar la prop `key` de React en el padre en lugar de coreografías de reseteo con dependencias.
+
+---
+
+## 2. Flujo de Trabajo Mandatorio Antes de Escribir Código
+
+Cuando el usuario solicite crear una nueva vista, modificar una pantalla o refactorizar un módulo:
+
+1. **Lectura previa:** Cargar y verificar las dos skills mencionadas arriba (`frontend-design-system` y `react-no-use-effect`).
+2. **Revisión del Design System:** Consultar [`docs/design-system.md`](docs/design-system.md) y [`docs/frontend_guide.md`](docs/frontend_guide.md) para identificar las primitivas aplicables de `src/components/ui/` o consultar la ruta interactiva `/ui-kit`.
+3. **Composición limpia:** Mantener las páginas (`src/pages/`) como orquestadores limpios de ruta y estado de React Query; delegar la presentación visual a componentes (`src/components/`).
+4. **Validación técnica obligatoria:** Antes de finalizar y entregar la respuesta, ejecutar:
+   ```bash
+   npx tsc --noEmit && npm run build
+   ```
+   **Criterio de éxito:** Cero errores de TypeScript y build en verde.

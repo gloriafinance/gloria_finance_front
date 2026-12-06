@@ -1,0 +1,486 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #462371;
+  --color-primary-dark: #321856;
+  --color-accent-green: #3bd501;
+  --color-accent-orange: #FF9E01;
+  /* Workspace canvas: tinted surface behind white cards so content area stands out */
+  --color-canvas: #f4f5f9;
+  --color-canvas-dark: #0a0e17;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 'Poppins', sans-serif;
+  --font-subtitle: 'Poppins', sans-serif;
+  --font-text: 'Poppins', sans-serif;
+}
+
+html, body, #root {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure all elements, buttons, inputs, selects strictly use Poppins font from Gloria Finance */
+*, ::before, ::after {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+input, button, select, textarea, optgroup {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Gloria Finance Typography Utility Classes */
+.font-gloria-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.font-gloria-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+}
+
+.font-gloria-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+
+/* ========================================================
+   Gloria Finance Dark Mode Elevation & Systematic Theming
+   ======================================================== */
+html.dark {
+  color-scheme: dark;
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+html.dark body {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+}
+
+/* Surfaces and Cards */
+.dark .bg-white {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/80 {
+  background-color: #0f172a;
+}
+
+.dark .bg-slate-100 {
+  background-color: #1e293b;
+  color: #cbd5e1;
+}
+
+/* Borders and Separators */
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-200\/80,
+.dark .border-slate-200\/90,
+.dark .border-slate-300 {
+  border-color: #1e293b;
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1e293b;
+}
+
+/* Typography Hierarchy in Dark Mode */
+.dark .text-slate-900 {
+  color: #ffffff;
+}
+
+.dark .text-slate-800 {
+  color: #f8fafc;
+}
+
+.dark .text-slate-700 {
+  color: #f1f5f9;
+}
+
+.dark .text-slate-600 {
+  color: #e2e8f0;
+}
+
+.dark .text-slate-500 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+.dark .text-slate-300 {
+  color: #cbd5e1;
+}
+
+/* Global Semantic Financial Colors in Dark Mode */
+.dark .text-emerald-500,
+.dark .text-emerald-600,
+.dark .text-emerald-700,
+.dark .text-emerald-800 {
+  color: #34d399 !important;
+}
+
+.dark .text-rose-500,
+.dark .text-rose-600,
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-red-500,
+.dark .text-red-600,
+.dark .text-red-700,
+.dark .text-red-800 {
+  color: #f87171 !important;
+}
+
+.dark .text-amber-500,
+.dark .text-amber-600,
+.dark .text-amber-700,
+.dark .text-amber-800 {
+  color: #FF9E01 !important;
+}
+
+.dark .text-purple-600,
+.dark .text-purple-700,
+.dark .text-purple-800,
+.dark .text-purple-900,
+.dark .text-\[\#462371\] {
+  color: #c084fc !important;
+}
+
+.dark .text-blue-500,
+.dark .text-blue-600,
+.dark .text-blue-700,
+.dark .text-blue-800 {
+  color: #60a5fa !important;
+}
+
+/* Inputs, Textareas, and Selects */
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+.dark select,
+.dark textarea {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #a855f7;
+  background-color: #111827;
+}
+
+/* Interactive Hover States */
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/70:hover,
+.dark .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+
+/* ========================================================
+   Table & Row Hover Dark Mode Precision Rules
+   ======================================================== */
+.dark table {
+  color: #f1f5f9;
+}
+
+.dark thead {
+  background-color: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+.dark thead th {
+  background-color: #0f172a !important;
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid #334155 !important;
+}
+
+.dark tbody tr {
+  background-color: transparent;
+  color: #f1f5f9;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dark tbody tr td {
+  color: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Master hover rule for ALL table rows in dark mode */
+.dark tbody tr:hover,
+.dark table tr:hover,
+.dark tr[class*="hover:bg-"]:hover,
+.dark tbody tr[class*="hover:bg-"]:hover,
+.dark tr[class*="hover:"]:hover,
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/30:hover,
+.dark .hover\:bg-slate-50\/40:hover,
+.dark .hover\:bg-slate-50\/50:hover,
+.dark .hover\:bg-slate-50\/60:hover,
+.dark .hover\:bg-slate-50\/70:hover,
+.dark .hover\:bg-slate-50\/80:hover,
+.dark .hover\:bg-slate-50\/90:hover,
+.dark .hover\:bg-purple-50\/30:hover,
+.dark .hover\:bg-purple-50\/40:hover,
+.dark .hover\:bg-purple-50\/50:hover,
+.dark .hover\:bg-purple-50\/70:hover {
+  background-color: #1e293b !important; /* solid deep slate-800 elevation */
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), inset 0 -1px 0 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Base text hierarchy inside hovered rows */
+.dark tbody tr:hover td {
+  color: #f8fafc;
+}
+
+.dark tbody tr:hover .text-slate-900,
+.dark tr:hover .text-slate-900 {
+  color: #ffffff !important;
+}
+
+.dark tbody tr:hover .text-slate-800,
+.dark tr:hover .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.dark tbody tr:hover .text-slate-700,
+.dark tr:hover .text-slate-700 {
+  color: #f1f5f9 !important;
+}
+
+.dark tbody tr:hover .text-slate-600,
+.dark tr:hover .text-slate-600 {
+  color: #e2e8f0 !important;
+}
+
+.dark tbody tr:hover .text-slate-500,
+.dark tr:hover .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+.dark tbody tr:hover .text-slate-400,
+.dark tr:hover .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Guarantee that financial indicator colors stay vibrant and distinct on hover */
+.dark tbody tr:hover .text-emerald-500,
+.dark tbody tr:hover .text-emerald-600,
+.dark tbody tr:hover .text-emerald-700,
+.dark tbody tr:hover .text-emerald-800,
+.dark tr:hover .text-emerald-500,
+.dark tr:hover .text-emerald-600,
+.dark tr:hover .text-emerald-700,
+.dark tr:hover .text-emerald-800,
+.dark tbody tr:hover td.text-emerald-600,
+.dark tbody tr:hover td.text-emerald-700,
+.dark tr:hover td.text-emerald-600,
+.dark tr:hover td.text-emerald-700 {
+  color: #34d399 !important;
+}
+
+.dark tbody tr:hover .text-rose-500,
+.dark tbody tr:hover .text-rose-600,
+.dark tbody tr:hover .text-rose-700,
+.dark tbody tr:hover .text-rose-800,
+.dark tbody tr:hover .text-red-500,
+.dark tbody tr:hover .text-red-600,
+.dark tbody tr:hover .text-red-700,
+.dark tbody tr:hover .text-red-800,
+.dark tr:hover .text-rose-500,
+.dark tr:hover .text-rose-600,
+.dark tr:hover .text-rose-700,
+.dark tr:hover .text-rose-800,
+.dark tr:hover .text-red-500,
+.dark tr:hover .text-red-600,
+.dark tr:hover .text-red-700,
+.dark tr:hover .text-red-800,
+.dark tbody tr:hover td.text-rose-600,
+.dark tbody tr:hover td.text-rose-700,
+.dark tbody tr:hover td.text-red-700,
+.dark tr:hover td.text-rose-600,
+.dark tr:hover td.text-rose-700,
+.dark tr:hover td.text-red-700 {
+  color: #f87171 !important;
+}
+
+.dark tbody tr:hover .text-amber-500,
+.dark tbody tr:hover .text-amber-600,
+.dark tbody tr:hover .text-amber-700,
+.dark tbody tr:hover .text-amber-800,
+.dark tr:hover .text-amber-500,
+.dark tr:hover .text-amber-600,
+.dark tr:hover .text-amber-700,
+.dark tr:hover .text-amber-800,
+.dark tbody tr:hover td.text-amber-600,
+.dark tbody tr:hover td.text-amber-700,
+.dark tr:hover td.text-amber-600,
+.dark tr:hover td.text-amber-700 {
+  color: #FF9E01 !important;
+}
+
+.dark tbody tr:hover .text-purple-600,
+.dark tbody tr:hover .text-purple-700,
+.dark tbody tr:hover .text-purple-800,
+.dark tbody tr:hover .text-purple-900,
+.dark tbody tr:hover .text-\[\#462371\],
+.dark tr:hover .text-purple-600,
+.dark tr:hover .text-purple-700,
+.dark tr:hover .text-purple-800,
+.dark tr:hover .text-purple-900,
+.dark tr:hover .text-\[\#462371\],
+.dark tbody tr:hover td.text-purple-700,
+.dark tbody tr:hover td.text-purple-900,
+.dark tr:hover td.text-purple-700,
+.dark tr:hover td.text-purple-900 {
+  color: #c084fc !important;
+}
+
+.dark tbody tr:hover .text-blue-500,
+.dark tbody tr:hover .text-blue-600,
+.dark tbody tr:hover .text-blue-700,
+.dark tr:hover .text-blue-500,
+.dark tr:hover .text-blue-600,
+.dark tr:hover .text-blue-700,
+.dark tbody tr:hover td.text-blue-600,
+.dark tr:hover td.text-blue-600 {
+  color: #60a5fa !important;
+}
+
+/* Status Badges in Dark Mode */
+.dark .bg-emerald-100,
+.dark .bg-emerald-50,
+.dark .bg-\[\#3bd501\]\/15 {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+.dark .bg-amber-100,
+.dark .bg-amber-50,
+.dark .bg-\[\#FF9E01\]\/20 {
+  background-color: rgba(255, 158, 1, 0.22) !important;
+  color: #FF9E01 !important;
+  border-color: rgba(255, 158, 1, 0.45) !important;
+}
+
+.dark .bg-rose-100,
+.dark .bg-rose-50,
+.dark .bg-red-100,
+.dark .bg-red-50 {
+  background-color: rgba(244, 63, 94, 0.22) !important;
+  color: #fda4af !important;
+  border-color: rgba(244, 63, 94, 0.45) !important;
+}
+
+.dark .bg-purple-100,
+.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.22) !important;
+  color: #d8b4fe !important;
+  border-color: rgba(168, 85, 247, 0.45) !important;
+}
+
+.dark .bg-blue-100,
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+
+/* Badges inside table rows */
+.dark td .bg-slate-100,
+.dark tr .bg-slate-100 {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #475569 !important;
+}
+
+/* Table Action Buttons: lift only neutral outlined buttons so they stay visible
+   on dark cards and on hovered rows, and never override semantic variants
+   (success/danger/warning keep their own colors). */
+.dark td button.border-slate-200,
+.dark tr button.border-slate-200 {
+  border-color: #475569 !important;
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark td button.border-slate-200:hover,
+.dark tr button.border-slate-200:hover {
+  background-color: #475569 !important;
+  border-color: #64748b !important;
+  color: #ffffff !important;
+}
+
+/* ========================================================
+   Dark Mode Button Legibility
+   Neutral outlined buttons must sit ABOVE both the card
+   surface (#111827) and the hovered row (#1e293b), otherwise
+   they visually disappear in dark mode.
+   ======================================================== */
+.dark button.bg-white {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
+.dark button.bg-white:hover {
+  background-color: #475569;
+}
+
+.dark button.border-slate-200,
+.dark button.border-slate-300 {
+  border-color: #475569;
+}
+
+.dark button.border-slate-200:hover,
+.dark button.border-slate-300:hover {
+  border-color: #64748b;
+}
+
+/* Secondary purple buttons in table rows like Comprobante */
+.dark td button.bg-purple-50,
+.dark tr button.bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.2) !important;
+  border-color: rgba(168, 85, 247, 0.4) !important;
+  color: #d8b4fe !important;
+}
+
+.dark td button.bg-purple-50:hover,
+.dark tr button.bg-purple-50:hover {
+  background-color: rgba(168, 85, 247, 0.35) !important;
+  border-color: rgba(168, 85, 247, 0.6) !important;
+  color: #ffffff !important;
+}
+
+/* Purple Brand Tint Softening in Dark Mode */
+.dark .bg-purple-50,
+.dark .bg-purple-50\/40,
+.dark .bg-purple-50\/60,
+.dark .bg-purple-50\/70 {
+  background-color: rgba(70, 35, 113, 0.22);
+}
+
+.dark .border-purple-200,
+.dark .border-purple-200\/80 {
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.dark .border-\[\#462371\] {
+  border-color: #a855f7;
+}
+

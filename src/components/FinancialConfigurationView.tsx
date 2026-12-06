@@ -1,0 +1,177 @@
+import React, { useState } from 'react';
+import { Building, Calendar, CreditCard, Landmark, RefreshCw, Tag } from 'lucide-react';
+import type {
+  BankAccount,
+  ChurchTenant,
+  ApiCostCenter,
+  FinancialConcept,
+  FinancialConceptPix,
+  FinancialMonth,
+  FilterFinancialConceptRequest,
+} from '../types/gloria';
+import { ConceptsTab } from './settings/ConceptsTab';
+import { CostCentersTab } from './settings/CostCentersTab';
+import { AccountsTab } from './settings/AccountsTab';
+import { FinancialMonthsTab } from './settings/FinancialMonthsTab';
+import { useTranslation } from '../i18n/useTranslation';
+import { PageHeader, PageHeaderAction, UnderlineTabs } from './ui';
+import type { TabItem } from './ui';
+import type { SaveFinancialConceptInput } from '../hooks/useFinancialRecordsApiQueries';
+import type { UpdateCostCenterInput } from '../hooks/useFinancialRecordsApiQueries';
+
+type FinancialConfigurationSubTab =
+  | 'concepts'
+  | 'cost_centers'
+  | 'accounts'
+  | 'months';
+
+interface FinancialConfigurationViewProps {
+  church: ChurchTenant;
+  onUpdateChurch: (updated: ChurchTenant) => void;
+  accounts: BankAccount[];
+  concepts: FinancialConcept[];
+  conceptsLoading: boolean;
+  conceptsError: unknown;
+  onRetryConcepts: () => void;
+  isRefreshing: boolean;
+  onRefresh: () => void;
+  conceptFilters: FilterFinancialConceptRequest;
+  onConceptFiltersChange: (filters: FilterFinancialConceptRequest) => void;
+  onSaveConcept: (input: SaveFinancialConceptInput) => Promise<unknown>;
+  isSavingConcept: boolean;
+  onCreateStaticPix: (
+    concept: Pick<FinancialConcept, 'id' | 'type'>
+  ) => Promise<FinancialConceptPix>;
+  creatingPixConceptId: string | null;
+  costCenters: ApiCostCenter[];
+  costCentersLoading: boolean;
+  costCentersError: unknown;
+  onRetryCostCenters: () => void;
+  onUpdateCostCenter: (input: UpdateCostCenterInput) => Promise<unknown>;
+  isUpdatingCostCenter: boolean;
+  financialMonths: FinancialMonth[];
+  onToggleMonthStatus: (monthId: string) => void;
+}
+
+export const FinancialConfigurationView: React.FC<
+  FinancialConfigurationViewProps
+> = ({
+  church,
+  onUpdateChurch,
+  accounts,
+  concepts,
+  conceptsLoading,
+  conceptsError,
+  onRetryConcepts,
+  isRefreshing,
+  onRefresh,
+  conceptFilters,
+  onConceptFiltersChange,
+  onSaveConcept,
+  isSavingConcept,
+  onCreateStaticPix,
+  creatingPixConceptId,
+  costCenters,
+  costCentersLoading,
+  costCentersError,
+  onRetryCostCenters,
+  onUpdateCostCenter,
+  isUpdatingCostCenter,
+  financialMonths,
+  onToggleMonthStatus,
+}) => {
+  const { t } = useTranslation();
+  const text = t.financialConfiguration;
+  const [subTab, setSubTab] =
+    useState<FinancialConfigurationSubTab>('concepts');
+
+  const tabs: TabItem<FinancialConfigurationSubTab>[] = [
+    {
+      id: 'concepts',
+      label: text.conceptsTab,
+      icon: <Tag className="w-4 h-4" />,
+    },
+    {
+      id: 'cost_centers',
+      label: text.costCentersTab,
+      icon: <Building className="w-4 h-4" />,
+    },
+    {
+      id: 'accounts',
+      label: text.accountsTab,
+      icon: <CreditCard className="w-4 h-4" />,
+    },
+    {
+      id: 'months',
+      label: text.monthsTab,
+      icon: <Calendar className="w-4 h-4" />,
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Financial Configuration Header */}
+      <PageHeader
+        eyebrow={text.administration}
+        title={text.configurationTitle}
+        subtitle={text.configurationSubtitle}
+        icon={<Landmark className="w-5 h-5" />}
+        actions={
+          <PageHeaderAction
+            variant="outline"
+            icon={<RefreshCw className="w-4 h-4" />}
+            isLoading={isRefreshing}
+            onClick={onRefresh}
+          >
+            {t.common.refresh}
+          </PageHeaderAction>
+        }
+      />
+
+      {/* Navigation Tabs */}
+      <UnderlineTabs tabs={tabs} activeTab={subTab} onChange={setSubTab} />
+
+      {subTab === 'concepts' && (
+        <ConceptsTab
+          concepts={concepts}
+          onSaveConcept={onSaveConcept}
+          isSaving={isSavingConcept}
+          onCreateStaticPix={onCreateStaticPix}
+          creatingPixConceptId={creatingPixConceptId}
+          isLoading={conceptsLoading}
+          error={conceptsError}
+          onRetry={onRetryConcepts}
+          filters={conceptFilters}
+          onFiltersChange={onConceptFiltersChange}
+        />
+      )}
+
+      {subTab === 'cost_centers' && (
+        <CostCentersTab
+          costCenters={costCenters}
+          isLoading={costCentersLoading}
+          error={costCentersError}
+          onRetry={onRetryCostCenters}
+          onUpdateCostCenter={onUpdateCostCenter}
+          isUpdatingCostCenter={isUpdatingCostCenter}
+        />
+      )}
+
+      {subTab === 'accounts' && (
+        <AccountsTab
+          accounts={accounts}
+          church={church}
+          onUpdateChurch={onUpdateChurch}
+        />
+      )}
+
+      {subTab === 'months' && (
+        <FinancialMonthsTab
+          financialMonths={financialMonths}
+          churchCurrency={church.currency}
+          onToggleMonthStatus={onToggleMonthStatus}
+        />
+      )}
+    </div>
+  );
+};
