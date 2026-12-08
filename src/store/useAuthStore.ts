@@ -36,6 +36,7 @@ export interface AuthState {
   lang: string;
   country: string;
   asaasConnect: boolean;
+  isTelegramBotConnected: boolean;
 
   // Actions
   setSessionFromLogin: (loginData: GloriaLoginResponse) => void;
@@ -73,6 +74,7 @@ export const useAuthStore = create<AuthState>()(
       lang: 'pt-BR',
       country: 'BR',
       asaasConnect: false,
+      isTelegramBotConnected: false,
 
       setSessionFromLogin: (loginData: GloriaLoginResponse) => {
         const initials = loginData.name
@@ -156,6 +158,7 @@ export const useAuthStore = create<AuthState>()(
           lang: churchLang,
           country: churchCountry,
           asaasConnect: isAsaasConnected,
+          isTelegramBotConnected: Boolean(loginData.isTelegramBotConnected),
         });
       },
 
@@ -213,6 +216,7 @@ export const useAuthStore = create<AuthState>()(
           churchSession: null,
           isAuthenticated: false,
           asaasConnect: false,
+          isTelegramBotConnected: false,
         });
       },
     }),
@@ -235,6 +239,7 @@ export const useAuthStore = create<AuthState>()(
         lang: state.lang,
         country: state.country,
         asaasConnect: state.asaasConnect,
+        isTelegramBotConnected: state.isTelegramBotConnected,
       }),
     }
   )

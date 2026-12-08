@@ -20,6 +20,10 @@ interface SettingsViewProps {
   churchProfileError: Error | null;
   onRetryChurchProfile: () => void;
   onConnectWhatsapp: () => void;
+  isTelegramBotConnected: boolean;
+  isConnectingTelegram: boolean;
+  telegramConnectError: Error | null;
+  onConnectTelegram: () => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -31,6 +35,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   churchProfileError,
   onRetryChurchProfile,
   onConnectWhatsapp,
+  isTelegramBotConnected,
+  isConnectingTelegram,
+  telegramConnectError,
+  onConnectTelegram,
 }) => {
   const { t } = useTranslation();
   const [subTab, setSubTab] = useState<SettingsSubTab>('church');
@@ -74,6 +82,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           error={churchProfileError}
           onRetry={onRetryChurchProfile}
           onConnectWhatsapp={onConnectWhatsapp}
+          isTelegramBotConnected={isTelegramBotConnected}
+          isConnectingTelegram={isConnectingTelegram}
+          telegramConnectError={telegramConnectError}
+          onConnectTelegram={onConnectTelegram}
         />
       )}
 

@@ -47,6 +47,7 @@ export interface GloriaLoginResponse {
   token: string;
   refreshToken: string;
   asaasConnect: boolean;
+  isTelegramBotConnected?: boolean;
 }
 
 export interface GloriaSessionState {
@@ -58,6 +59,7 @@ export interface GloriaSessionState {
   roles: string[];
   policies: Record<string, any>;
   asaasConnect: boolean;
+  isTelegramBotConnected: boolean;
   rawResponse?: GloriaLoginResponse | null;
 }
 

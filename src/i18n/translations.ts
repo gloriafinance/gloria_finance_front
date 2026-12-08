@@ -553,6 +553,23 @@ export interface Translations {
     subtitle: string;
     churchTab: string;
     whatsappTab: string;
+    telegramTitle: string;
+    telegramConnected: string;
+    telegramDisconnected: string;
+    telegramConnectedDescription: string;
+    telegramDisconnectedDescription: string;
+    telegramConnectButton: string;
+    telegramErrorFallback: string;
+    telegramRetry: string;
+    telegramModalTitle: string;
+    telegramModalSubtitle: string;
+    telegramModalDescription: string;
+    telegramModalLinkLabel: string;
+    telegramModalHint: string;
+    telegramModalOpenButton: string;
+    telegramModalCopied: string;
+    telegramModalCopyError: string;
+    telegramModalCopyButton: string;
   };
   dashboard: {
     title: string;
@@ -2161,6 +2178,28 @@ export const translations: Record<SupportedLang, Translations> = {
       subtitle: "Perfil da igreja, departamentos e integração com WhatsApp",
       churchTab: "Perfil da Igreja",
       whatsappTab: "Integração WhatsApp",
+      telegramTitle: "Telegram Bot",
+      telegramConnected: "Conectado",
+      telegramDisconnected: "Não conectado",
+      telegramConnectedDescription:
+        "Seu usuário já está vinculado ao chatbot de Telegram da plataforma (@GlóriaAssistance).",
+      telegramDisconnectedDescription:
+        "Conecte seu usuário ao chatbot de Telegram da Gloria Finance para interagir diretamente com a plataforma.",
+      telegramConnectButton: "Conectar Telegram",
+      telegramErrorFallback:
+        "Não foi possível gerar o link de conexão com o Telegram.",
+      telegramRetry: "Tentar novamente",
+      telegramModalTitle: "Conectar ao Telegram",
+      telegramModalSubtitle: "Vinculação do usuário com @GlóriaAssistance",
+      telegramModalDescription:
+        "Seu link temporário de uso único está pronto. Clique no botão abaixo para abrir o Telegram em uma nova aba e concluir a vinculação.",
+      telegramModalLinkLabel: "Link direto do bot",
+      telegramModalHint:
+        "Este token é temporário e de uso único. Após clicar em Iniciar (/start) no Telegram, seu usuário ficará vinculado.",
+      telegramModalOpenButton: "Abrir no Telegram",
+      telegramModalCopied: "Link copiado para a área de transferência.",
+      telegramModalCopyError: "Não foi possível copiar o link automaticamente.",
+      telegramModalCopyButton: "Copiar link",
     },
     dashboard: {
       title: "Painel Executivo de Tesouraria",
@@ -3830,6 +3869,28 @@ export const translations: Record<SupportedLang, Translations> = {
         "Perfil de la iglesia, departamentos e integración con WhatsApp",
       churchTab: "Perfil de la Iglesia",
       whatsappTab: "Integración WhatsApp",
+      telegramTitle: "Telegram Bot",
+      telegramConnected: "Conectado",
+      telegramDisconnected: "No conectado",
+      telegramConnectedDescription:
+        "Tu usuario ya está vinculado con el chatbot de Telegram de la plataforma (@GlóriaAssistance).",
+      telegramDisconnectedDescription:
+        "Conecta tu usuario con el chatbot de Telegram de Gloria Finance para interactuar directamente desde el chat.",
+      telegramConnectButton: "Conectar Telegram",
+      telegramErrorFallback:
+        "No se pudo generar el enlace de conexión con Telegram.",
+      telegramRetry: "Reintentar",
+      telegramModalTitle: "Conectar Telegram",
+      telegramModalSubtitle: "Vinculación de usuario con @GlóriaAssistance",
+      telegramModalDescription:
+        "Tu enlace temporal de un solo uso está listo. Haz clic en el botón de abajo para abrir Telegram en una nueva pestaña y completar la vinculación.",
+      telegramModalLinkLabel: "Enlace directo del bot",
+      telegramModalHint:
+        "Este token es temporal y de un solo uso. Al presionar Iniciar (/start) en Telegram, tu usuario quedará vinculado.",
+      telegramModalOpenButton: "Abrir en Telegram",
+      telegramModalCopied: "Enlace copiado al portapapeles.",
+      telegramModalCopyError: "No se pudo copiar el enlace automáticamente.",
+      telegramModalCopyButton: "Copiar enlace",
     },
     dashboard: {
       title: "Panel Ejecutivo de Tesorería",
@@ -5495,6 +5556,28 @@ export const translations: Record<SupportedLang, Translations> = {
       subtitle: "Church profile, departments and WhatsApp integration",
       churchTab: "Church Profile",
       whatsappTab: "WhatsApp Integration",
+      telegramTitle: "Telegram Bot",
+      telegramConnected: "Connected",
+      telegramDisconnected: "Not connected",
+      telegramConnectedDescription:
+        "Your user is already linked to the platform Telegram chatbot (@GlóriaAssistance).",
+      telegramDisconnectedDescription:
+        "Connect your user to the Gloria Finance Telegram chatbot to interact directly from chat.",
+      telegramConnectButton: "Connect Telegram",
+      telegramErrorFallback:
+        "Could not generate the Telegram connection link.",
+      telegramRetry: "Retry",
+      telegramModalTitle: "Connect Telegram",
+      telegramModalSubtitle: "Link user with @GlóriaAssistance",
+      telegramModalDescription:
+        "Your temporary single-use link is ready. Click the button below to open Telegram in a new tab and finish linking your account.",
+      telegramModalLinkLabel: "Direct bot link",
+      telegramModalHint:
+        "This token is temporary and single-use. Once you press Start (/start) in Telegram, your user will be linked.",
+      telegramModalOpenButton: "Open in Telegram",
+      telegramModalCopied: "Link copied to clipboard.",
+      telegramModalCopyError: "Could not copy the link automatically.",
+      telegramModalCopyButton: "Copy link",
     },
     dashboard: {
       title: "Executive Treasury Dashboard",

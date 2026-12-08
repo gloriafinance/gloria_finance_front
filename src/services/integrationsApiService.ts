@@ -16,6 +16,15 @@ export interface SetWhatsappCredentialsResponse {
   isWhatsappConnected: boolean;
 }
 
+export interface ConnectTelegramResponse {
+  token: string;
+}
+
+
+export function buildTelegramConnectUrl(token: string): string {
+  return `https://t.me/GloriaFinanceBot?start=${encodeURIComponent(token.trim())}`;
+}
+
 export const IntegrationsApiService = {
   /**
    * POST /api/v1/integrations/whatsapp
@@ -31,5 +40,26 @@ export const IntegrationsApiService = {
         body: JSON.stringify(input),
       }
     );
+  },
+
+  /**
+   * POST /api/v1/integrations/telegram
+   * Generates a single-use temporary token bound to the current userId and churchId.
+   */
+  async connectTelegram(): Promise<ConnectTelegramResponse> {
+    const response = await gloriaApiFetch<Partial<ConnectTelegramResponse>>(
+      '/api/v1/integrations/telegram',
+      {
+        method: 'POST',
+        body: JSON.stringify({}),
+      }
+    );
+
+    const token = typeof response?.token === 'string' ? response.token.trim() : '';
+    if (!token) {
+      throw new Error('No se recibió un token válido para conectar Telegram.');
+    }
+
+    return { token };
   },
 };
