@@ -154,6 +154,15 @@ export interface ApiCostCenterResponsible {
   phone?: string;
 }
 
+/**
+ * Categorías aceptadas por la API para un centro de costo.
+ * Fuente: POST/PUT /api/v1/finance/configuration/cost-center (enum cerrado).
+ */
+export type ApiCostCenterCategory =
+  | 'ESPECIAL_PROJECT'
+  | 'MINISTRIES'
+  | 'OPERATIONS';
+
 export interface ApiCostCenter {
   costCenterId: string;
   active: boolean;
@@ -161,6 +170,7 @@ export interface ApiCostCenter {
   description?: string;
   responsible?: ApiCostCenterResponsible | null;
   churchId: string;
+  /** Puede contener valores legados fuera del enum vigente de la API. */
   category?: string;
   createdAt?: string;
 }
@@ -171,6 +181,21 @@ export interface ApiCostCenterOption extends ApiCostCenter {
 
 export interface UpdateApiCostCenterRequest extends ApiCostCenter {
   responsible: ApiCostCenterResponsible | null;
+}
+
+/**
+ * Contrato POST /api/v1/finance/configuration/cost-center
+ * Nota: el alta exige `responsibleMemberId` (ID de miembro), mientras que la
+ * actualización (PUT) recibe el objeto `responsible` anidado.
+ */
+export interface CreateApiCostCenterRequest {
+  costCenterId: string;
+  active: boolean;
+  name: string;
+  churchId: string;
+  responsibleMemberId: string;
+  category: ApiCostCenterCategory;
+  description?: string;
 }
 
 export interface FinancialMonth {

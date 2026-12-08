@@ -14,6 +14,7 @@ import { useGloriaStore } from "../store/useGloriaStore";
 import {
   ApiCostCenterOption,
   CostCenter,
+  CreateApiCostCenterRequest,
   FinancialConcept,
   FinancialRecord,
   FilterFinancialConceptRequest,
@@ -353,6 +354,32 @@ export function useUpdateCostCenterMutation() {
       const churchId = sessionChurchId || localChurch?.id || '';
       if (!churchId) throw new Error('CHURCH_ID_MISSING');
       return DashboardApiService.updateCostCenter({ ...input, churchId });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['costCenters'] });
+    },
+  });
+}
+
+export type CreateCostCenterInput = Omit<
+  CreateApiCostCenterRequest,
+  'churchId'
+>;
+
+/**
+ * Registra un nuevo centro de costo en la API.
+ * POST /api/v1/finance/configuration/cost-center
+ */
+export function useCreateCostCenterMutation() {
+  const queryClient = useQueryClient();
+  const localChurch = useGloriaStore((state) => state.church);
+  const sessionChurchId = useAuthStore((state) => state.churchSession?.churchId);
+
+  return useMutation({
+    mutationFn: async (input: CreateCostCenterInput) => {
+      const churchId = sessionChurchId || localChurch?.id || '';
+      if (!churchId) throw new Error('CHURCH_ID_MISSING');
+      return DashboardApiService.createCostCenter({ ...input, churchId });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['costCenters'] });

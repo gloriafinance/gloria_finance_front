@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FinancialConfigurationView } from '../components/FinancialConfigurationView';
 import { useGloriaStore } from '../store/useGloriaStore';
 import {
+  useCreateCostCenterMutation,
   useCreateStaticFinancialConceptPixMutation,
   useCostCentersQuery,
   useFinancialConceptsQuery,
@@ -13,6 +14,7 @@ import { ConceptType, FilterFinancialConceptRequest, StatementCategory } from '.
 export const FinancialConfigurationPage: React.FC = () => {
   const [conceptFilters, setConceptFilters] = useState<FilterFinancialConceptRequest>({});
   const saveConceptMutation = useSaveFinancialConceptMutation();
+  const createCostCenterMutation = useCreateCostCenterMutation();
   const updateCostCenterMutation = useUpdateCostCenterMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
@@ -79,6 +81,8 @@ export const FinancialConfigurationPage: React.FC = () => {
       costCentersLoading={costCentersLoading}
       costCentersError={costCentersError}
       onRetryCostCenters={() => void refetchCostCenters()}
+      onCreateCostCenter={(input) => createCostCenterMutation.mutateAsync(input)}
+      isCreatingCostCenter={createCostCenterMutation.isPending}
       onUpdateCostCenter={(input) => updateCostCenterMutation.mutateAsync(input)}
       isUpdatingCostCenter={updateCostCenterMutation.isPending}
       financialMonths={financialMonths}

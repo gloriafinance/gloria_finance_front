@@ -6,6 +6,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { buildApiUrl } from '../lib/apiConfig';
 import type {
   ApiCostCenter,
+  CreateApiCostCenterRequest,
   FinancialConceptPix,
   FilterFinancialConceptRequest,
   SaveFinancialConceptRequest,
@@ -291,6 +292,18 @@ export const DashboardApiService = {
   async getCostCenters(churchId: string): Promise<ApiCostCenter[]> {
     return gloriaApiFetch<ApiCostCenter[]>(
       `/api/v1/finance/configuration/cost-center/${churchId}`
+    );
+  },
+
+  async createCostCenter(
+    payload: CreateApiCostCenterRequest
+  ): Promise<{ message?: string }> {
+    return gloriaApiFetch<{ message?: string }>(
+      '/api/v1/finance/configuration/cost-center',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
     );
   },
 
