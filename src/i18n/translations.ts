@@ -149,7 +149,6 @@ export interface Translations {
     costCenterMembersErrorTitle: string;
     costCenterMembersErrorDescription: string;
     costCenterMembersRetry: string;
-    costCenterLegacyCategoryHint: string;
     costCenterCategoryLabel: string;
     costCenterCategoryExampleLabel: string;
     costCenterUpdateError: string;
@@ -157,6 +156,18 @@ export interface Translations {
     costCenterCategoryMinistriesExamples: string;
     costCenterCategorySpecialProjects: string;
     costCenterCategorySpecialProjectsExamples: string;
+    costCenterCategoryAdministration: string;
+    costCenterCategoryAdministrationExamples: string;
+    costCenterCategoryInfrastructure: string;
+    costCenterCategoryInfrastructureExamples: string;
+    costCenterCategoryMissionsEvangelism: string;
+    costCenterCategoryMissionsEvangelismExamples: string;
+    costCenterCategorySocialAction: string;
+    costCenterCategorySocialActionExamples: string;
+    costCenterCategoryEvents: string;
+    costCenterCategoryEventsExamples: string;
+    costCenterCategoryCommunicationTechnology: string;
+    costCenterCategoryCommunicationTechnologyExamples: string;
     costCenterLoading: string;
     costCenterErrorTitle: string;
     costCenterErrorDescription: string;
@@ -1751,10 +1762,21 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterMembersErrorTitle: "Não foi possível carregar os membros",
       costCenterMembersErrorDescription: "Sem a lista de membros não é possível escolher um responsável. Verifique a conexão e tente novamente.",
       costCenterMembersRetry: "Tentar novamente",
-      costCenterLegacyCategoryHint: "A categoria anterior não é aceita pela API. Selecione uma das categorias disponíveis.",
       costCenterCategoryLabel: "Categoria",
       costCenterCategoryExampleLabel: "Exemplos",
       costCenterUpdateError: "Não foi possível atualizar o centro de custo.",
+      costCenterCategoryAdministration: "Administração",
+      costCenterCategoryAdministrationExamples: "Secretaria, Tesouraria, Contabilidade",
+      costCenterCategoryInfrastructure: "Infraestrutura",
+      costCenterCategoryInfrastructureExamples: "Manutenção, Templo, Segurança",
+      costCenterCategoryMissionsEvangelism: "Missões e evangelismo",
+      costCenterCategoryMissionsEvangelismExamples: "Missões nacionais, Evangelismo",
+      costCenterCategorySocialAction: "Ação social",
+      costCenterCategorySocialActionExamples: "Assistência social, Cestas básicas",
+      costCenterCategoryEvents: "Eventos",
+      costCenterCategoryEventsExamples: "Congressos, Conferências, Retiros",
+      costCenterCategoryCommunicationTechnology: "Comunicação e tecnologia",
+      costCenterCategoryCommunicationTechnologyExamples: "Mídia, Transmissão, Informática",
       costCenterCategoryOperationsExamples: "Rotina diária, serviços e funcionamento da igreja",
       costCenterCategoryMinistriesExamples: "Louvor, Infantil, Jovens, Mulheres",
       costCenterCategorySpecialProjects: "Projetos especiais",
@@ -3449,10 +3471,21 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterMembersErrorTitle: "No se pudieron cargar los miembros",
       costCenterMembersErrorDescription: "Sin la lista de miembros no es posible elegir un responsable. Verifica la conexión e inténtalo de nuevo.",
       costCenterMembersRetry: "Reintentar",
-      costCenterLegacyCategoryHint: "La categoría anterior no es aceptada por la API. Selecciona una de las categorías disponibles.",
       costCenterCategoryLabel: "Categoría",
       costCenterCategoryExampleLabel: "Ejemplos",
       costCenterUpdateError: "No se pudo actualizar el centro de costo.",
+      costCenterCategoryAdministration: "Administración",
+      costCenterCategoryAdministrationExamples: "Secretaría, Tesorería, Contabilidad",
+      costCenterCategoryInfrastructure: "Infraestructura",
+      costCenterCategoryInfrastructureExamples: "Mantenimiento, Templo, Seguridad",
+      costCenterCategoryMissionsEvangelism: "Misiones y evangelismo",
+      costCenterCategoryMissionsEvangelismExamples: "Misiones nacionales, Evangelismo",
+      costCenterCategorySocialAction: "Acción social",
+      costCenterCategorySocialActionExamples: "Asistencia social, Canastas básicas",
+      costCenterCategoryEvents: "Eventos",
+      costCenterCategoryEventsExamples: "Congresos, Conferencias, Retiros",
+      costCenterCategoryCommunicationTechnology: "Comunicación y tecnología",
+      costCenterCategoryCommunicationTechnologyExamples: "Medios, Transmisión, Informática",
       costCenterCategoryOperationsExamples: "Rutina diaria, servicios y funcionamiento de la iglesia",
       costCenterCategoryMinistriesExamples: "Alabanza, Infantil, Jóvenes, Mujeres",
       costCenterCategorySpecialProjects: "Proyectos especiales",
@@ -5150,10 +5183,21 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterMembersErrorTitle: "Could not load members",
       costCenterMembersErrorDescription: "Without the member list you cannot choose a responsible member. Check your connection and try again.",
       costCenterMembersRetry: "Try again",
-      costCenterLegacyCategoryHint: "The previous category is not accepted by the API. Select one of the available categories.",
       costCenterCategoryLabel: "Category",
       costCenterCategoryExampleLabel: "Examples",
       costCenterUpdateError: "Could not update the cost center.",
+      costCenterCategoryAdministration: "Administration",
+      costCenterCategoryAdministrationExamples: "Office, Treasury, Accounting",
+      costCenterCategoryInfrastructure: "Infrastructure",
+      costCenterCategoryInfrastructureExamples: "Maintenance, Temple, Security",
+      costCenterCategoryMissionsEvangelism: "Missions and evangelism",
+      costCenterCategoryMissionsEvangelismExamples: "National missions, Evangelism",
+      costCenterCategorySocialAction: "Social action",
+      costCenterCategorySocialActionExamples: "Social assistance, Food baskets",
+      costCenterCategoryEvents: "Events",
+      costCenterCategoryEventsExamples: "Congresses, Conferences, Retreats",
+      costCenterCategoryCommunicationTechnology: "Communication and technology",
+      costCenterCategoryCommunicationTechnologyExamples: "Media, Broadcasting, IT",
       costCenterCategoryOperationsExamples: "Daily routines, services, and church operations",
       costCenterCategoryMinistriesExamples: "Worship, Children, Youth, Women",
       costCenterCategorySpecialProjects: "Special projects",

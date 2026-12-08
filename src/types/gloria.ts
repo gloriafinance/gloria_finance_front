@@ -155,13 +155,21 @@ export interface ApiCostCenterResponsible {
 }
 
 /**
- * Categorías aceptadas por la API para un centro de costo.
- * Fuente: POST/PUT /api/v1/finance/configuration/cost-center (enum cerrado).
+ * Categorías de centro de costo del producto, compartidas por el alta y la
+ * edición. La documentación del endpoint POST/PUT declara un enum más corto
+ * (OPERATIONS, MINISTRIES, ESPECIAL_PROJECT); se conserva el catálogo completo
+ * hasta confirmar el contrato definitivo con el backend.
  */
 export type ApiCostCenterCategory =
-  | 'ESPECIAL_PROJECT'
+  | 'ADMINISTRATION'
+  | 'OPERATIONS'
   | 'MINISTRIES'
-  | 'OPERATIONS';
+  | 'INFRASTRUCTURE'
+  | 'MISSIONS_EVANGELISM'
+  | 'SOCIAL_ACTION'
+  | 'EVENTS'
+  | 'ESPECIAL_PROJECT'
+  | 'COMMUNICATION_TECHNOLOGY';
 
 export interface ApiCostCenter {
   costCenterId: string;

@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Building2 } from 'lucide-react';
-import type { ApiCostCenter, ApiCostCenterCategory } from '../../types/gloria';
+import type { ApiCostCenter } from '../../types/gloria';
 import type { UpdateCostCenterInput } from '../../hooks/useFinancialRecordsApiQueries';
 import { useTranslation } from '../../i18n/useTranslation';
 import {
   DEFAULT_COST_CENTER_CATEGORY,
   getCostCenterCategoryOptions,
-  normalizeCostCenterCategory,
 } from '../../i18n/costCenterCategories';
 import { Button, FormField, Input, Modal, Select, Switch, Textarea } from '../ui';
 
@@ -23,7 +22,7 @@ interface CostCenterEditForm {
   responsibleName: string;
   email: string;
   phone: string;
-  category: ApiCostCenterCategory;
+  category: string;
   active: boolean;
 }
 
@@ -35,16 +34,13 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const text = t.financialConfiguration;
-  const normalizedCategory = normalizeCostCenterCategory(center.category);
-  const hasLegacyCategory = Boolean(center.category) && !normalizedCategory;
-
   const [form, setForm] = useState<CostCenterEditForm>(() => ({
     name: center.name || '',
     description: center.description || '',
     responsibleName: center.responsible?.name || '',
     email: center.responsible?.email || '',
     phone: center.responsible?.phone || '',
-    category: normalizedCategory ?? DEFAULT_COST_CENTER_CATEGORY,
+    category: center.category || DEFAULT_COST_CENTER_CATEGORY,
     active: center.active,
   }));
   const [formError, setFormError] = useState('');
@@ -56,7 +52,12 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
 
   const categories = getCostCenterCategoryOptions(text);
   const selectedCategory = categories.find((category) => category.code === form.category);
-  const categoryOptions = categories.map(({ code, label }) => ({ value: code, label }));
+  const categoryOptions: Array<{ value: string; label: string }> = categories.map(
+    ({ code, label }) => ({ value: code, label })
+  );
+  if (form.category && !selectedCategory) {
+    categoryOptions.push({ value: form.category, label: form.category });
+  }
 
   const handleClose = () => {
     if (!isSaving) onClose();
@@ -122,18 +123,11 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
           <FormField label={text.costCenterCategoryLabel} required>
             <Select
               value={form.category}
-              onChange={(event) =>
-                updateField('category', event.target.value as ApiCostCenterCategory)
-              }
+              onChange={(event) => updateField('category', event.target.value)}
               options={categoryOptions}
               disabled={isSaving}
             />
           </FormField>
-          {hasLegacyCategory && (
-            <p className="-mt-2 text-xs font-medium text-amber-600 dark:text-amber-400">
-              {text.costCenterLegacyCategoryHint}
-            </p>
-          )}
           {selectedCategory && (
             <p className="-mt-2 text-xs text-slate-500 dark:text-slate-400">
               <span className="font-semibold">{text.costCenterCategoryExampleLabel}:</span>{' '}
