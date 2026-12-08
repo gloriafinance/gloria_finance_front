@@ -146,6 +146,9 @@ export interface Translations {
     costCenterResponsibleRequired: string;
     costCenterNoMembers: string;
     costCenterLoadingMembers: string;
+    costCenterMembersErrorTitle: string;
+    costCenterMembersErrorDescription: string;
+    costCenterMembersRetry: string;
     costCenterLegacyCategoryHint: string;
     costCenterCategoryLabel: string;
     costCenterCategoryExampleLabel: string;
@@ -1745,6 +1748,9 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterResponsibleRequired: "Selecione o membro responsável.",
       costCenterNoMembers: "Nenhum membro disponível.",
       costCenterLoadingMembers: "Carregando membros...",
+      costCenterMembersErrorTitle: "Não foi possível carregar os membros",
+      costCenterMembersErrorDescription: "Sem a lista de membros não é possível escolher um responsável. Verifique a conexão e tente novamente.",
+      costCenterMembersRetry: "Tentar novamente",
       costCenterLegacyCategoryHint: "A categoria anterior não é aceita pela API. Selecione uma das categorias disponíveis.",
       costCenterCategoryLabel: "Categoria",
       costCenterCategoryExampleLabel: "Exemplos",
@@ -3440,6 +3446,9 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterResponsibleRequired: "Selecciona el miembro responsable.",
       costCenterNoMembers: "No hay miembros disponibles.",
       costCenterLoadingMembers: "Cargando miembros...",
+      costCenterMembersErrorTitle: "No se pudieron cargar los miembros",
+      costCenterMembersErrorDescription: "Sin la lista de miembros no es posible elegir un responsable. Verifica la conexión e inténtalo de nuevo.",
+      costCenterMembersRetry: "Reintentar",
       costCenterLegacyCategoryHint: "La categoría anterior no es aceptada por la API. Selecciona una de las categorías disponibles.",
       costCenterCategoryLabel: "Categoría",
       costCenterCategoryExampleLabel: "Ejemplos",
@@ -5138,6 +5147,9 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterResponsibleRequired: "Select the responsible member.",
       costCenterNoMembers: "No members available.",
       costCenterLoadingMembers: "Loading members...",
+      costCenterMembersErrorTitle: "Could not load members",
+      costCenterMembersErrorDescription: "Without the member list you cannot choose a responsible member. Check your connection and try again.",
+      costCenterMembersRetry: "Try again",
       costCenterLegacyCategoryHint: "The previous category is not accepted by the API. Select one of the available categories.",
       costCenterCategoryLabel: "Category",
       costCenterCategoryExampleLabel: "Examples",

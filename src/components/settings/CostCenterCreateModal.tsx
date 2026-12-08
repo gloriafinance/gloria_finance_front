@@ -56,8 +56,13 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState('');
 
-  const { data: members = [], isLoading: isMembersLoading } =
-    useChurchMembersQuery(true);
+  const {
+    data: members = [],
+    isLoading: isMembersLoading,
+    isError: isMembersError,
+    isFetching: isMembersFetching,
+    refetch: refetchMembers,
+  } = useChurchMembersQuery(true);
 
   const memberOptions = members.map((member) => ({
     value: member.memberId,
@@ -107,7 +112,7 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
     }
 
     if (!form.name.trim()) next.name = text.costCenterNameRequired;
-    if (!form.responsibleMemberId) {
+    if (!form.responsibleMemberId && !isMembersError) {
       next.responsibleMemberId = text.costCenterResponsibleRequired;
     }
 
@@ -122,6 +127,10 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError('');
+    if (isMembersError) {
+      setFormError(text.costCenterMembersErrorDescription);
+      return;
+    }
     if (!validate()) return;
 
     try {
@@ -249,14 +258,43 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
               onChange={(value) => updateField('responsibleMemberId', value)}
               placeholder={text.costCenterResponsiblePlaceholder}
               searchPlaceholder={t.common.search}
-              emptyText={text.costCenterNoMembers}
+              emptyText={
+                isMembersError
+                  ? text.costCenterMembersErrorTitle
+                  : text.costCenterNoMembers
+              }
               loadingText={text.costCenterLoadingMembers}
               isLoading={isMembersLoading}
-              hasError={Boolean(errors.responsibleMemberId)}
-              disabled={isSaving}
+              hasError={Boolean(errors.responsibleMemberId) || isMembersError}
+              disabled={isSaving || isMembersError}
               leftIcon={<UserRound className="h-4 w-4" />}
             />
           </FormField>
+
+          {isMembersError && (
+            <div
+              role="alert"
+              className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-[11px] text-rose-700 sm:flex-row sm:items-start dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <p className="font-semibold">
+                  {text.costCenterMembersErrorTitle}
+                </p>
+                <p>{text.costCenterMembersErrorDescription}</p>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void refetchMembers()}
+                isLoading={isMembersFetching}
+                disabled={isSaving}
+                className="shrink-0 self-start"
+              >
+                {text.costCenterMembersRetry}
+              </Button>
+            </div>
+          )}
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/40">
             <Switch
@@ -279,6 +317,7 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
           type="submit"
           form="cost-center-create-form"
           isLoading={isSaving}
+          disabled={isMembersError}
         >
           {text.costCenterCreateAction}
         </Button>
