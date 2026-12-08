@@ -3,6 +3,7 @@ import { formatToApiDate } from "../lib/formatters";
 import {
   DashboardApiService,
   resolveVoucherUrl,
+  type ApiAvailabilityAccount,
 } from "../services/dashboardApiService";
 import {
   ApiFinancialRecordFilter,
@@ -548,6 +549,35 @@ export function useFinancialRecordDetailQuery(recordId: string | null) {
     },
     enabled: Boolean(recordId && token),
     staleTime: 1000 * 60 * 5, // 5 min
+  });
+}
+
+/**
+ * Hook to query treasury availability accounts (Contas do Tesouro).
+ * GET /api/v1/finance/configuration/availability-account/{churchId}
+ *
+ * Unlike the dashboard hook, this one surfaces request failures so the
+ * configuration screen can render an error state with retry.
+ */
+export function useAvailabilityAccountsQuery() {
+  const church = useGloriaStore((s) => s.church);
+  const token = useAuthStore((s) => s.token);
+  const sessionChurchId = useAuthStore((s) => s.churchSession?.churchId);
+  const churchId = sessionChurchId || church?.id || "";
+
+  return useQuery<ApiAvailabilityAccount[]>({
+    queryKey: ["availabilityAccounts", churchId, token],
+    queryFn: async () => {
+      if (!token || !churchId) return [];
+
+      const list = await DashboardApiService.getAvailabilityAccounts(churchId);
+      if (!Array.isArray(list)) {
+        throw new Error("La respuesta de cuentas de disponibilidad no es válida.");
+      }
+      return list;
+    },
+    enabled: Boolean(token && churchId),
+    staleTime: 1000 * 60 * 5,
   });
 }
 

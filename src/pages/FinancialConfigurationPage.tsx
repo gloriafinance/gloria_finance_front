@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FinancialConfigurationView } from '../components/FinancialConfigurationView';
 import { useGloriaStore } from '../store/useGloriaStore';
 import {
+  useAvailabilityAccountsQuery,
   useCreateCostCenterMutation,
   useCreateStaticFinancialConceptPixMutation,
   useCostCentersQuery,
@@ -18,7 +19,6 @@ export const FinancialConfigurationPage: React.FC = () => {
   const updateCostCenterMutation = useUpdateCostCenterMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
-  const accounts = useGloriaStore((s) => s.accounts);
   const {
     data: apiConcepts = [],
     isLoading: conceptsLoading,
@@ -34,13 +34,24 @@ export const FinancialConfigurationPage: React.FC = () => {
     error: costCentersError,
     refetch: refetchCostCenters,
   } = useCostCentersQuery();
+  const {
+    data: availabilityAccounts = [],
+    isLoading: availabilityAccountsLoading,
+    isFetching: availabilityAccountsRefreshing,
+    error: availabilityAccountsError,
+    refetch: refetchAvailabilityAccounts,
+  } = useAvailabilityAccountsQuery();
   const financialMonths = useGloriaStore((s) => s.financialMonths);
 
   const updateChurch = useGloriaStore((s) => s.updateChurch);
   const updateMonthStatus = useGloriaStore((s) => s.updateMonthStatus);
 
   const handleRefresh = () => {
-    void Promise.all([refetchConcepts(), refetchCostCenters()]);
+    void Promise.all([
+      refetchConcepts(),
+      refetchCostCenters(),
+      refetchAvailabilityAccounts(),
+    ]);
   };
 
   const handleToggleMonthStatus = (monthId: string) => {
@@ -54,12 +65,19 @@ export const FinancialConfigurationPage: React.FC = () => {
     <FinancialConfigurationView
       church={church}
       onUpdateChurch={(c) => updateChurch(c)}
-      accounts={accounts}
+      availabilityAccounts={availabilityAccounts}
+      availabilityAccountsLoading={availabilityAccountsLoading}
+      availabilityAccountsError={availabilityAccountsError}
+      onRetryAvailabilityAccounts={() => void refetchAvailabilityAccounts()}
       concepts={concepts}
       conceptsLoading={conceptsLoading}
       conceptsError={conceptsError}
       onRetryConcepts={() => refetchConcepts()}
-      isRefreshing={conceptsRefreshing || costCentersRefreshing}
+      isRefreshing={
+        conceptsRefreshing ||
+        costCentersRefreshing ||
+        availabilityAccountsRefreshing
+      }
       onRefresh={handleRefresh}
       conceptFilters={conceptFilters}
       onConceptFiltersChange={(nextFilters) => {

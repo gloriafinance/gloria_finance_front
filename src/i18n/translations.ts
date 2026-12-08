@@ -183,6 +183,25 @@ export interface Translations {
     costCenterPhone: string;
     costCenterCreatedAt: string;
     accountsTab: string;
+    accountsTitle: string;
+    accountsSubtitle: string;
+    accountsLoading: string;
+    accountsErrorTitle: string;
+    accountsErrorDescription: string;
+    accountsEmptyTitle: string;
+    accountsEmptyDescription: string;
+    accountsRetry: string;
+    accountsBalance: string;
+    accountsBank: string;
+    accountsCash: string;
+    accountsInvestment: string;
+    accountsWallet: string;
+    accountsAgency: string;
+    accountsNumber: string;
+    accountsLastMove: string;
+    accountsActive: string;
+    accountsInactive: string;
+    accountsCountUnit: string;
     monthsTab: string;
     conceptCatalog: string;
     conceptSubtitle: string;
@@ -1796,6 +1815,25 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterPhone: "Telefone",
       costCenterCreatedAt: "Criado em",
       accountsTab: "Contas do Tesouro",
+      accountsTitle: "Contas do Tesouro",
+      accountsSubtitle: "Contas de disponibilidade da igreja, com o saldo de cada uma na sua moeda.",
+      accountsLoading: "Carregando contas do tesouro...",
+      accountsErrorTitle: "Não foi possível carregar as contas do tesouro",
+      accountsErrorDescription: "Confira a conexão e tente carregar novamente.",
+      accountsEmptyTitle: "Nenhuma conta do tesouro cadastrada",
+      accountsEmptyDescription: "Quando houver contas de disponibilidade para esta igreja, elas aparecerão aqui.",
+      accountsRetry: "Tentar novamente",
+      accountsBalance: "Saldo disponível",
+      accountsBank: "Conta bancária",
+      accountsCash: "Caixa",
+      accountsInvestment: "Investimento",
+      accountsWallet: "Carteira digital",
+      accountsAgency: "Agência",
+      accountsNumber: "Conta",
+      accountsLastMove: "Última movimentação",
+      accountsActive: "Ativa",
+      accountsInactive: "Inativa",
+      accountsCountUnit: "contas",
       monthsTab: "Meses Financeiros",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
@@ -3505,6 +3543,25 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterPhone: "Teléfono",
       costCenterCreatedAt: "Creado el",
       accountsTab: "Cuentas de Tesorería",
+      accountsTitle: "Cuentas de Tesorería",
+      accountsSubtitle: "Cuentas de disponibilidad de la iglesia, con el saldo de cada una en su moneda.",
+      accountsLoading: "Cargando cuentas de tesorería...",
+      accountsErrorTitle: "No se pudieron cargar las cuentas de tesorería",
+      accountsErrorDescription: "Verifica la conexión e inténtalo de nuevo.",
+      accountsEmptyTitle: "No hay cuentas de tesorería registradas",
+      accountsEmptyDescription: "Cuando haya cuentas de disponibilidad para esta iglesia, aparecerán aquí.",
+      accountsRetry: "Reintentar",
+      accountsBalance: "Saldo disponible",
+      accountsBank: "Cuenta bancaria",
+      accountsCash: "Caja",
+      accountsInvestment: "Inversión",
+      accountsWallet: "Billetera digital",
+      accountsAgency: "Agencia",
+      accountsNumber: "Cuenta",
+      accountsLastMove: "Último movimiento",
+      accountsActive: "Activa",
+      accountsInactive: "Inactiva",
+      accountsCountUnit: "cuentas",
       monthsTab: "Meses Financieros",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
@@ -5217,6 +5274,25 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterPhone: "Phone",
       costCenterCreatedAt: "Created",
       accountsTab: "Treasury Accounts",
+      accountsTitle: "Treasury Accounts",
+      accountsSubtitle: "Church availability accounts, with each balance shown in its own currency.",
+      accountsLoading: "Loading treasury accounts...",
+      accountsErrorTitle: "Could not load treasury accounts",
+      accountsErrorDescription: "Check your connection and try again.",
+      accountsEmptyTitle: "No treasury accounts registered",
+      accountsEmptyDescription: "Availability accounts for this church will appear here.",
+      accountsRetry: "Try again",
+      accountsBalance: "Available balance",
+      accountsBank: "Bank account",
+      accountsCash: "Cash",
+      accountsInvestment: "Investment",
+      accountsWallet: "Digital wallet",
+      accountsAgency: "Branch",
+      accountsNumber: "Account",
+      accountsLastMove: "Last movement",
+      accountsActive: "Active",
+      accountsInactive: "Inactive",
+      accountsCountUnit: "accounts",
       monthsTab: "Financial Months",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",

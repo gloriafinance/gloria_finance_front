@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Building, Calendar, CreditCard, Landmark, RefreshCw, Tag } from 'lucide-react';
 import type {
-  BankAccount,
   ChurchTenant,
   ApiCostCenter,
   FinancialConcept,
@@ -21,6 +20,7 @@ import type {
   CreateCostCenterInput,
   UpdateCostCenterInput,
 } from '../hooks/useFinancialRecordsApiQueries';
+import type { ApiAvailabilityAccount } from '../services/dashboardApiService';
 
 type FinancialConfigurationSubTab =
   | 'concepts'
@@ -31,7 +31,10 @@ type FinancialConfigurationSubTab =
 interface FinancialConfigurationViewProps {
   church: ChurchTenant;
   onUpdateChurch: (updated: ChurchTenant) => void;
-  accounts: BankAccount[];
+  availabilityAccounts: ApiAvailabilityAccount[];
+  availabilityAccountsLoading: boolean;
+  availabilityAccountsError: unknown;
+  onRetryAvailabilityAccounts: () => void;
   concepts: FinancialConcept[];
   conceptsLoading: boolean;
   conceptsError: unknown;
@@ -63,7 +66,10 @@ export const FinancialConfigurationView: React.FC<
 > = ({
   church,
   onUpdateChurch,
-  accounts,
+  availabilityAccounts,
+  availabilityAccountsLoading,
+  availabilityAccountsError,
+  onRetryAvailabilityAccounts,
   concepts,
   conceptsLoading,
   conceptsError,
@@ -168,7 +174,10 @@ export const FinancialConfigurationView: React.FC<
 
       {subTab === 'accounts' && (
         <AccountsTab
-          accounts={accounts}
+          accounts={availabilityAccounts}
+          isLoading={availabilityAccountsLoading}
+          error={availabilityAccountsError}
+          onRetry={onRetryAvailabilityAccounts}
           church={church}
           onUpdateChurch={onUpdateChurch}
         />
