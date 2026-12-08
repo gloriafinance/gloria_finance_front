@@ -3,7 +3,10 @@ import { Building2 } from 'lucide-react';
 import type { ApiCostCenter } from '../../types/gloria';
 import type { UpdateCostCenterInput } from '../../hooks/useFinancialRecordsApiQueries';
 import { useTranslation } from '../../i18n/useTranslation';
-import { getCostCenterCategoryOptions } from '../../i18n/costCenterCategories';
+import {
+  DEFAULT_COST_CENTER_CATEGORY,
+  getCostCenterCategoryOptions,
+} from '../../i18n/costCenterCategories';
 import { Button, FormField, Input, Modal, Select, Switch, Textarea } from '../ui';
 
 interface CostCenterEditModalProps {
@@ -37,7 +40,7 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
     responsibleName: center.responsible?.name || '',
     email: center.responsible?.email || '',
     phone: center.responsible?.phone || '',
-    category: center.category || 'OPERATIONS',
+    category: center.category || DEFAULT_COST_CENTER_CATEGORY,
     active: center.active,
   }));
   const [formError, setFormError] = useState('');
@@ -49,7 +52,9 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
 
   const categories = getCostCenterCategoryOptions(text);
   const selectedCategory = categories.find((category) => category.code === form.category);
-  const categoryOptions = categories.map(({ code, label }) => ({ value: code, label }));
+  const categoryOptions: Array<{ value: string; label: string }> = categories.map(
+    ({ code, label }) => ({ value: code, label })
+  );
   if (form.category && !selectedCategory) {
     categoryOptions.push({ value: form.category, label: form.category });
   }

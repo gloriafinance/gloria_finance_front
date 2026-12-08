@@ -17,7 +17,10 @@ import { useTranslation } from '../i18n/useTranslation';
 import { PageHeader, PageHeaderAction, UnderlineTabs } from './ui';
 import type { TabItem } from './ui';
 import type { SaveFinancialConceptInput } from '../hooks/useFinancialRecordsApiQueries';
-import type { UpdateCostCenterInput } from '../hooks/useFinancialRecordsApiQueries';
+import type {
+  CreateCostCenterInput,
+  UpdateCostCenterInput,
+} from '../hooks/useFinancialRecordsApiQueries';
 
 type FinancialConfigurationSubTab =
   | 'concepts'
@@ -47,6 +50,8 @@ interface FinancialConfigurationViewProps {
   costCentersLoading: boolean;
   costCentersError: unknown;
   onRetryCostCenters: () => void;
+  onCreateCostCenter: (input: CreateCostCenterInput) => Promise<unknown>;
+  isCreatingCostCenter: boolean;
   onUpdateCostCenter: (input: UpdateCostCenterInput) => Promise<unknown>;
   isUpdatingCostCenter: boolean;
   financialMonths: FinancialMonth[];
@@ -75,6 +80,8 @@ export const FinancialConfigurationView: React.FC<
   costCentersLoading,
   costCentersError,
   onRetryCostCenters,
+  onCreateCostCenter,
+  isCreatingCostCenter,
   onUpdateCostCenter,
   isUpdatingCostCenter,
   financialMonths,
@@ -152,6 +159,8 @@ export const FinancialConfigurationView: React.FC<
           isLoading={costCentersLoading}
           error={costCentersError}
           onRetry={onRetryCostCenters}
+          onCreateCostCenter={onCreateCostCenter}
+          isCreatingCostCenter={isCreatingCostCenter}
           onUpdateCostCenter={onUpdateCostCenter}
           isUpdatingCostCenter={isUpdatingCostCenter}
         />

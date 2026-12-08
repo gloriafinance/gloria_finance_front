@@ -124,18 +124,40 @@ export interface Translations {
     costCenterActive: string;
     costCenterInactive: string;
     costCenterEdit: string;
+    costCenterNew: string;
+    costCenterCreateTitle: string;
+    costCenterCreateSubtitle: string;
+    costCenterCreateAction: string;
+    costCenterCreateSuccess: string;
+    costCenterCreateError: string;
+    costCenterCodePlaceholder: string;
+    costCenterCodeHint: string;
+    costCenterCodeRequired: string;
+    costCenterCodeDuplicate: string;
     costCenterEditTitle: string;
     costCenterEditSubtitle: string;
     costCenterName: string;
+    costCenterNamePlaceholder: string;
+    costCenterNameRequired: string;
     costCenterDescription: string;
     costCenterResponsibleName: string;
+    costCenterResponsibleMember: string;
+    costCenterResponsiblePlaceholder: string;
+    costCenterResponsibleRequired: string;
+    costCenterNoMembers: string;
+    costCenterLoadingMembers: string;
+    costCenterMembersErrorTitle: string;
+    costCenterMembersErrorDescription: string;
+    costCenterMembersRetry: string;
     costCenterCategoryLabel: string;
     costCenterCategoryExampleLabel: string;
     costCenterUpdateError: string;
-    costCenterCategoryAdministration: string;
-    costCenterCategoryAdministrationExamples: string;
     costCenterCategoryOperationsExamples: string;
     costCenterCategoryMinistriesExamples: string;
+    costCenterCategorySpecialProjects: string;
+    costCenterCategorySpecialProjectsExamples: string;
+    costCenterCategoryAdministration: string;
+    costCenterCategoryAdministrationExamples: string;
     costCenterCategoryInfrastructure: string;
     costCenterCategoryInfrastructureExamples: string;
     costCenterCategoryMissionsEvangelism: string;
@@ -144,8 +166,6 @@ export interface Translations {
     costCenterCategorySocialActionExamples: string;
     costCenterCategoryEvents: string;
     costCenterCategoryEventsExamples: string;
-    costCenterCategorySpecialProjects: string;
-    costCenterCategorySpecialProjectsExamples: string;
     costCenterCategoryCommunicationTechnology: string;
     costCenterCategoryCommunicationTechnologyExamples: string;
     costCenterLoading: string;
@@ -1717,18 +1737,36 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterActive: "Ativo",
       costCenterInactive: "Inativo",
       costCenterEdit: "Editar",
+      costCenterNew: "Novo centro de custo",
+      costCenterCreateTitle: "Novo centro de custo",
+      costCenterCreateSubtitle: "Registre um departamento ou ministério para classificar os lançamentos.",
+      costCenterCreateAction: "Registrar centro de custo",
+      costCenterCreateSuccess: "Centro de custo registrado com sucesso.",
+      costCenterCreateError: "Não foi possível registrar o centro de custo.",
+      costCenterCodePlaceholder: "Ex.: CC-001",
+      costCenterCodeHint: "Código único do centro de custo dentro da igreja.",
+      costCenterCodeRequired: "Informe o código do centro de custo.",
+      costCenterCodeDuplicate: "Já existe um centro de custo com este código.",
       costCenterEditTitle: "Editar centro de custo",
       costCenterEditSubtitle: "Atualize as informações do centro de custo.",
       costCenterName: "Nome",
+      costCenterNamePlaceholder: "Ex.: Ministério de Louvor",
+      costCenterNameRequired: "Informe o nome do centro de custo.",
       costCenterDescription: "Descrição",
       costCenterResponsibleName: "Nome do responsável",
+      costCenterResponsibleMember: "Responsável (membro)",
+      costCenterResponsiblePlaceholder: "Busque um membro...",
+      costCenterResponsibleRequired: "Selecione o membro responsável.",
+      costCenterNoMembers: "Nenhum membro disponível.",
+      costCenterLoadingMembers: "Carregando membros...",
+      costCenterMembersErrorTitle: "Não foi possível carregar os membros",
+      costCenterMembersErrorDescription: "Sem a lista de membros não é possível escolher um responsável. Verifique a conexão e tente novamente.",
+      costCenterMembersRetry: "Tentar novamente",
       costCenterCategoryLabel: "Categoria",
       costCenterCategoryExampleLabel: "Exemplos",
       costCenterUpdateError: "Não foi possível atualizar o centro de custo.",
       costCenterCategoryAdministration: "Administração",
       costCenterCategoryAdministrationExamples: "Secretaria, Tesouraria, Contabilidade",
-      costCenterCategoryOperationsExamples: "Rotina diária, serviços e funcionamento da igreja",
-      costCenterCategoryMinistriesExamples: "Louvor, Infantil, Jovens, Mulheres",
       costCenterCategoryInfrastructure: "Infraestrutura",
       costCenterCategoryInfrastructureExamples: "Manutenção, Templo, Segurança",
       costCenterCategoryMissionsEvangelism: "Missões e evangelismo",
@@ -1737,10 +1775,12 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterCategorySocialActionExamples: "Assistência social, Cestas básicas",
       costCenterCategoryEvents: "Eventos",
       costCenterCategoryEventsExamples: "Congressos, Conferências, Retiros",
-      costCenterCategorySpecialProjects: "Projetos especiais",
-      costCenterCategorySpecialProjectsExamples: "Construção, Expansão, Reforma",
       costCenterCategoryCommunicationTechnology: "Comunicação e tecnologia",
       costCenterCategoryCommunicationTechnologyExamples: "Mídia, Transmissão, Informática",
+      costCenterCategoryOperationsExamples: "Rotina diária, serviços e funcionamento da igreja",
+      costCenterCategoryMinistriesExamples: "Louvor, Infantil, Jovens, Mulheres",
+      costCenterCategorySpecialProjects: "Projetos especiais",
+      costCenterCategorySpecialProjectsExamples: "Construção, Expansão, Reforma",
       costCenterLoading: "Carregando centros de custo...",
       costCenterErrorTitle: "Não foi possível carregar os centros de custo",
       costCenterErrorDescription: "Confira a conexão e tente carregar novamente.",
@@ -3406,18 +3446,36 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterActive: "Activo",
       costCenterInactive: "Inactivo",
       costCenterEdit: "Editar",
+      costCenterNew: "Nuevo centro de costo",
+      costCenterCreateTitle: "Nuevo centro de costo",
+      costCenterCreateSubtitle: "Registra un departamento o ministerio para clasificar los movimientos.",
+      costCenterCreateAction: "Registrar centro de costo",
+      costCenterCreateSuccess: "Centro de costo registrado correctamente.",
+      costCenterCreateError: "No se pudo registrar el centro de costo.",
+      costCenterCodePlaceholder: "Ej.: CC-001",
+      costCenterCodeHint: "Código único del centro de costo dentro de la iglesia.",
+      costCenterCodeRequired: "Ingresa el código del centro de costo.",
+      costCenterCodeDuplicate: "Ya existe un centro de costo con este código.",
       costCenterEditTitle: "Editar centro de costo",
       costCenterEditSubtitle: "Actualiza la información del centro de costo.",
       costCenterName: "Nombre",
+      costCenterNamePlaceholder: "Ej.: Ministerio de Alabanza",
+      costCenterNameRequired: "Ingresa el nombre del centro de costo.",
       costCenterDescription: "Descripción",
       costCenterResponsibleName: "Nombre del responsable",
+      costCenterResponsibleMember: "Responsable (miembro)",
+      costCenterResponsiblePlaceholder: "Busca un miembro...",
+      costCenterResponsibleRequired: "Selecciona el miembro responsable.",
+      costCenterNoMembers: "No hay miembros disponibles.",
+      costCenterLoadingMembers: "Cargando miembros...",
+      costCenterMembersErrorTitle: "No se pudieron cargar los miembros",
+      costCenterMembersErrorDescription: "Sin la lista de miembros no es posible elegir un responsable. Verifica la conexión e inténtalo de nuevo.",
+      costCenterMembersRetry: "Reintentar",
       costCenterCategoryLabel: "Categoría",
       costCenterCategoryExampleLabel: "Ejemplos",
       costCenterUpdateError: "No se pudo actualizar el centro de costo.",
       costCenterCategoryAdministration: "Administración",
       costCenterCategoryAdministrationExamples: "Secretaría, Tesorería, Contabilidad",
-      costCenterCategoryOperationsExamples: "Rutina diaria, servicios y funcionamiento de la iglesia",
-      costCenterCategoryMinistriesExamples: "Alabanza, Infantil, Jóvenes, Mujeres",
       costCenterCategoryInfrastructure: "Infraestructura",
       costCenterCategoryInfrastructureExamples: "Mantenimiento, Templo, Seguridad",
       costCenterCategoryMissionsEvangelism: "Misiones y evangelismo",
@@ -3426,10 +3484,12 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterCategorySocialActionExamples: "Asistencia social, Canastas básicas",
       costCenterCategoryEvents: "Eventos",
       costCenterCategoryEventsExamples: "Congresos, Conferencias, Retiros",
-      costCenterCategorySpecialProjects: "Proyectos especiales",
-      costCenterCategorySpecialProjectsExamples: "Construcción, Expansión, Remodelación",
       costCenterCategoryCommunicationTechnology: "Comunicación y tecnología",
       costCenterCategoryCommunicationTechnologyExamples: "Medios, Transmisión, Informática",
+      costCenterCategoryOperationsExamples: "Rutina diaria, servicios y funcionamiento de la iglesia",
+      costCenterCategoryMinistriesExamples: "Alabanza, Infantil, Jóvenes, Mujeres",
+      costCenterCategorySpecialProjects: "Proyectos especiales",
+      costCenterCategorySpecialProjectsExamples: "Construcción, Expansión, Remodelación",
       costCenterLoading: "Cargando centros de costo...",
       costCenterErrorTitle: "No se pudieron cargar los centros de costo",
       costCenterErrorDescription: "Verifica la conexión e inténtalo de nuevo.",
@@ -5098,18 +5158,36 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterActive: "Active",
       costCenterInactive: "Inactive",
       costCenterEdit: "Edit",
+      costCenterNew: "New cost center",
+      costCenterCreateTitle: "New cost center",
+      costCenterCreateSubtitle: "Register a department or ministry to classify transactions.",
+      costCenterCreateAction: "Register cost center",
+      costCenterCreateSuccess: "Cost center registered successfully.",
+      costCenterCreateError: "Could not register the cost center.",
+      costCenterCodePlaceholder: "e.g. CC-001",
+      costCenterCodeHint: "Unique cost center code within the church.",
+      costCenterCodeRequired: "Enter the cost center code.",
+      costCenterCodeDuplicate: "A cost center with this code already exists.",
       costCenterEditTitle: "Edit cost center",
       costCenterEditSubtitle: "Update the cost center information.",
       costCenterName: "Name",
+      costCenterNamePlaceholder: "e.g. Worship Ministry",
+      costCenterNameRequired: "Enter the cost center name.",
       costCenterDescription: "Description",
       costCenterResponsibleName: "Responsible person's name",
+      costCenterResponsibleMember: "Responsible (member)",
+      costCenterResponsiblePlaceholder: "Search for a member...",
+      costCenterResponsibleRequired: "Select the responsible member.",
+      costCenterNoMembers: "No members available.",
+      costCenterLoadingMembers: "Loading members...",
+      costCenterMembersErrorTitle: "Could not load members",
+      costCenterMembersErrorDescription: "Without the member list you cannot choose a responsible member. Check your connection and try again.",
+      costCenterMembersRetry: "Try again",
       costCenterCategoryLabel: "Category",
       costCenterCategoryExampleLabel: "Examples",
       costCenterUpdateError: "Could not update the cost center.",
       costCenterCategoryAdministration: "Administration",
       costCenterCategoryAdministrationExamples: "Office, Treasury, Accounting",
-      costCenterCategoryOperationsExamples: "Daily routines, services, and church operations",
-      costCenterCategoryMinistriesExamples: "Worship, Children, Youth, Women",
       costCenterCategoryInfrastructure: "Infrastructure",
       costCenterCategoryInfrastructureExamples: "Maintenance, Temple, Security",
       costCenterCategoryMissionsEvangelism: "Missions and evangelism",
@@ -5118,10 +5196,12 @@ export const translations: Record<SupportedLang, Translations> = {
       costCenterCategorySocialActionExamples: "Social assistance, Food baskets",
       costCenterCategoryEvents: "Events",
       costCenterCategoryEventsExamples: "Congresses, Conferences, Retreats",
-      costCenterCategorySpecialProjects: "Special projects",
-      costCenterCategorySpecialProjectsExamples: "Construction, Expansion, Renovation",
       costCenterCategoryCommunicationTechnology: "Communication and technology",
       costCenterCategoryCommunicationTechnologyExamples: "Media, Broadcasting, IT",
+      costCenterCategoryOperationsExamples: "Daily routines, services, and church operations",
+      costCenterCategoryMinistriesExamples: "Worship, Children, Youth, Women",
+      costCenterCategorySpecialProjects: "Special projects",
+      costCenterCategorySpecialProjectsExamples: "Construction, Expansion, Renovation",
       costCenterLoading: "Loading cost centers...",
       costCenterErrorTitle: "Could not load cost centers",
       costCenterErrorDescription: "Check your connection and try again.",

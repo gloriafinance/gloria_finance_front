@@ -154,6 +154,23 @@ export interface ApiCostCenterResponsible {
   phone?: string;
 }
 
+/**
+ * Categorías de centro de costo del producto, compartidas por el alta y la
+ * edición. La documentación del endpoint POST/PUT declara un enum más corto
+ * (OPERATIONS, MINISTRIES, ESPECIAL_PROJECT); se conserva el catálogo completo
+ * hasta confirmar el contrato definitivo con el backend.
+ */
+export type ApiCostCenterCategory =
+  | 'ADMINISTRATION'
+  | 'OPERATIONS'
+  | 'MINISTRIES'
+  | 'INFRASTRUCTURE'
+  | 'MISSIONS_EVANGELISM'
+  | 'SOCIAL_ACTION'
+  | 'EVENTS'
+  | 'ESPECIAL_PROJECT'
+  | 'COMMUNICATION_TECHNOLOGY';
+
 export interface ApiCostCenter {
   costCenterId: string;
   active: boolean;
@@ -161,6 +178,7 @@ export interface ApiCostCenter {
   description?: string;
   responsible?: ApiCostCenterResponsible | null;
   churchId: string;
+  /** Puede contener valores legados fuera del enum vigente de la API. */
   category?: string;
   createdAt?: string;
 }
@@ -171,6 +189,21 @@ export interface ApiCostCenterOption extends ApiCostCenter {
 
 export interface UpdateApiCostCenterRequest extends ApiCostCenter {
   responsible: ApiCostCenterResponsible | null;
+}
+
+/**
+ * Contrato POST /api/v1/finance/configuration/cost-center
+ * Nota: el alta exige `responsibleMemberId` (ID de miembro), mientras que la
+ * actualización (PUT) recibe el objeto `responsible` anidado.
+ */
+export interface CreateApiCostCenterRequest {
+  costCenterId: string;
+  active: boolean;
+  name: string;
+  churchId: string;
+  responsibleMemberId: string;
+  category: ApiCostCenterCategory;
+  description?: string;
 }
 
 export interface FinancialMonth {

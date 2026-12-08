@@ -1,12 +1,21 @@
 import type { Translations } from './translations';
+import type { ApiCostCenterCategory } from '../types/gloria';
 
 type FinancialConfigurationTranslations = Translations['financialConfiguration'];
 
 export interface CostCenterCategoryOption {
-  code: string;
+  code: ApiCostCenterCategory;
   label: string;
   examples: string;
 }
+
+/**
+ * Catálogo de categorías de centro de costo compartido por el alta y la
+ * edición. La documentación del endpoint POST/PUT declara un enum más corto
+ * (OPERATIONS, MINISTRIES, ESPECIAL_PROJECT); se mantiene el catálogo completo
+ * del producto hasta confirmar el contrato definitivo con el backend.
+ */
+export const DEFAULT_COST_CENTER_CATEGORY: ApiCostCenterCategory = 'OPERATIONS';
 
 export function getCostCenterCategoryOptions(
   text: FinancialConfigurationTranslations
