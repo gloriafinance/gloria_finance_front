@@ -3,6 +3,7 @@ import { AlertTriangle, Landmark } from 'lucide-react';
 import type { ApiAvailabilityAccount } from '../../services/dashboardApiService';
 import type { UpdateAvailabilityAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { negativeAmountClass } from '../../lib/formatters';
 import { Badge, Button, FormField, Input, Modal, Switch } from '../ui';
 
 interface AvailabilityAccountEditModalProps {
@@ -94,7 +95,12 @@ export const AvailabilityAccountEditModal: React.FC<
                 {typeLabel}
               </Badge>
             </div>
-            <p className="font-mono text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
+            <p
+              className={`font-mono text-sm font-bold tabular-nums ${
+                negativeAmountClass(account.balance ?? 0) ||
+                'text-slate-900 dark:text-slate-100'
+              }`}
+            >
               {balanceText}
             </p>
           </div>
