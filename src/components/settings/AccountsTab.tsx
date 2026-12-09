@@ -6,6 +6,7 @@ import {
   CreditCard,
   Landmark,
   Pencil,
+  Plus,
   Sparkles,
   Wallet,
 } from 'lucide-react';
@@ -22,14 +23,20 @@ import {
 } from '../../lib/formatters';
 import { Badge, Button, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
+import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
-import type { UpdateAvailabilityAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
+import type {
+  CreateAvailabilityAccountInput,
+  UpdateAvailabilityAccountInput,
+} from '../../hooks/useFinancialRecordsApiQueries';
 
 interface AccountsTabProps {
   accounts: ApiAvailabilityAccount[];
   isLoading: boolean;
   error: unknown;
   onRetry: () => void;
+  onCreateAccount: (input: CreateAvailabilityAccountInput) => Promise<unknown>;
+  isCreatingAccount: boolean;
   onUpdateAccount: (input: UpdateAvailabilityAccountInput) => Promise<unknown>;
   isUpdatingAccount: boolean;
   church: ChurchTenant;
@@ -41,6 +48,8 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   isLoading,
   error,
   onRetry,
+  onCreateAccount,
+  isCreatingAccount,
   onUpdateAccount,
   isUpdatingAccount,
   church,
@@ -49,6 +58,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
 
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingAccount, setEditingAccount] =
     useState<ApiAvailabilityAccount | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -63,6 +73,12 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   useMountEffect(() => () => {
     if (toastTimeout.current) window.clearTimeout(toastTimeout.current);
   });
+
+  const handleCreate = async (input: CreateAvailabilityAccountInput) => {
+    const result = await onCreateAccount(input);
+    showToast(text.accountsCreateSuccess);
+    return result;
+  };
 
   const handleUpdate = async (input: UpdateAvailabilityAccountInput) => {
     const result = await onUpdateAccount(input);
@@ -185,6 +201,15 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
             {text.accountsSubtitle}
           </p>
         </div>
+        <Button
+          variant="primary"
+          size="md"
+          icon={<Plus className="w-4 h-4" />}
+          onClick={() => setIsCreateOpen(true)}
+          disabled={isLoading}
+        >
+          {text.accountsNew}
+        </Button>
       </header>
 
       {/* Asaas / Gateway Connection Banner */}
@@ -244,6 +269,16 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           icon={<Landmark className="h-5 w-5" />}
           title={text.accountsEmptyTitle}
           description={text.accountsEmptyDescription}
+          action={(
+            <Button
+              variant="primary"
+              size="sm"
+              icon={<Plus className="w-3.5 h-3.5" />}
+              onClick={() => setIsCreateOpen(true)}
+            >
+              {text.accountsNew}
+            </Button>
+          )}
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -328,6 +363,15 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
             );
           })}
         </div>
+      )}
+
+      {isCreateOpen && (
+        <AvailabilityAccountCreateModal
+          defaultSymbol={baseSymbol}
+          isSaving={isCreatingAccount}
+          onClose={() => setIsCreateOpen(false)}
+          onSave={handleCreate}
+        />
       )}
 
       {editingAccount && (

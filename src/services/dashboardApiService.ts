@@ -197,6 +197,18 @@ export interface ApiAvailabilityAccount {
   } | null;
 }
 
+// POST /api/v1/finance/configuration/availability-account
+// Nota: `availabilityAccountId` se omite a propósito; el identificador lo
+// asigna el backend al crear.
+export interface CreateApiAvailabilityAccountRequest {
+  churchId: string;
+  accountName: string;
+  active: boolean;
+  accountType: 'BANK' | 'CASH' | 'WALLET' | 'INVESTMENT';
+  symbol: string;
+  balance: number;
+}
+
 // PUT /api/v1/finance/configuration/availability-account/{availabilityAccountId}
 export interface UpdateApiAvailabilityAccountRequest {
   availabilityAccountId: string;
@@ -282,6 +294,18 @@ export const DashboardApiService = {
   async getAvailabilityAccounts(churchId: string): Promise<ApiAvailabilityAccount[]> {
     return gloriaApiFetch<ApiAvailabilityAccount[]>(
       `/api/v1/finance/configuration/availability-account/${churchId}`
+    );
+  },
+
+  async createAvailabilityAccount(
+    payload: CreateApiAvailabilityAccountRequest
+  ): Promise<{ message?: string }> {
+    return gloriaApiFetch<{ message?: string }>(
+      '/api/v1/finance/configuration/availability-account',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
     );
   },
 

@@ -216,6 +216,24 @@ export interface Translations {
     accountsNameRequired: string;
     accountsUpdateSuccess: string;
     accountsUpdateError: string;
+    accountsNew: string;
+    accountsCreateTitle: string;
+    accountsCreateSubtitle: string;
+    accountsCreateAction: string;
+    accountsCreateSuccess: string;
+    accountsCreateError: string;
+    accountsBalanceField: string;
+    accountsTypeLabel: string;
+    accountsTypePlaceholder: string;
+    accountsTypeRequired: string;
+    accountsCurrencyLabel: string;
+    currencyReal: string;
+    currencyBolivar: string;
+    currencyDollar: string;
+    currencySonic: string;
+    currencyBitcoin: string;
+    currencyTether: string;
+    currencyGrams: string;
     monthsTab: string;
     conceptCatalog: string;
     conceptSubtitle: string;
@@ -1862,6 +1880,24 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Informe o nome da conta.",
       accountsUpdateSuccess: "Conta atualizada com sucesso.",
       accountsUpdateError: "Não foi possível atualizar a conta.",
+      accountsNew: "Nova conta",
+      accountsCreateTitle: "Nova conta de disponibilidade",
+      accountsCreateSubtitle: "Registre uma conta da tesouraria com moeda, saldo inicial e tipo.",
+      accountsCreateAction: "Registrar conta",
+      accountsCreateSuccess: "Conta registrada com sucesso.",
+      accountsCreateError: "Não foi possível registrar a conta.",
+      accountsBalanceField: "Saldo",
+      accountsTypeLabel: "Tipo",
+      accountsTypePlaceholder: "Selecione o tipo",
+      accountsTypeRequired: "Selecione o tipo da conta.",
+      accountsCurrencyLabel: "Moeda",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dólar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Gramas",
       monthsTab: "Meses Financeiros",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
@@ -3604,6 +3640,24 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Ingresa el nombre de la cuenta.",
       accountsUpdateSuccess: "Cuenta actualizada correctamente.",
       accountsUpdateError: "No se pudo actualizar la cuenta.",
+      accountsNew: "Nueva cuenta",
+      accountsCreateTitle: "Nueva cuenta de disponibilidad",
+      accountsCreateSubtitle: "Registra una cuenta de tesorería con moneda, saldo inicial y tipo.",
+      accountsCreateAction: "Registrar cuenta",
+      accountsCreateSuccess: "Cuenta registrada correctamente.",
+      accountsCreateError: "No se pudo registrar la cuenta.",
+      accountsBalanceField: "Saldo",
+      accountsTypeLabel: "Tipo",
+      accountsTypePlaceholder: "Selecciona el tipo",
+      accountsTypeRequired: "Selecciona el tipo de cuenta.",
+      accountsCurrencyLabel: "Moneda",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dólar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Gramos",
       monthsTab: "Meses Financieros",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
@@ -5349,6 +5403,24 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Enter the account name.",
       accountsUpdateSuccess: "Account updated successfully.",
       accountsUpdateError: "Could not update the account.",
+      accountsNew: "New account",
+      accountsCreateTitle: "New treasury account",
+      accountsCreateSubtitle: "Register a treasury account with its currency, opening balance and type.",
+      accountsCreateAction: "Register account",
+      accountsCreateSuccess: "Account registered successfully.",
+      accountsCreateError: "Could not register the account.",
+      accountsBalanceField: "Balance",
+      accountsTypeLabel: "Type",
+      accountsTypePlaceholder: "Select the type",
+      accountsTypeRequired: "Select the account type.",
+      accountsCurrencyLabel: "Currency",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dollar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Grams",
       monthsTab: "Financial Months",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",
