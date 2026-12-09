@@ -150,6 +150,45 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </div>
       </header>
 
+      {/* Asaas / Gateway Connection Banner */}
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-5 text-xs sm:flex-row sm:items-center">
+        <div className="flex items-start gap-3">
+          <div className="rounded-xl bg-blue-600 p-2.5 font-bold text-white">
+            ASAAS
+          </div>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h4 className="text-sm font-bold text-blue-950">
+                {text.accountsAsaasTitle}
+              </h4>
+              <Badge
+                variant={church.asaasConnect ? 'success' : 'warning'}
+                size="sm"
+              >
+                {church.asaasConnect
+                  ? text.accountsAsaasConnected
+                  : text.accountsAsaasDisconnected}
+              </Badge>
+            </div>
+            <p className="mt-0.5 text-blue-800/80">
+              {text.accountsAsaasDescription}
+            </p>
+          </div>
+        </div>
+        <Button
+          type="button"
+          variant={church.asaasConnect ? 'success' : 'info'}
+          size="md"
+          onClick={() => {
+            onUpdateChurch({ ...church, asaasConnect: !church.asaasConnect });
+          }}
+        >
+          {church.asaasConnect
+            ? text.accountsAsaasConnectedAction
+            : text.accountsAsaasConnect}
+        </Button>
+      </div>
+
       {isLoading ? (
         <LoadingState compact title={text.accountsLoading} />
       ) : error ? (
@@ -242,35 +281,6 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </div>
       )}
 
-      {/* Asaas / Gateway Connection Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
-        <div className="flex items-start gap-3">
-          <div className="p-2.5 rounded-xl bg-blue-600 text-white font-bold">ASAAS</div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h4 className="font-bold text-blue-950 text-sm">
-                Pasarela Bancaria Asaas / PIX Automatizada
-              </h4>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${church.asaasConnect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-100 text-amber-800 border border-amber-300'}`}>
-                {church.asaasConnect ? 'Conectado a Asaas' : 'Desconectado'}
-              </span>
-            </div>
-            <p className="text-blue-800/80 mt-0.5">
-              Endpoint: <code>/api/v1/bank/asaas/connect</code>. Sincronización de cobranzas bancarias, PIX y conciliación de cuentas por cobrar.
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            const nextState = !church.asaasConnect;
-            onUpdateChurch({ ...church, asaasConnect: nextState });
-          }}
-          className={`px-4 py-2 rounded-xl font-bold shrink-0 shadow-sm transition-colors ${church.asaasConnect ? 'bg-[#3bd501] hover:bg-[#32b901] text-slate-900' : 'bg-blue-600 hover:bg-blue-500 text-white'}`}
-        >
-          {church.asaasConnect ? 'Cuenta Conectada (Activa)' : 'Conectar Asaas'}
-        </button>
-      </div>
     </section>
   );
 };

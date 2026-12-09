@@ -202,6 +202,12 @@ export interface Translations {
     accountsActive: string;
     accountsInactive: string;
     accountsCountUnit: string;
+    accountsAsaasTitle: string;
+    accountsAsaasDescription: string;
+    accountsAsaasConnected: string;
+    accountsAsaasDisconnected: string;
+    accountsAsaasConnect: string;
+    accountsAsaasConnectedAction: string;
     monthsTab: string;
     conceptCatalog: string;
     conceptSubtitle: string;
@@ -1834,6 +1840,12 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsActive: "Ativa",
       accountsInactive: "Inativa",
       accountsCountUnit: "contas",
+      accountsAsaasTitle: "Gateway bancário Asaas / PIX automatizado",
+      accountsAsaasDescription: "Sincronização de cobranças bancárias, PIX e conciliação de contas a receber.",
+      accountsAsaasConnected: "Conectado ao Asaas",
+      accountsAsaasDisconnected: "Desconectado",
+      accountsAsaasConnect: "Conectar Asaas",
+      accountsAsaasConnectedAction: "Conta conectada",
       monthsTab: "Meses Financeiros",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
@@ -3562,6 +3574,12 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsActive: "Activa",
       accountsInactive: "Inactiva",
       accountsCountUnit: "cuentas",
+      accountsAsaasTitle: "Pasarela bancaria Asaas / PIX automatizada",
+      accountsAsaasDescription: "Sincronización de cobranzas bancarias, PIX y conciliación de cuentas por cobrar.",
+      accountsAsaasConnected: "Conectado a Asaas",
+      accountsAsaasDisconnected: "Desconectado",
+      accountsAsaasConnect: "Conectar Asaas",
+      accountsAsaasConnectedAction: "Cuenta conectada",
       monthsTab: "Meses Financieros",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
@@ -5293,6 +5311,12 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsActive: "Active",
       accountsInactive: "Inactive",
       accountsCountUnit: "accounts",
+      accountsAsaasTitle: "Asaas banking gateway / automated PIX",
+      accountsAsaasDescription: "Bank collection sync, PIX, and accounts receivable reconciliation.",
+      accountsAsaasConnected: "Connected to Asaas",
+      accountsAsaasDisconnected: "Disconnected",
+      accountsAsaasConnect: "Connect Asaas",
+      accountsAsaasConnectedAction: "Account connected",
       monthsTab: "Financial Months",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",

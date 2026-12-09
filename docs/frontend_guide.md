@@ -103,6 +103,16 @@ import {
 </FormField>
 ```
 
+Regra prática:
+
+- se o arquivo mistura UI, validação, chamadas de API e transformação de dados, ele está grande demais
+- se uma tela precisa ser lida de cima para baixo para entender comportamento complexo, ela deve ser dividida
+
+Quando um fluxo crescer demais para uma única página:
+
+- extrair um controller hook para coordenar a tela
+- extrair subcomponentes para formulário, listagem, detalhe ou drawer
+- manter a página como ponto de composição, não como depósito de lógica
 ---
 
 ## 4. Estándar de Listados: Tablas Financieras vs. Cards Operativos
