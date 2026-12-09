@@ -45,17 +45,34 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   );
 
   const getAccountIcon = (type: string) => {
+    const baseClass = 'mt-0.5 h-4 w-4 shrink-0';
     switch (type) {
       case 'BANK':
-        return <Building2 className="h-4 w-4" />;
+        return (
+          <Building2
+            className={`${baseClass} text-[#462371] dark:text-purple-300`}
+          />
+        );
       case 'CASH':
-        return <Coins className="h-4 w-4" />;
+        return (
+          <Coins
+            className={`${baseClass} text-emerald-600 dark:text-emerald-400`}
+          />
+        );
       case 'INVESTMENT':
-        return <Sparkles className="h-4 w-4" />;
+        return (
+          <Sparkles className={`${baseClass} text-blue-600 dark:text-blue-400`} />
+        );
       case 'WALLET':
-        return <Wallet className="h-4 w-4" />;
+        return (
+          <Wallet className={`${baseClass} text-sky-600 dark:text-sky-400`} />
+        );
       default:
-        return <CreditCard className="h-4 w-4" />;
+        return (
+          <CreditCard
+            className={`${baseClass} text-slate-500 dark:text-slate-400`}
+          />
+        );
     }
   };
 
@@ -167,9 +184,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex min-w-0 items-start gap-2">
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#462371] dark:bg-purple-950/60 dark:text-purple-300">
-                      {getAccountIcon(account.accountType)}
-                    </span>
+                    {getAccountIcon(account.accountType)}
                     <div className="min-w-0">
                       <h3 className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
                         {account.accountName}
@@ -218,10 +233,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
 
                 {lastMove && (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {text.accountsLastMove}:{' '}
-                    <span className="font-medium text-slate-700 dark:text-slate-300">
-                      {lastMove}
-                    </span>
+                    {text.accountsLastMove}: {lastMove}
                   </p>
                 )}
               </article>
