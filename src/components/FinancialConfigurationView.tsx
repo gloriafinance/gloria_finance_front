@@ -18,6 +18,7 @@ import type { TabItem } from './ui';
 import type { SaveFinancialConceptInput } from '../hooks/useFinancialRecordsApiQueries';
 import type {
   CreateCostCenterInput,
+  UpdateAvailabilityAccountInput,
   UpdateCostCenterInput,
 } from '../hooks/useFinancialRecordsApiQueries';
 import type { ApiAvailabilityAccount } from '../services/dashboardApiService';
@@ -35,6 +36,10 @@ interface FinancialConfigurationViewProps {
   availabilityAccountsLoading: boolean;
   availabilityAccountsError: unknown;
   onRetryAvailabilityAccounts: () => void;
+  onUpdateAvailabilityAccount: (
+    input: UpdateAvailabilityAccountInput
+  ) => Promise<unknown>;
+  isUpdatingAvailabilityAccount: boolean;
   concepts: FinancialConcept[];
   conceptsLoading: boolean;
   conceptsError: unknown;
@@ -70,6 +75,8 @@ export const FinancialConfigurationView: React.FC<
   availabilityAccountsLoading,
   availabilityAccountsError,
   onRetryAvailabilityAccounts,
+  onUpdateAvailabilityAccount,
+  isUpdatingAvailabilityAccount,
   concepts,
   conceptsLoading,
   conceptsError,
@@ -178,6 +185,8 @@ export const FinancialConfigurationView: React.FC<
           isLoading={availabilityAccountsLoading}
           error={availabilityAccountsError}
           onRetry={onRetryAvailabilityAccounts}
+          onUpdateAccount={onUpdateAvailabilityAccount}
+          isUpdatingAccount={isUpdatingAvailabilityAccount}
           church={church}
           onUpdateChurch={onUpdateChurch}
         />
