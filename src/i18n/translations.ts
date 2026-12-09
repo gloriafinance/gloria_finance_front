@@ -208,6 +208,14 @@ export interface Translations {
     accountsAsaasDisconnected: string;
     accountsAsaasConnect: string;
     accountsAsaasConnectedAction: string;
+    accountsEdit: string;
+    accountsEditTitle: string;
+    accountsEditSubtitle: string;
+    accountsNameLabel: string;
+    accountsNamePlaceholder: string;
+    accountsNameRequired: string;
+    accountsUpdateSuccess: string;
+    accountsUpdateError: string;
     monthsTab: string;
     conceptCatalog: string;
     conceptSubtitle: string;
@@ -1846,6 +1854,14 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsAsaasDisconnected: "Desconectado",
       accountsAsaasConnect: "Conectar Asaas",
       accountsAsaasConnectedAction: "Conta conectada",
+      accountsEdit: "Editar",
+      accountsEditTitle: "Editar conta do tesouro",
+      accountsEditSubtitle: "Atualize o nome e o status da conta.",
+      accountsNameLabel: "Nome da conta",
+      accountsNamePlaceholder: "Ex.: Conta corrente principal",
+      accountsNameRequired: "Informe o nome da conta.",
+      accountsUpdateSuccess: "Conta atualizada com sucesso.",
+      accountsUpdateError: "Não foi possível atualizar a conta.",
       monthsTab: "Meses Financeiros",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
@@ -3580,6 +3596,14 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsAsaasDisconnected: "Desconectado",
       accountsAsaasConnect: "Conectar Asaas",
       accountsAsaasConnectedAction: "Cuenta conectada",
+      accountsEdit: "Editar",
+      accountsEditTitle: "Editar cuenta de tesorería",
+      accountsEditSubtitle: "Actualiza el nombre y el estado de la cuenta.",
+      accountsNameLabel: "Nombre de la cuenta",
+      accountsNamePlaceholder: "Ej.: Cuenta corriente principal",
+      accountsNameRequired: "Ingresa el nombre de la cuenta.",
+      accountsUpdateSuccess: "Cuenta actualizada correctamente.",
+      accountsUpdateError: "No se pudo actualizar la cuenta.",
       monthsTab: "Meses Financieros",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
@@ -5317,6 +5341,14 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsAsaasDisconnected: "Disconnected",
       accountsAsaasConnect: "Connect Asaas",
       accountsAsaasConnectedAction: "Account connected",
+      accountsEdit: "Edit",
+      accountsEditTitle: "Edit treasury account",
+      accountsEditSubtitle: "Update the account name and status.",
+      accountsNameLabel: "Account name",
+      accountsNamePlaceholder: "e.g. Main checking account",
+      accountsNameRequired: "Enter the account name.",
+      accountsUpdateSuccess: "Account updated successfully.",
+      accountsUpdateError: "Could not update the account.",
       monthsTab: "Financial Months",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",

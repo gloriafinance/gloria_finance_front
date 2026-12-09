@@ -8,6 +8,7 @@ import {
   useCostCentersQuery,
   useFinancialConceptsQuery,
   useSaveFinancialConceptMutation,
+  useUpdateAvailabilityAccountMutation,
   useUpdateCostCenterMutation,
 } from '../hooks/useFinancialRecordsApiQueries';
 import { ConceptType, FilterFinancialConceptRequest, StatementCategory } from '../types/gloria';
@@ -17,6 +18,7 @@ export const FinancialConfigurationPage: React.FC = () => {
   const saveConceptMutation = useSaveFinancialConceptMutation();
   const createCostCenterMutation = useCreateCostCenterMutation();
   const updateCostCenterMutation = useUpdateCostCenterMutation();
+  const updateAvailabilityAccountMutation = useUpdateAvailabilityAccountMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
   const {
@@ -69,6 +71,10 @@ export const FinancialConfigurationPage: React.FC = () => {
       availabilityAccountsLoading={availabilityAccountsLoading}
       availabilityAccountsError={availabilityAccountsError}
       onRetryAvailabilityAccounts={() => void refetchAvailabilityAccounts()}
+      onUpdateAvailabilityAccount={(input) =>
+        updateAvailabilityAccountMutation.mutateAsync(input)
+      }
+      isUpdatingAvailabilityAccount={updateAvailabilityAccountMutation.isPending}
       concepts={concepts}
       conceptsLoading={conceptsLoading}
       conceptsError={conceptsError}

@@ -4,6 +4,7 @@ import {
   DashboardApiService,
   resolveVoucherUrl,
   type ApiAvailabilityAccount,
+  type UpdateApiAvailabilityAccountRequest,
 } from "../services/dashboardApiService";
 import {
   ApiFinancialRecordFilter,
@@ -578,6 +579,37 @@ export function useAvailabilityAccountsQuery() {
     },
     enabled: Boolean(token && churchId),
     staleTime: 1000 * 60 * 5,
+  });
+}
+
+export type UpdateAvailabilityAccountInput = Omit<
+  UpdateApiAvailabilityAccountRequest,
+  "churchId"
+>;
+
+/**
+ * Updates the name and status of a treasury availability account.
+ * PUT /api/v1/finance/configuration/availability-account/{availabilityAccountId}
+ */
+export function useUpdateAvailabilityAccountMutation() {
+  const queryClient = useQueryClient();
+  const localChurch = useGloriaStore((state) => state.church);
+  const sessionChurchId = useAuthStore((state) => state.churchSession?.churchId);
+
+  return useMutation({
+    mutationFn: async (input: UpdateAvailabilityAccountInput) => {
+      const churchId = sessionChurchId || localChurch?.id || "";
+      if (!churchId) throw new Error("CHURCH_ID_MISSING");
+      return DashboardApiService.updateAvailabilityAccount({ ...input, churchId });
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["availabilityAccounts"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["dashboard", "availability-accounts"],
+        }),
+      ]);
+    },
   });
 }
 

@@ -197,6 +197,14 @@ export interface ApiAvailabilityAccount {
   } | null;
 }
 
+// PUT /api/v1/finance/configuration/availability-account/{availabilityAccountId}
+export interface UpdateApiAvailabilityAccountRequest {
+  availabilityAccountId: string;
+  churchId: string;
+  accountName: string;
+  active: boolean;
+}
+
 // GET /api/v1/account-payable/dashboard-data
 export interface ApiPayablesDashboard {
   accountPayables?: Array<{
@@ -274,6 +282,20 @@ export const DashboardApiService = {
   async getAvailabilityAccounts(churchId: string): Promise<ApiAvailabilityAccount[]> {
     return gloriaApiFetch<ApiAvailabilityAccount[]>(
       `/api/v1/finance/configuration/availability-account/${churchId}`
+    );
+  },
+
+  async updateAvailabilityAccount(
+    payload: UpdateApiAvailabilityAccountRequest
+  ): Promise<{ message?: string }> {
+    return gloriaApiFetch<{ message?: string }>(
+      `/api/v1/finance/configuration/availability-account/${encodeURIComponent(
+        payload.availabilityAccountId
+      )}`,
+      {
+        method: 'PUT',
+        body: JSON.stringify(payload),
+      }
     );
   },
 
