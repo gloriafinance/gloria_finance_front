@@ -4,6 +4,7 @@ import {
   CurrencyFormatter,
   CurrencyType,
   getCurrencyTypeApiValue,
+  isFiatCurrency,
   resolveCurrencySymbol,
 } from '../../lib/formatters';
 import type { CreateAvailabilityAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
@@ -81,13 +82,25 @@ export const AvailabilityAccountCreateModal: React.FC<
     if (typeError) setTypeError('');
   };
 
+  /**
+   * Minor-unit digits for an amount, according to the destination precision
+   * (fiat 2, gold 3, crypto 8). Keeps the numeric amount intact when the
+   * currency changes instead of reinterpreting the previous digit string.
+   */
+  const toInputDigits = (amount: number, symbol: string) => {
+    const factor = isFiatCurrency(symbol) ? 100 : symbol === 'g' ? 1000 : 100000000;
+    return Math.round(amount * factor).toString();
+  };
+
   const handleCurrencyChange = (nextCurrency: CurrencyType) => {
     setCurrency(nextCurrency);
     if (!balanceText) return;
 
-    const digits = balanceText.replace(/\D/g, '');
     const nextSymbol = getCurrencyTypeApiValue(nextCurrency);
-    const reformatted = CurrencyFormatter.formatInput(digits, nextSymbol);
+    const reformatted = CurrencyFormatter.formatInput(
+      toInputDigits(balanceValue, nextSymbol),
+      nextSymbol
+    );
     setBalanceText(reformatted);
     setBalanceValue(CurrencyFormatter.cleanCurrency(reformatted, nextSymbol));
   };
