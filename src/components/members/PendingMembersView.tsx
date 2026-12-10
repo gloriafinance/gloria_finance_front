@@ -28,6 +28,7 @@ interface PendingMembersViewProps {
   onRetry: () => void;
   onPageChange: (page: number) => void;
   onItemsPerPageChange: (limit: number) => void;
+  onViewMember: (member: ChurchMember) => void;
   onApproveMember: (member: ChurchMember) => void;
   onRejectMember: (member: ChurchMember) => void;
 }
@@ -49,6 +50,7 @@ export const PendingMembersView: React.FC<PendingMembersViewProps> = ({
   onRetry,
   onPageChange,
   onItemsPerPageChange,
+  onViewMember,
   onApproveMember,
   onRejectMember,
 }) => {
@@ -144,6 +146,7 @@ export const PendingMembersView: React.FC<PendingMembersViewProps> = ({
                 member={member}
                 dateLabel={t.members.pendingRegisteredAt}
                 dateValue={member.createdAt}
+                onView={onViewMember}
                 onApprove={onApproveMember}
                 onReject={onRejectMember}
               />

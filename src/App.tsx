@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { RootLayout } from './layouts/RootLayout';
 import { AuthGuard } from './components/auth/AuthGuard';
 import { LoginPage } from './pages/LoginPage';
+import { MemberRegistrationPage } from './pages/MemberRegistrationPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FinancialRecordsPage } from './pages/FinancialRecordsPage';
 import { CommitmentsPage } from './pages/CommitmentsPage';
@@ -26,6 +27,16 @@ export default function App() {
     <Routes>
       {/* Standalone Authentication Route */}
       <Route path="/login" element={<LoginPage />} />
+
+      {/* Public member registration reached from the invitation link */}
+      <Route
+        path="/member-registration"
+        element={<MemberRegistrationPage />}
+      />
+      <Route
+        path="/member-registration/:token"
+        element={<MemberRegistrationPage />}
+      />
 
       {/* WhatsApp OAuth callback - protected but outside the ERP shell */}
       <Route

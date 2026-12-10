@@ -33,6 +33,29 @@ export interface ChurchMember extends ChurchMemberOption {
   createdAt?: string;
 }
 
+export interface ChurchMemberAddressDetails {
+  street?: string;
+  number?: string;
+  complement?: string;
+  district?: string;
+  city?: string;
+  state?: string;
+  zipCode?: string;
+}
+
+export interface ChurchMemberLgpdConsent {
+  accepted: boolean;
+  acceptedAt?: string;
+  source?: string;
+}
+
+export interface ChurchMemberDetail extends ChurchMember {
+  gender?: string;
+  addressDetails?: ChurchMemberAddressDetails;
+  lgpdConsent?: ChurchMemberLgpdConsent;
+  isMinister?: boolean;
+}
+
 export interface ChurchMemberListParams {
   page?: number;
   perPage?: number;
@@ -144,9 +167,13 @@ function normalizeMemberItem(raw: any, index: number): ChurchMember | null {
   const conversionDate =
     toText(raw.conversionDate || raw.memberSince || raw.joinedAt) || undefined;
   const baptismDate = toText(raw.baptismDate) || undefined;
-  const photoUrl =
-    toText(raw.photo || raw.photoUrl || raw.avatarUrl || raw.profilePhoto) ||
-    undefined;
+  const photoUrl = toAbsolutePhotoUrl(
+    raw.profilePhotoUrl ||
+      raw.photo ||
+      raw.photoUrl ||
+      raw.avatarUrl ||
+      raw.profilePhoto
+  );
   const createdAt = toText(raw.createdAt) || undefined;
 
   return {
@@ -163,6 +190,75 @@ function normalizeMemberItem(raw: any, index: number): ChurchMember | null {
     baptismDate,
     photoUrl,
     createdAt,
+  };
+}
+
+/**
+ * Member list endpoints may expose the internal storage path instead of a
+ * signed URL. Only absolute URLs can be rendered by the browser; paths are
+ * ignored so the card falls back to initials instead of a broken image.
+ */
+function toAbsolutePhotoUrl(value: unknown): string | undefined {
+  const text = toText(value);
+  if (!text) return undefined;
+  return /^https?:\/\//i.test(text) || text.startsWith('data:')
+    ? text
+    : undefined;
+}
+
+function normalizeAddressDetails(
+  rawAddress: unknown
+): ChurchMemberAddressDetails | undefined {
+  if (!rawAddress || typeof rawAddress !== 'object') return undefined;
+
+  const address = rawAddress as Record<string, unknown>;
+  const details: ChurchMemberAddressDetails = {
+    street: toText(address.street),
+    number: toText(address.number),
+    complement: toText(address.complement),
+    district: toText(address.district ?? address.neighborhood),
+    city: toText(address.city),
+    state: toText(address.state),
+    zipCode: toText(address.zipCode),
+  };
+
+  return Object.values(details).some((value) => value.length > 0)
+    ? details
+    : undefined;
+}
+
+function normalizeLgpdConsent(
+  rawConsent: unknown
+): ChurchMemberLgpdConsent | undefined {
+  if (!rawConsent || typeof rawConsent !== 'object') return undefined;
+
+  const consent = rawConsent as Record<string, unknown>;
+
+  return {
+    accepted: Boolean(consent.accepted),
+    acceptedAt: toText(consent.acceptedAt) || undefined,
+    source: toText(consent.source) || undefined,
+  };
+}
+
+function normalizeMemberDetail(raw: any): ChurchMemberDetail {
+  const base = normalizeMemberItem(raw, 0);
+
+  return {
+    ...(base ?? {
+      memberId: toText(raw?.memberId || raw?.id),
+      name: toText(raw?.name || raw?.fullName),
+      dni: '',
+      phone: '',
+      email: '',
+      address: '',
+      status: '',
+      isTreasurer: false,
+    }),
+    gender: toText(raw?.gender) || undefined,
+    addressDetails: normalizeAddressDetails(raw?.address),
+    lgpdConsent: normalizeLgpdConsent(raw?.lgpdConsent),
+    isMinister: Boolean(raw?.isMinister ?? false),
   };
 }
 
@@ -330,6 +426,21 @@ export const MemberApiService = {
       (pageParams) => this.listPendingReview(pageParams),
       params
     );
+  },
+
+  /**
+   * Fetches a pending-review member with the complete profile. The API signs
+   * the profile photo on this endpoint, so it is renderable by the browser.
+   * GET /api/v1/church/member/pending-review/{memberId}
+   */
+  async getPendingReviewMember(
+    memberId: string
+  ): Promise<ChurchMemberDetail> {
+    const raw = await gloriaApiFetch<any>(
+      `/api/v1/church/member/pending-review/${encodeURIComponent(memberId)}`
+    );
+
+    return normalizeMemberDetail(raw);
   },
 
   /**

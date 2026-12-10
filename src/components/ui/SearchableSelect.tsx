@@ -15,6 +15,11 @@ export interface SearchableSelectProps {
   options: SearchableSelectOption[];
   value: string;
   onChange: (value: string, option?: SearchableSelectOption | null) => void;
+  id?: string;
+  ariaLabel?: string;
+  sizeVariant?: 'md' | 'lg';
+  /** Hide the integrated search box for short option lists. */
+  searchable?: boolean;
   placeholder?: string;
   searchPlaceholder?: string;
   emptyText?: string;
@@ -31,6 +36,10 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
   options,
   value,
   onChange,
+  id,
+  ariaLabel,
+  sizeVariant = 'md',
+  searchable = true,
   placeholder = 'Selecione...',
   searchPlaceholder = 'Buscar...',
   emptyText = 'Nenhum resultado encontrado.',
@@ -151,6 +160,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
     onChange(option.value, option);
     setIsOpen(false);
     setSearchQuery('');
+    buttonRef.current?.focus();
   };
 
   const handleToggle = () => {
@@ -159,7 +169,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
     if (nextOpen) updateDropdownPosition();
     setIsOpen(nextOpen);
     setHighlightedIndex(0);
-    if (nextOpen) {
+    if (nextOpen && searchable) {
       setTimeout(() => {
         searchInputRef.current?.focus();
       }, 40);
@@ -196,13 +206,17 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
     <div ref={containerRef} className={`relative w-full min-w-0 font-sans ${className}`}>
       <button
         ref={buttonRef}
+        id={id}
         type="button"
         disabled={disabled}
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
-        className={`w-full min-w-0 px-3 py-2 bg-slate-50/80 dark:bg-slate-800/80 border rounded-xl text-xs text-left flex items-center justify-between gap-2 transition-all outline-hidden ${
+        aria-label={ariaLabel}
+        className={`w-full min-w-0 bg-slate-50/80 dark:bg-slate-800/80 border rounded-xl text-left flex items-center justify-between gap-2 transition-all outline-hidden ${
+          sizeVariant === 'lg' ? 'h-12 px-3.5 text-sm' : 'px-3 py-2 text-xs'
+        } ${
           hasError
             ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-700 text-rose-950 dark:text-rose-100'
             : isOpen
@@ -280,33 +294,35 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
             }}
           >
           {/* Integrated Search Input */}
-          <div className="p-2.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center gap-2">
-            <Search className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setHighlightedIndex(0);
-              }}
-              onKeyDown={handleKeyDown}
-              placeholder={searchPlaceholder}
-              className="w-full bg-transparent text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  searchInputRef.current?.focus();
+          {searchable && (
+            <div className="p-2.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/90 flex items-center gap-2">
+              <Search className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setHighlightedIndex(0);
                 }}
-                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-md"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            )}
-          </div>
+                onKeyDown={handleKeyDown}
+                placeholder={searchPlaceholder}
+                className="w-full bg-transparent text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-md"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Options List */}
           <div className="overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/60 p-1 flex-1">
