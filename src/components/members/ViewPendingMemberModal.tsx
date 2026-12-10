@@ -292,7 +292,7 @@ export const ViewPendingMemberModal: React.FC<
             )}
             {onApprove && (
               <Button
-                variant="success"
+                variant="primary"
                 size="md"
                 icon={<Check className="h-4 w-4" />}
                 onClick={() => {
