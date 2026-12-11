@@ -126,7 +126,7 @@ export const AsaasConnectPage: React.FC = () => {
           variant="outline"
           size="md"
           icon={<ArrowLeft className="h-4 w-4" />}
-          onClick={() => navigate('/settings')}
+          onClick={() => navigate('/financial-configuration?tab=accounts')}
         >
           {copy.back}
         </Button>
@@ -139,7 +139,7 @@ export const AsaasConnectPage: React.FC = () => {
               <Button
                 variant="primary"
                 size="md"
-                onClick={() => navigate('/settings')}
+                onClick={() => navigate('/financial-configuration?tab=accounts')}
               >
                 {copy.back}
               </Button>
@@ -156,7 +156,7 @@ export const AsaasConnectPage: React.FC = () => {
         <Button
           variant="ghost"
           size="xs"
-          onClick={() => navigate('/settings')}
+          onClick={() => navigate('/financial-configuration?tab=accounts')}
         >
           {copy.breadcrumbSettings}
         </Button>
@@ -164,7 +164,7 @@ export const AsaasConnectPage: React.FC = () => {
         <Button
           variant="ghost"
           size="xs"
-          onClick={() => navigate('/settings?tab=integrations')}
+          onClick={() => navigate('/financial-configuration?tab=accounts')}
         >
           {copy.breadcrumbIntegrations}
         </Button>
@@ -270,7 +270,7 @@ export const AsaasConnectPage: React.FC = () => {
             <Button
               variant="outline"
               size="md"
-              onClick={() => navigate('/settings?tab=integrations')}
+              onClick={() => navigate('/financial-configuration?tab=accounts')}
             >
               {copy.back}
             </Button>
@@ -406,7 +406,7 @@ export const AsaasConnectPage: React.FC = () => {
                   variant="outline"
                   size="md"
                   icon={<ArrowLeft className="h-4 w-4" />}
-                  onClick={() => navigate('/settings?tab=integrations')}
+                  onClick={() => navigate('/financial-configuration?tab=accounts')}
                   disabled={connectMutation.isPending}
                 >
                   {copy.back}

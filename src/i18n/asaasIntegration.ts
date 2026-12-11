@@ -143,8 +143,8 @@ export const asaasIntegrationCopy: Record<
       'A integração executa e sincroniza apenas operações autorizadas, com segurança.',
     close: 'Fechar',
     connectMyAccount: 'Conectar minha conta Asaas',
-    breadcrumbSettings: 'Configurações',
-    breadcrumbIntegrations: 'Integrações',
+    breadcrumbSettings: 'Configuração financeira',
+    breadcrumbIntegrations: 'Contas do Tesouro',
     pageTitle: 'Conectar conta Asaas',
     pageSubtitle:
       'Conecte sua conta e automatize o recebimento e a conciliação das contribuições da sua igreja.',
@@ -188,7 +188,7 @@ export const asaasIntegrationCopy: Record<
     successBank: 'Banco',
     successAgency: 'Agência',
     successAccount: 'Conta',
-    goToBanks: 'Ir para Bancos e contas',
+    goToBanks: 'Ir para Contas do Tesouro',
     errorInvalidKey:
       'API Key inválida ou sem permissões. Verifique a chave no Asaas.',
     errorProvider:
@@ -248,8 +248,8 @@ export const asaasIntegrationCopy: Record<
       'La integración ejecuta y sincroniza solo operaciones autorizadas, con seguridad.',
     close: 'Cerrar',
     connectMyAccount: 'Conectar mi cuenta Asaas',
-    breadcrumbSettings: 'Configuraciones',
-    breadcrumbIntegrations: 'Integraciones',
+    breadcrumbSettings: 'Configuración financiera',
+    breadcrumbIntegrations: 'Cuentas de Tesorería',
     pageTitle: 'Conectar cuenta Asaas',
     pageSubtitle:
       'Conecta tu cuenta y automatiza el cobro y la conciliación de las contribuciones de tu iglesia.',
@@ -293,7 +293,7 @@ export const asaasIntegrationCopy: Record<
     successBank: 'Banco',
     successAgency: 'Agencia',
     successAccount: 'Cuenta',
-    goToBanks: 'Ir a Bancos y cuentas',
+    goToBanks: 'Ir a Cuentas de Tesorería',
     errorInvalidKey:
       'API Key inválida o sin permisos. Verifica la clave en Asaas.',
     errorProvider:
@@ -351,8 +351,8 @@ export const asaasIntegrationCopy: Record<
       'The integration runs and syncs only authorized operations, securely.',
     close: 'Close',
     connectMyAccount: 'Connect my Asaas account',
-    breadcrumbSettings: 'Settings',
-    breadcrumbIntegrations: 'Integrations',
+    breadcrumbSettings: 'Financial settings',
+    breadcrumbIntegrations: 'Treasury Accounts',
     pageTitle: 'Connect Asaas account',
     pageSubtitle:
       'Connect your account and automate collection and reconciliation of your church contributions.',
@@ -396,7 +396,7 @@ export const asaasIntegrationCopy: Record<
     successBank: 'Bank',
     successAgency: 'Agency',
     successAccount: 'Account',
-    goToBanks: 'Go to Banks and accounts',
+    goToBanks: 'Go to Treasury Accounts',
     errorInvalidKey:
       'Invalid API Key or missing permissions. Check the key in Asaas.',
     errorProvider:

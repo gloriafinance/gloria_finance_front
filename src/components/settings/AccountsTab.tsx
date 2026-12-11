@@ -25,9 +25,9 @@ import {
 } from '../../lib/formatters';
 import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
-import { asaasIntegrationCopy } from '../../i18n/asaasIntegration';
 import { useAuthStore } from '../../store/useAuthStore';
 import { isBrazilCountry } from '../../lib/countries';
+import { AsaasHero } from '../integrations/AsaasHero';
 import { AsaasHowItWorksModal } from '../integrations/AsaasHowItWorksModal';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
@@ -65,7 +65,6 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
 }) => {
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
-  const asaasCopy = asaasIntegrationCopy[currentLang];
   const navigate = useNavigate();
   const authCountry = useAuthStore((state) => state.country);
   const knownCountries = [authCountry, church.country].filter(Boolean);
@@ -257,53 +256,15 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </Button>
       </header>
 
-      {/* Asaas / Gateway Connection Banner (Brazil only) */}
+      {/* Asaas connection is part of creating/connecting treasury accounts. */}
       {isBrazil && (
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-5 text-xs sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-blue-600 p-2.5 font-bold text-white">
-            ASAAS
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h4 className="text-sm font-bold text-blue-950">
-                {text.accountsAsaasTitle}
-              </h4>
-              <Badge
-                variant={church.asaasConnect ? 'success' : 'warning'}
-                size="sm"
-              >
-                {church.asaasConnect
-                  ? text.accountsAsaasConnected
-                  : text.accountsAsaasDisconnected}
-              </Badge>
-            </div>
-            <p className="mt-0.5 text-blue-800/80">
-              {text.accountsAsaasDescription}
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="md"
-            onClick={() => setIsAsaasHowOpen(true)}
-          >
-            {asaasCopy.ctaHow}
-          </Button>
-          <Button
-            type="button"
-            variant={church.asaasConnect ? 'success' : 'primary'}
-            size="md"
-            onClick={() => navigate('/settings/integrations/asaas')}
-          >
-            {church.asaasConnect
-              ? asaasCopy.ctaConnected
-              : asaasCopy.ctaConnect}
-          </Button>
-        </div>
-      </div>
+        <AsaasHero
+          connected={Boolean(church.asaasConnect)}
+          onConnect={() =>
+            navigate('/financial-configuration/accounts/asaas')
+          }
+          onHowItWorks={() => setIsAsaasHowOpen(true)}
+        />
       )}
 
       {isLoading ? (
@@ -437,7 +398,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         onClose={() => setIsAsaasHowOpen(false)}
         onConnect={() => {
           setIsAsaasHowOpen(false);
-          navigate('/settings/integrations/asaas');
+          navigate('/financial-configuration/accounts/asaas');
         }}
         connected={Boolean(church.asaasConnect)}
       />

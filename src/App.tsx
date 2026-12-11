@@ -83,7 +83,7 @@ export default function App() {
         />
         <Route path="/settings" element={<SettingsPage />} />
         <Route
-          path="/settings/integrations/asaas"
+          path="/financial-configuration/accounts/asaas"
           element={<AsaasConnectPage />}
         />
         <Route path="/ui-kit" element={<UiKitPage />} />
