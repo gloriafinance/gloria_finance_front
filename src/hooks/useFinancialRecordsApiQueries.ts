@@ -649,6 +649,27 @@ export function useUpdateAvailabilityAccountMutation() {
 }
 
 /**
+ * Deletes a treasury availability account.
+ * DELETE /api/v1/finance/configuration/availability-account/{availabilityAccountId}
+ */
+export function useDeleteAvailabilityAccountMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (availabilityAccountId: string) =>
+      DashboardApiService.deleteAvailabilityAccount(availabilityAccountId),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["availabilityAccounts"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["dashboard", "availability-accounts"],
+        }),
+      ]);
+    },
+  });
+}
+
+/**
  * Hook to query available cost centers (GET /api/v1/finance/configuration/cost-center/{churchId})
  */
 export function useCostCentersQuery() {

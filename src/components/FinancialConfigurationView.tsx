@@ -45,6 +45,10 @@ interface FinancialConfigurationViewProps {
     input: UpdateAvailabilityAccountInput
   ) => Promise<unknown>;
   isUpdatingAvailabilityAccount: boolean;
+  onDeleteAvailabilityAccount: (
+    availabilityAccountId: string
+  ) => Promise<unknown>;
+  isDeletingAvailabilityAccount: boolean;
   concepts: FinancialConcept[];
   conceptsLoading: boolean;
   conceptsError: unknown;
@@ -84,6 +88,8 @@ export const FinancialConfigurationView: React.FC<
   isCreatingAvailabilityAccount,
   onUpdateAvailabilityAccount,
   isUpdatingAvailabilityAccount,
+  onDeleteAvailabilityAccount,
+  isDeletingAvailabilityAccount,
   concepts,
   conceptsLoading,
   conceptsError,
@@ -196,6 +202,8 @@ export const FinancialConfigurationView: React.FC<
           isCreatingAccount={isCreatingAvailabilityAccount}
           onUpdateAccount={onUpdateAvailabilityAccount}
           isUpdatingAccount={isUpdatingAvailabilityAccount}
+          onDeleteAccount={onDeleteAvailabilityAccount}
+          isDeletingAccount={isDeletingAvailabilityAccount}
           church={church}
           onUpdateChurch={onUpdateChurch}
         />
