@@ -325,6 +325,17 @@ export const DashboardApiService = {
     );
   },
 
+  async deleteAvailabilityAccount(
+    availabilityAccountId: string
+  ): Promise<{ message?: string }> {
+    return gloriaApiFetch<{ message?: string }>(
+      `/api/v1/finance/configuration/availability-account/${encodeURIComponent(
+        availabilityAccountId
+      )}`,
+      { method: 'DELETE' }
+    );
+  },
+
   // 3. Fetch Accounts Payable Dashboard (GET /api/v1/account-payable/dashboard-data)
   async getPayablesDashboard(): Promise<ApiPayablesDashboard> {
     return gloriaApiFetch<ApiPayablesDashboard>('/api/v1/account-payable/dashboard-data');
