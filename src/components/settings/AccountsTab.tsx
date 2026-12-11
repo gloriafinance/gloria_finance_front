@@ -256,10 +256,10 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </Button>
       </header>
 
-      {/* Asaas connection is part of creating/connecting treasury accounts. */}
-      {isBrazil && (
+      {/* Only invite Brazilian churches that have not connected Asaas yet. */}
+      {isBrazil && !church.asaasConnect && (
         <AsaasHero
-          connected={Boolean(church.asaasConnect)}
+          connected={false}
           onConnect={() => setIsAsaasConnectOpen(true)}
           onHowItWorks={() => setIsAsaasHowOpen(true)}
         />
