@@ -2505,11 +2505,11 @@ export const translations: Record<SupportedLang, Translations> = {
       person: "Pessoa",
       personPlaceholder: "Buscar membro ou digitar convidado...",
       responsibility: "Responsabilidade",
-      responsibilityPlaceholder: "Ex: Louvor, Som, Ujieres",
+      responsibilityPlaceholder: "Ex: Louvor, Som, Recepção",
       responsibilityOptions: [
-        "Alabanza & Adoración",
-        "Sonido y Multimedia",
-        "Ujieres & Bienvenida",
+        "Louvor & Adoração",
+        "Som e Multimídia",
+        "Recepção & Boas-vindas",
       ],
       responsibilityHint:
         "Selecione uma opção ou escreva uma responsabilidade personalizada.",
@@ -6329,9 +6329,9 @@ export const translations: Record<SupportedLang, Translations> = {
       responsibility: "Responsibility",
       responsibilityPlaceholder: "E.g. Worship, Sound, Ushers",
       responsibilityOptions: [
-        "Alabanza & Adoración",
-        "Sonido y Multimedia",
-        "Ujieres & Bienvenida",
+        "Worship & Adoration",
+        "Sound & Multimedia",
+        "Ushers & Welcome",
       ],
       responsibilityHint:
         "Select an option or type a custom responsibility.",
