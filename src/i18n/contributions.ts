@@ -31,6 +31,7 @@ export interface ContributionCopy {
     errorDescription: string;
     retry: string;
     results: string;
+    refresh: string;
     page: string;
     perPage: string;
   };
@@ -90,6 +91,7 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       errorDescription: 'Tente novamente em alguns instantes.',
       retry: 'Tentar novamente',
       results: 'contribuições',
+      refresh: 'Atualizar',
       page: 'Página',
       perPage: 'Registros por página:',
     },
@@ -152,6 +154,7 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       errorDescription: 'Inténtalo de nuevo en unos instantes.',
       retry: 'Intentar de nuevo',
       results: 'contribuciones',
+      refresh: 'Actualizar',
       page: 'Página',
       perPage: 'Registros por página:',
     },
@@ -214,6 +217,7 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       errorDescription: 'Please try again in a moment.',
       retry: 'Try again',
       results: 'contributions',
+      refresh: 'Refresh',
       page: 'Page',
       perPage: 'Rows per page:',
     },

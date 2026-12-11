@@ -1,4 +1,4 @@
-import { Eye, RefreshCw, Users } from 'lucide-react';
+import { Eye, Users } from 'lucide-react';
 import React from 'react';
 import type { ContributionCopy } from '../../i18n/contributions';
 import { formatCurrency, formatDateDDMMYYYY } from '../../lib/formatters';
@@ -190,15 +190,6 @@ export const ContributionsView: React.FC<ContributionsViewProps> = ({
                 </Badge>
               )}
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<RefreshCw className="h-3.5 w-3.5" />}
-              onClick={onRetry}
-              aria-label={copy.table.retry}
-            >
-              {copy.table.retry}
-            </Button>
           </div>
         }
         pagination={

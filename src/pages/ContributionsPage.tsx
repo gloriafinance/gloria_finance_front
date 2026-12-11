@@ -1,8 +1,8 @@
-import { HandCoins } from 'lucide-react';
+import { HandCoins, RefreshCw } from 'lucide-react';
 import React, { useState } from 'react';
 import { ContributionsView } from '../components/contributions/ContributionsView';
 import { ContributionDetailModal } from '../components/contributions/ContributionDetailModal';
-import { PageHeader } from '../components/ui';
+import { Button, PageHeader } from '../components/ui';
 import { useAllChurchMembersQuery } from '../hooks/useMemberApiQueries';
 import { useContributionsQuery } from '../hooks/useContributionsQueries';
 import { contributionCopy } from '../i18n/contributions';
@@ -98,6 +98,23 @@ export const ContributionsPage: React.FC = () => {
         subtitle={copy.subtitle}
         count={totalItems}
         icon={<HandCoins className="h-5 w-5" />}
+        actions={
+          <Button
+            variant="outline"
+            size="md"
+            icon={
+              <RefreshCw
+                className={`h-4 w-4 ${
+                  contributionsQuery.isFetching ? 'animate-spin' : ''
+                }`}
+              />
+            }
+            onClick={() => void contributionsQuery.refetch()}
+            disabled={contributionsQuery.isFetching}
+          >
+            {copy.table.refresh}
+          </Button>
+        }
       />
 
       <ContributionsView
