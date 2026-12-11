@@ -8,6 +8,7 @@ import {
   Pencil,
   Plus,
   Sparkles,
+  Trash2,
   Wallet,
 } from 'lucide-react';
 import type { ChurchTenant } from '../../types/gloria';
@@ -21,7 +22,7 @@ import {
   negativeAmountClass,
   resolveCurrencySymbol,
 } from '../../lib/formatters';
-import { Badge, Button, EmptyState, LoadingState } from '../ui';
+import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
@@ -39,6 +40,8 @@ interface AccountsTabProps {
   isCreatingAccount: boolean;
   onUpdateAccount: (input: UpdateAvailabilityAccountInput) => Promise<unknown>;
   isUpdatingAccount: boolean;
+  onDeleteAccount: (availabilityAccountId: string) => Promise<unknown>;
+  isDeletingAccount: boolean;
   church: ChurchTenant;
   onUpdateChurch: (updated: ChurchTenant) => void;
 }
@@ -52,6 +55,8 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   isCreatingAccount,
   onUpdateAccount,
   isUpdatingAccount,
+  onDeleteAccount,
+  isDeletingAccount,
   church,
   onUpdateChurch,
 }) => {
@@ -61,6 +66,9 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [editingAccount, setEditingAccount] =
     useState<ApiAvailabilityAccount | null>(null);
+  const [deletingAccount, setDeletingAccount] =
+    useState<ApiAvailabilityAccount | null>(null);
+  const [deleteError, setDeleteError] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimeout = useRef<number | null>(null);
 
@@ -84,6 +92,33 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
     const result = await onUpdateAccount(input);
     showToast(text.accountsUpdateSuccess);
     return result;
+  };
+
+  const handleDelete = async () => {
+    if (!deletingAccount || isDeletingAccount) return;
+
+    setDeleteError('');
+
+    try {
+      await onDeleteAccount(deletingAccount.availabilityAccountId);
+      if (
+        editingAccount?.availabilityAccountId ===
+        deletingAccount.availabilityAccountId
+      ) {
+        setEditingAccount(null);
+      }
+      setDeletingAccount(null);
+      showToast(text.accountsDeleteSuccess);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      setDeleteError(
+        /movement|movimiento|movimenta/i.test(message)
+          ? text.accountsDeleteHasMovements
+          : message && message !== 'AUTH_REQUIRED'
+            ? message
+            : text.accountsDeleteError
+      );
+    }
   };
 
   const baseSymbol = resolveCurrencySymbol(
@@ -348,13 +383,25 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
                   </p>
                 )}
 
-                <div className="flex justify-end border-t border-slate-100 pt-3 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                  <Button
+                    variant="danger"
+                    size="xs"
+                    icon={<Trash2 className="h-3.5 w-3.5" />}
+                    onClick={() => {
+                      setDeleteError('');
+                      setDeletingAccount(account);
+                    }}
+                    disabled={isUpdatingAccount || isDeletingAccount}
+                  >
+                    {text.accountsDelete}
+                  </Button>
                   <Button
                     variant="primary"
                     size="xs"
                     icon={<Pencil className="h-3.5 w-3.5" />}
                     onClick={() => setEditingAccount(account)}
-                    disabled={isUpdatingAccount}
+                    disabled={isUpdatingAccount || isDeletingAccount}
                   >
                     {text.accountsEdit}
                   </Button>
@@ -371,6 +418,40 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           isSaving={isCreatingAccount}
           onClose={() => setIsCreateOpen(false)}
           onSave={handleCreate}
+        />
+      )}
+
+      {deletingAccount && (
+        <ConfirmDialog
+          isOpen
+          onClose={() => {
+            if (!isDeletingAccount) {
+              setDeletingAccount(null);
+              setDeleteError('');
+            }
+          }}
+          onConfirm={handleDelete}
+          title={text.accountsDeleteTitle}
+          description={
+            <div className="space-y-2">
+              <p>
+                {text.accountsDeleteDescription.replace(
+                  '{name}',
+                  deletingAccount.accountName
+                )}
+              </p>
+              {deleteError && (
+                <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                  {deleteError}
+                </p>
+              )}
+            </div>
+          }
+          confirmText={text.accountsDeleteConfirm}
+          cancelText={t.common.cancel}
+          variant="danger"
+          isLoading={isDeletingAccount}
+          closeOnBackdropClick={false}
         />
       )}
 

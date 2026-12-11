@@ -292,6 +292,13 @@ export interface Translations {
     accountsNameRequired: string;
     accountsUpdateSuccess: string;
     accountsUpdateError: string;
+    accountsDelete: string;
+    accountsDeleteTitle: string;
+    accountsDeleteDescription: string;
+    accountsDeleteConfirm: string;
+    accountsDeleteSuccess: string;
+    accountsDeleteError: string;
+    accountsDeleteHasMovements: string;
     accountsNew: string;
     accountsCreateTitle: string;
     accountsCreateSubtitle: string;
@@ -1984,6 +1991,15 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Informe o nome da conta.",
       accountsUpdateSuccess: "Conta atualizada com sucesso.",
       accountsUpdateError: "Não foi possível atualizar a conta.",
+      accountsDelete: "Excluir",
+      accountsDeleteTitle: "Excluir conta de disponibilidade",
+      accountsDeleteDescription:
+        "Tem certeza de que deseja excluir a conta \"{name}\"? Esta ação não pode ser desfeita.",
+      accountsDeleteConfirm: "Excluir conta",
+      accountsDeleteSuccess: "Conta excluída com sucesso.",
+      accountsDeleteError: "Não foi possível excluir a conta. Tente novamente.",
+      accountsDeleteHasMovements:
+        "Não é possível excluir uma conta com movimentações ou extratos vinculados.",
       accountsNew: "Nova conta",
       accountsCreateTitle: "Nova conta de disponibilidade",
       accountsCreateSubtitle: "Registre uma conta da tesouraria com moeda, saldo inicial e tipo.",
@@ -3855,6 +3871,15 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Ingresa el nombre de la cuenta.",
       accountsUpdateSuccess: "Cuenta actualizada correctamente.",
       accountsUpdateError: "No se pudo actualizar la cuenta.",
+      accountsDelete: "Eliminar",
+      accountsDeleteTitle: "Eliminar cuenta de disponibilidad",
+      accountsDeleteDescription:
+        "¿Seguro que deseas eliminar la cuenta \"{name}\"? Esta acción no se puede deshacer.",
+      accountsDeleteConfirm: "Eliminar cuenta",
+      accountsDeleteSuccess: "Cuenta eliminada correctamente.",
+      accountsDeleteError: "No se pudo eliminar la cuenta. Inténtalo de nuevo.",
+      accountsDeleteHasMovements:
+        "No se puede eliminar una cuenta con movimientos o extractos asociados.",
       accountsNew: "Nueva cuenta",
       accountsCreateTitle: "Nueva cuenta de disponibilidad",
       accountsCreateSubtitle: "Registra una cuenta de tesorería con moneda, saldo inicial y tipo.",
@@ -5728,6 +5753,15 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Enter the account name.",
       accountsUpdateSuccess: "Account updated successfully.",
       accountsUpdateError: "Could not update the account.",
+      accountsDelete: "Delete",
+      accountsDeleteTitle: "Delete availability account",
+      accountsDeleteDescription:
+        "Are you sure you want to delete the account \"{name}\"? This action cannot be undone.",
+      accountsDeleteConfirm: "Delete account",
+      accountsDeleteSuccess: "Account deleted successfully.",
+      accountsDeleteError: "Could not delete the account. Please try again.",
+      accountsDeleteHasMovements:
+        "An account with associated movements or statements cannot be deleted.",
       accountsNew: "New account",
       accountsCreateTitle: "New treasury account",
       accountsCreateSubtitle: "Register a treasury account with its currency, opening balance and type.",
