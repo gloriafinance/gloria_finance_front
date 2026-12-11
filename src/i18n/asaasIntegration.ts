@@ -111,7 +111,7 @@ export const asaasIntegrationCopy: Record<
     benefitWebhooksDescription:
       'Eventos em tempo real para mais controle e segurança.',
     ctaConnect: 'Conectar Asaas agora',
-    ctaConnected: 'Gerenciar integração',
+    ctaConnected: 'Conecte sua conta',
     ctaHow: 'Saiba como funciona',
     securityNote:
       'Integração 100% segura com o Asaas. Seus dados ficam protegidos.',
@@ -216,7 +216,7 @@ export const asaasIntegrationCopy: Record<
     benefitWebhooksDescription:
       'Eventos en tiempo real para mayor control y seguridad.',
     ctaConnect: 'Conectar Asaas ahora',
-    ctaConnected: 'Gestionar integración',
+    ctaConnected: 'Conecta tu cuenta',
     ctaHow: 'Saber cómo funciona',
     securityNote:
       'Integración 100% segura con Asaas. Tus datos están protegidos.',
@@ -320,7 +320,7 @@ export const asaasIntegrationCopy: Record<
     benefitWebhooksDescription:
       'Real-time events for more control and security.',
     ctaConnect: 'Connect Asaas now',
-    ctaConnected: 'Manage integration',
+    ctaConnected: 'Connect your account',
     ctaHow: 'See how it works',
     securityNote:
       '100% secure integration with Asaas. Your data stays protected.',
