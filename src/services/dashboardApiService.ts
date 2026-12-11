@@ -97,11 +97,15 @@ export async function gloriaApiFetch<T = any>(
   const { requiresAuth = true, headers: customHeaders = {}, ...rest } = options;
   const token = useAuthStore.getState().token;
 
-  // If body is FormData, browser will automatically set boundary and multipart/form-data
+  // If body is FormData, browser will automatically set boundary and multipart/form-data.
   const isFormData = typeof FormData !== 'undefined' && rest.body instanceof FormData;
+  const hasBody = rest.body !== undefined && rest.body !== null;
 
+  // Sending Content-Type: application/json on a body-less request (notably
+  // DELETE) makes the API try to parse an empty body and reject it with
+  // "Invalid JSON" without CORS headers. Only announce JSON when there is one.
   const headers: Record<string, string> = {
-    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(isFormData || !hasBody ? {} : { 'Content-Type': 'application/json' }),
     ...(customHeaders as Record<string, string>),
   };
 
