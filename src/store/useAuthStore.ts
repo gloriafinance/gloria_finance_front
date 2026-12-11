@@ -41,6 +41,7 @@ export interface AuthState {
   // Actions
   setSessionFromLogin: (loginData: GloriaLoginResponse) => void;
   setLanguage: (lang: string) => void;
+  setAsaasConnect: (asaasConnect: boolean) => void;
   updateTokens: (token: string, refreshToken?: string) => void;
   refreshSessionToken: () => Promise<boolean>;
   logout: () => void;
@@ -164,6 +165,10 @@ export const useAuthStore = create<AuthState>()(
 
       setLanguage: (lang: string) => {
         set({ lang });
+      },
+
+      setAsaasConnect: (asaasConnect: boolean) => {
+        set({ asaasConnect });
       },
       updateTokens: (token: string, refreshToken?: string) => {
         set((state) => ({

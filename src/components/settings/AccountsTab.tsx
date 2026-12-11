@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Building2,
   CheckCircle2,
@@ -24,6 +25,8 @@ import {
 } from '../../lib/formatters';
 import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
+import { asaasIntegrationCopy } from '../../i18n/asaasIntegration';
+import { AsaasHowItWorksModal } from '../integrations/AsaasHowItWorksModal';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
 import type {
@@ -43,7 +46,6 @@ interface AccountsTabProps {
   onDeleteAccount: (availabilityAccountId: string) => Promise<unknown>;
   isDeletingAccount: boolean;
   church: ChurchTenant;
-  onUpdateChurch: (updated: ChurchTenant) => void;
 }
 
 export const AccountsTab: React.FC<AccountsTabProps> = ({
@@ -58,12 +60,14 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   onDeleteAccount,
   isDeletingAccount,
   church,
-  onUpdateChurch,
 }) => {
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
+  const asaasCopy = asaasIntegrationCopy[currentLang];
+  const navigate = useNavigate();
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isAsaasHowOpen, setIsAsaasHowOpen] = useState(false);
   const [editingAccount, setEditingAccount] =
     useState<ApiAvailabilityAccount | null>(null);
   const [deletingAccount, setDeletingAccount] =
@@ -272,18 +276,26 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
             </p>
           </div>
         </div>
-        <Button
-          type="button"
-          variant={church.asaasConnect ? 'success' : 'info'}
-          size="md"
-          onClick={() => {
-            onUpdateChurch({ ...church, asaasConnect: !church.asaasConnect });
-          }}
-        >
-          {church.asaasConnect
-            ? text.accountsAsaasConnectedAction
-            : text.accountsAsaasConnect}
-        </Button>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="md"
+            onClick={() => setIsAsaasHowOpen(true)}
+          >
+            {asaasCopy.ctaHow}
+          </Button>
+          <Button
+            type="button"
+            variant={church.asaasConnect ? 'success' : 'primary'}
+            size="md"
+            onClick={() => navigate('/settings/integrations/asaas')}
+          >
+            {church.asaasConnect
+              ? asaasCopy.ctaConnected
+              : asaasCopy.ctaConnect}
+          </Button>
+        </div>
       </div>
 
       {isLoading ? (
@@ -411,6 +423,16 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           })}
         </div>
       )}
+
+      <AsaasHowItWorksModal
+        isOpen={isAsaasHowOpen}
+        onClose={() => setIsAsaasHowOpen(false)}
+        onConnect={() => {
+          setIsAsaasHowOpen(false);
+          navigate('/settings/integrations/asaas');
+        }}
+        connected={Boolean(church.asaasConnect)}
+      />
 
       {isCreateOpen && (
         <AvailabilityAccountCreateModal

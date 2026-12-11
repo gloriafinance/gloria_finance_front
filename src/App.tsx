@@ -4,6 +4,7 @@ import { RootLayout } from './layouts/RootLayout';
 import { AuthGuard } from './components/auth/AuthGuard';
 import { LoginPage } from './pages/LoginPage';
 import { MemberRegistrationPage } from './pages/MemberRegistrationPage';
+import { AsaasConnectPage } from './pages/AsaasConnectPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FinancialRecordsPage } from './pages/FinancialRecordsPage';
 import { CommitmentsPage } from './pages/CommitmentsPage';
@@ -81,6 +82,10 @@ export default function App() {
           element={<FinancialConfigurationPage />}
         />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route
+          path="/settings/integrations/asaas"
+          element={<AsaasConnectPage />}
+        />
         <Route path="/ui-kit" element={<UiKitPage />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>

@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
-import { Building2, Church, MessageSquare, Settings } from 'lucide-react';
+import { Building2, Church, Link2, MessageSquare, Settings } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 import type { WhatsAppConfig } from '../types/gloria';
 import type { ChurchProfile } from '../services/churchApiService';
 import { useTranslation } from '../i18n/useTranslation';
+import { asaasIntegrationCopy } from '../i18n/asaasIntegration';
 import { PageHeader, UnderlineTabs } from './ui';
 import type { TabItem } from './ui';
 import { ChurchProfileTab } from './settings/ChurchProfileTab';
 import { ChurchDepartmentsTab } from './settings/ChurchDepartmentsTab';
 import { WhatsAppTab } from './settings/WhatsAppTab';
+import { IntegrationsTab } from './settings/IntegrationsTab';
 
-type SettingsSubTab = 'church' | 'departments' | 'whatsapp';
+type SettingsSubTab = 'church' | 'integrations' | 'departments' | 'whatsapp';
 
 interface SettingsViewProps {
   whatsappConfig: WhatsAppConfig;
@@ -40,14 +43,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   telegramConnectError,
   onConnectTelegram,
 }) => {
-  const { t } = useTranslation();
-  const [subTab, setSubTab] = useState<SettingsSubTab>('church');
+  const { t, currentLang } = useTranslation();
+  const asaasCopy = asaasIntegrationCopy[currentLang];
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const initialTab: SettingsSubTab =
+    tabParam === 'integrations' ||
+    tabParam === 'departments' ||
+    tabParam === 'whatsapp'
+      ? tabParam
+      : 'church';
+  const [subTab, setSubTab] = useState<SettingsSubTab>(initialTab);
 
   const tabs: TabItem<SettingsSubTab>[] = [
     {
       id: 'church',
       label: t.settingsPage.churchTab,
       icon: <Church className="w-4 h-4" />,
+    },
+    {
+      id: 'integrations',
+      label: asaasCopy.settingsTab,
+      icon: <Link2 className="w-4 h-4" />,
     },
     {
       id: 'departments',
@@ -86,6 +103,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           isConnectingTelegram={isConnectingTelegram}
           telegramConnectError={telegramConnectError}
           onConnectTelegram={onConnectTelegram}
+        />
+      )}
+
+      {subTab === 'integrations' && (
+        <IntegrationsTab
+          asaasConnected={Boolean(churchProfile?.asaasConnect)}
         />
       )}
 
