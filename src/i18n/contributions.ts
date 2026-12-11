@@ -55,6 +55,25 @@ export interface ContributionCopy {
     retry: string;
     notFound: string;
   };
+  actions: {
+    approve: string;
+    reject: string;
+    approveTitle: string;
+    approveSubtitle: string;
+    rejectTitle: string;
+    rejectDescription: string;
+    account: string;
+    accountPlaceholder: string;
+    accountRequired: string;
+    noAccounts: string;
+    cancel: string;
+    approveConfirm: string;
+    rejectConfirm: string;
+    approveSuccess: string;
+    rejectSuccess: string;
+    approveError: string;
+    rejectError: string;
+  };
 }
 
 export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
@@ -120,6 +139,27 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       retry: 'Tentar novamente',
       notFound: 'Contribuição não encontrada.',
     },
+    actions: {
+      approve: 'Aprovar',
+      reject: 'Rejeitar',
+      approveTitle: 'Aprovar contribuição',
+      approveSubtitle:
+        'Selecione a conta de disponibilidade onde o dinheiro entrou.',
+      rejectTitle: 'Rejeitar contribuição',
+      rejectDescription:
+        'A contribuição será rejeitada e não será lançada no financeiro.',
+      account: 'Conta de disponibilidade',
+      accountPlaceholder: 'Selecione a conta',
+      accountRequired: 'Selecione a conta onde o dinheiro entrou.',
+      noAccounts: 'Nenhuma conta ativa disponível nesta moeda.',
+      cancel: 'Cancelar',
+      approveConfirm: 'Aprovar contribuição',
+      rejectConfirm: 'Rejeitar contribuição',
+      approveSuccess: 'Contribuição aprovada com sucesso.',
+      rejectSuccess: 'Contribuição rejeitada.',
+      approveError: 'Não foi possível aprovar a contribuição.',
+      rejectError: 'Não foi possível rejeitar a contribuição.',
+    },
   },
   es: {
     eyebrow: 'Tesorería',
@@ -183,6 +223,27 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       retry: 'Intentar de nuevo',
       notFound: 'Contribución no encontrada.',
     },
+    actions: {
+      approve: 'Aprobar',
+      reject: 'Rechazar',
+      approveTitle: 'Aprobar contribución',
+      approveSubtitle:
+        'Selecciona la cuenta de disponibilidad donde entró el dinero.',
+      rejectTitle: 'Rechazar contribución',
+      rejectDescription:
+        'La contribución será rechazada y no se registrará en el financiero.',
+      account: 'Cuenta de disponibilidad',
+      accountPlaceholder: 'Selecciona la cuenta',
+      accountRequired: 'Selecciona la cuenta donde entró el dinero.',
+      noAccounts: 'No hay cuentas activas disponibles en esta moneda.',
+      cancel: 'Cancelar',
+      approveConfirm: 'Aprobar contribución',
+      rejectConfirm: 'Rechazar contribución',
+      approveSuccess: 'Contribución aprobada correctamente.',
+      rejectSuccess: 'Contribución rechazada.',
+      approveError: 'No se pudo aprobar la contribución.',
+      rejectError: 'No se pudo rechazar la contribución.',
+    },
   },
   en: {
     eyebrow: 'Treasury',
@@ -245,6 +306,26 @@ export const contributionCopy: Record<SupportedLang, ContributionCopy> = {
       error: 'Could not load the contribution detail.',
       retry: 'Try again',
       notFound: 'Contribution not found.',
+    },
+    actions: {
+      approve: 'Approve',
+      reject: 'Reject',
+      approveTitle: 'Approve contribution',
+      approveSubtitle: 'Select the availability account where the money arrived.',
+      rejectTitle: 'Reject contribution',
+      rejectDescription:
+        'The contribution will be rejected and will not be posted to the financial ledger.',
+      account: 'Availability account',
+      accountPlaceholder: 'Select the account',
+      accountRequired: 'Select the account where the money arrived.',
+      noAccounts: 'No active accounts available in this currency.',
+      cancel: 'Cancel',
+      approveConfirm: 'Approve contribution',
+      rejectConfirm: 'Reject contribution',
+      approveSuccess: 'Contribution approved successfully.',
+      rejectSuccess: 'Contribution rejected.',
+      approveError: 'Could not approve the contribution.',
+      rejectError: 'Could not reject the contribution.',
     },
   },
 };

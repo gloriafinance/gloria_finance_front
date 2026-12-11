@@ -1,7 +1,8 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ContributionsApiService,
   type ContributionListFilters,
+  type UpdateContributionStatusInput,
 } from '../services/contributionsApiService';
 import { useAuthStore } from '../store/useAuthStore';
 
@@ -32,5 +33,25 @@ export function useContributionQuery(contributionId: string | null) {
     enabled: Boolean(token && contributionId),
     staleTime: 1000 * 60,
     refetchOnWindowFocus: false,
+  });
+}
+
+export function useUpdateContributionStatusMutation() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (input: UpdateContributionStatusInput) =>
+      ContributionsApiService.updateStatus(input),
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: CONTRIBUTIONS_QUERY_KEY }),
+        queryClient.invalidateQueries({
+          queryKey: ['dashboard', 'availability-accounts'],
+        }),
+        queryClient.invalidateQueries({ queryKey: ['availabilityAccounts'] }),
+        queryClient.invalidateQueries({ queryKey: ['financialRecords'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+    },
   });
 }

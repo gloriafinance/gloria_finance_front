@@ -56,6 +56,12 @@ export interface ContributionListResponse {
   results: Contribution[];
 }
 
+export interface UpdateContributionStatusInput {
+  contributionId: string;
+  status: 'PROCESSED' | 'REJECTED';
+  availabilityAccountId?: string;
+}
+
 export const ContributionsApiService = {
   async list(filters: ContributionListFilters): Promise<ContributionListResponse> {
     const params = new URLSearchParams();
@@ -74,6 +80,22 @@ export const ContributionsApiService = {
   get(contributionId: string): Promise<Contribution> {
     return gloriaApiFetch<Contribution>(
       `/api/v1/finance/contributions/${encodeURIComponent(contributionId)}`
+    );
+  },
+
+  updateStatus(
+    input: UpdateContributionStatusInput
+  ): Promise<{ message?: string }> {
+    return gloriaApiFetch<{ message?: string }>(
+      '/api/v1/finance/contributions',
+      {
+        method: 'PATCH',
+        body: JSON.stringify({
+          contributionId: input.contributionId,
+          status: input.status,
+          availabilityAccountId: input.availabilityAccountId ?? '',
+        }),
+      }
     );
   },
 };

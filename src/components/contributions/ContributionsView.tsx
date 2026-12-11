@@ -1,4 +1,4 @@
-import { Eye, Users } from 'lucide-react';
+import { Check, Eye, Users, X } from 'lucide-react';
 import React from 'react';
 import type { ContributionCopy } from '../../i18n/contributions';
 import { formatCurrency, formatDateDDMMYYYY } from '../../lib/formatters';
@@ -49,6 +49,8 @@ interface ContributionsViewProps {
   onPageChange: (page: number) => void;
   onItemsPerPageChange: (perPage: number) => void;
   onView: (contribution: Contribution) => void;
+  onApprove: (contribution: Contribution) => void;
+  onReject: (contribution: Contribution) => void;
 }
 
 export const ContributionsView: React.FC<ContributionsViewProps> = ({
@@ -77,6 +79,8 @@ export const ContributionsView: React.FC<ContributionsViewProps> = ({
   onPageChange,
   onItemsPerPageChange,
   onView,
+  onApprove,
+  onReject,
 }) => {
   const statusOptions = [
     { value: '', label: copy.filters.allStatuses },
@@ -242,7 +246,7 @@ export const ContributionsView: React.FC<ContributionsViewProps> = ({
                 <TableHead>{copy.table.account}</TableHead>
                 <TableHead align="right">{copy.table.amount}</TableHead>
                 <TableHead>{copy.table.status}</TableHead>
-                <TableHead>{copy.table.actions}</TableHead>
+                <TableHead align="right">{copy.table.actions}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -279,15 +283,37 @@ export const ContributionsView: React.FC<ContributionsViewProps> = ({
                         }
                       />
                     </TableCell>
-                    <TableCell>
-                      <Button
-                        variant="outline"
-                        size="xs"
-                        icon={<Eye className="h-3.5 w-3.5" />}
-                        onClick={() => onView(contribution)}
-                      >
-                        {copy.table.view}
-                      </Button>
+                    <TableCell align="right" nowrap>
+                      <div className="flex items-center justify-end gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="xs"
+                          icon={<Eye className="h-3.5 w-3.5" />}
+                          onClick={() => onView(contribution)}
+                        >
+                          {copy.table.view}
+                        </Button>
+                        {contribution.status === 'PENDING_VERIFICATION' && (
+                          <>
+                            <Button
+                              variant="success"
+                              size="xs"
+                              icon={<Check className="h-3.5 w-3.5" />}
+                              onClick={() => onApprove(contribution)}
+                            >
+                              {copy.actions.approve}
+                            </Button>
+                            <Button
+                              variant="danger"
+                              size="xs"
+                              icon={<X className="h-3.5 w-3.5" />}
+                              onClick={() => onReject(contribution)}
+                            >
+                              {copy.actions.reject}
+                            </Button>
+                          </>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 );
