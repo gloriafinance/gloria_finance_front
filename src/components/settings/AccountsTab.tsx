@@ -24,6 +24,11 @@ import {
 } from '../../lib/formatters';
 import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
+import { useAuthStore } from '../../store/useAuthStore';
+import { isBrazilCountry } from '../../lib/countries';
+import { AsaasConnectModal } from '../integrations/AsaasConnectModal';
+import { AsaasHero } from '../integrations/AsaasHero';
+import { AsaasHowItWorksModal } from '../integrations/AsaasHowItWorksModal';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
 import type {
@@ -43,7 +48,6 @@ interface AccountsTabProps {
   onDeleteAccount: (availabilityAccountId: string) => Promise<unknown>;
   isDeletingAccount: boolean;
   church: ChurchTenant;
-  onUpdateChurch: (updated: ChurchTenant) => void;
 }
 
 export const AccountsTab: React.FC<AccountsTabProps> = ({
@@ -58,12 +62,17 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   onDeleteAccount,
   isDeletingAccount,
   church,
-  onUpdateChurch,
 }) => {
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
+  const authCountry = useAuthStore((state) => state.country);
+  const knownCountries = [authCountry, church.country].filter(Boolean);
+  const isBrazil =
+    knownCountries.length > 0 && knownCountries.every(isBrazilCountry);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isAsaasHowOpen, setIsAsaasHowOpen] = useState(false);
+  const [isAsaasConnectOpen, setIsAsaasConnectOpen] = useState(false);
   const [editingAccount, setEditingAccount] =
     useState<ApiAvailabilityAccount | null>(null);
   const [deletingAccount, setDeletingAccount] =
@@ -247,44 +256,14 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </Button>
       </header>
 
-      {/* Asaas / Gateway Connection Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-5 text-xs sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3">
-          <div className="rounded-xl bg-blue-600 p-2.5 font-bold text-white">
-            ASAAS
-          </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h4 className="text-sm font-bold text-blue-950">
-                {text.accountsAsaasTitle}
-              </h4>
-              <Badge
-                variant={church.asaasConnect ? 'success' : 'warning'}
-                size="sm"
-              >
-                {church.asaasConnect
-                  ? text.accountsAsaasConnected
-                  : text.accountsAsaasDisconnected}
-              </Badge>
-            </div>
-            <p className="mt-0.5 text-blue-800/80">
-              {text.accountsAsaasDescription}
-            </p>
-          </div>
-        </div>
-        <Button
-          type="button"
-          variant={church.asaasConnect ? 'success' : 'info'}
-          size="md"
-          onClick={() => {
-            onUpdateChurch({ ...church, asaasConnect: !church.asaasConnect });
-          }}
-        >
-          {church.asaasConnect
-            ? text.accountsAsaasConnectedAction
-            : text.accountsAsaasConnect}
-        </Button>
-      </div>
+      {/* Only invite Brazilian churches that have not connected Asaas yet. */}
+      {isBrazil && !church.asaasConnect && (
+        <AsaasHero
+          connected={false}
+          onConnect={() => setIsAsaasConnectOpen(true)}
+          onHowItWorks={() => setIsAsaasHowOpen(true)}
+        />
+      )}
 
       {isLoading ? (
         <LoadingState compact title={text.accountsLoading} />
@@ -411,6 +390,23 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           })}
         </div>
       )}
+
+      {isAsaasConnectOpen && (
+        <AsaasConnectModal
+          isOpen
+          onClose={() => setIsAsaasConnectOpen(false)}
+        />
+      )}
+
+      <AsaasHowItWorksModal
+        isOpen={isAsaasHowOpen}
+        onClose={() => setIsAsaasHowOpen(false)}
+        onConnect={() => {
+          setIsAsaasHowOpen(false);
+          setIsAsaasConnectOpen(true);
+        }}
+        connected={Boolean(church.asaasConnect)}
+      />
 
       {isCreateOpen && (
         <AvailabilityAccountCreateModal

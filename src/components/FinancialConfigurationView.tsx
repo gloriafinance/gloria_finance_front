@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Building, Calendar, CreditCard, Landmark, RefreshCw, Tag } from 'lucide-react';
 import type {
   ChurchTenant,
@@ -32,7 +33,6 @@ type FinancialConfigurationSubTab =
 
 interface FinancialConfigurationViewProps {
   church: ChurchTenant;
-  onUpdateChurch: (updated: ChurchTenant) => void;
   availabilityAccounts: ApiAvailabilityAccount[];
   availabilityAccountsLoading: boolean;
   availabilityAccountsError: unknown;
@@ -79,7 +79,6 @@ export const FinancialConfigurationView: React.FC<
   FinancialConfigurationViewProps
 > = ({
   church,
-  onUpdateChurch,
   availabilityAccounts,
   availabilityAccountsLoading,
   availabilityAccountsError,
@@ -115,8 +114,21 @@ export const FinancialConfigurationView: React.FC<
 }) => {
   const { t } = useTranslation();
   const text = t.financialConfiguration;
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const validTabs: FinancialConfigurationSubTab[] = [
+    'concepts',
+    'cost_centers',
+    'accounts',
+    'months',
+  ];
+  const initialTab = validTabs.includes(
+    tabParam as FinancialConfigurationSubTab
+  )
+    ? (tabParam as FinancialConfigurationSubTab)
+    : 'concepts';
   const [subTab, setSubTab] =
-    useState<FinancialConfigurationSubTab>('concepts');
+    useState<FinancialConfigurationSubTab>(initialTab);
 
   const tabs: TabItem<FinancialConfigurationSubTab>[] = [
     {
@@ -205,7 +217,6 @@ export const FinancialConfigurationView: React.FC<
           onDeleteAccount={onDeleteAvailabilityAccount}
           isDeletingAccount={isDeletingAvailabilityAccount}
           church={church}
-          onUpdateChurch={onUpdateChurch}
         />
       )}
 

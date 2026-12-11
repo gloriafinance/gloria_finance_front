@@ -49,7 +49,6 @@ export const FinancialConfigurationPage: React.FC = () => {
   } = useAvailabilityAccountsQuery();
   const financialMonths = useGloriaStore((s) => s.financialMonths);
 
-  const updateChurch = useGloriaStore((s) => s.updateChurch);
   const updateMonthStatus = useGloriaStore((s) => s.updateMonthStatus);
 
   const handleRefresh = () => {
@@ -70,7 +69,6 @@ export const FinancialConfigurationPage: React.FC = () => {
   return (
     <FinancialConfigurationView
       church={church}
-      onUpdateChurch={(c) => updateChurch(c)}
       availabilityAccounts={availabilityAccounts}
       availabilityAccountsLoading={availabilityAccountsLoading}
       availabilityAccountsError={availabilityAccountsError}
