@@ -1,4 +1,4 @@
-import { ExternalLink, HandCoins } from 'lucide-react';
+import { HandCoins } from 'lucide-react';
 import React from 'react';
 import { useContributionQuery } from '../../hooks/useContributionsQueries';
 import type { ContributionCopy } from '../../i18n/contributions';
@@ -38,7 +38,10 @@ export const ContributionDetailModal: React.FC<
 > = ({ contributionId, copy, defaultSymbol, onClose }) => {
   const detailQuery = useContributionQuery(contributionId);
   const contribution = detailQuery.data;
-  const receiptUrl = contribution?.bankTransferReceipt?.trim();
+  const receiptUrl = contribution?.bankTransferReceipt?.trim() ?? '';
+  const isPdf =
+    receiptUrl.toLowerCase().includes('.pdf') ||
+    receiptUrl.startsWith('data:application/pdf');
 
   return (
     <Modal
@@ -130,21 +133,23 @@ export const ContributionDetailModal: React.FC<
                   {copy.detail.receipt}
                 </p>
                 {receiptUrl ? (
-                  <Button
-                    variant="outline"
-                    size="md"
-                    className="mt-2"
-                    icon={<ExternalLink className="h-4 w-4" />}
-                    onClick={() =>
-                      window.open(
-                        receiptUrl,
-                        '_blank',
-                        'noopener,noreferrer'
-                      )
-                    }
-                  >
-                    {copy.detail.viewReceipt}
-                  </Button>
+                  isPdf ? (
+                    <div className="mt-2 h-[52vh] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-inner dark:border-slate-700 dark:bg-slate-950">
+                      <iframe
+                        src={`${receiptUrl}#toolbar=1`}
+                        title={copy.detail.receipt}
+                        className="h-full w-full"
+                      />
+                    </div>
+                  ) : (
+                    <div className="mt-2 flex max-h-[52vh] items-center justify-center overflow-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-inner dark:border-slate-700 dark:bg-slate-950">
+                      <img
+                        src={receiptUrl}
+                        alt={copy.detail.receipt}
+                        className="max-h-[48vh] max-w-full rounded-xl object-contain"
+                      />
+                    </div>
+                  )
                 ) : (
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {copy.detail.noReceipt}
