@@ -207,6 +207,8 @@ export interface CreateApiAvailabilityAccountRequest {
   accountType: 'BANK' | 'CASH' | 'WALLET' | 'INVESTMENT';
   symbol: string;
   balance: number;
+  /** Bank id for BANK accounts (required by the API). */
+  source?: string;
 }
 
 // PUT /api/v1/finance/configuration/availability-account/{availabilityAccountId}

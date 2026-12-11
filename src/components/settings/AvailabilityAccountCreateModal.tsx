@@ -9,6 +9,7 @@ import {
 } from '../../lib/formatters';
 import type { CreateAvailabilityAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useBankAccountsQuery } from '../../hooks/useRecurringPaymentApiQueries';
 import {
   Button,
   FormField,
@@ -32,6 +33,7 @@ export const AvailabilityAccountCreateModal: React.FC<
 > = ({ defaultSymbol, isSaving, onClose, onSave }) => {
   const { t } = useTranslation();
   const text = t.financialConfiguration;
+  const banksQuery = useBankAccountsQuery();
 
   const currencyOptions = [
     { value: CurrencyType.REAL, label: text.currencyReal },
@@ -54,12 +56,20 @@ export const AvailabilityAccountCreateModal: React.FC<
   const [balanceText, setBalanceText] = useState('');
   const [balanceValue, setBalanceValue] = useState(0);
   const [accountType, setAccountType] = useState('');
+  const [bankId, setBankId] = useState('');
   const [isActive, setIsActive] = useState(true);
   const [nameError, setNameError] = useState('');
   const [typeError, setTypeError] = useState('');
+  const [bankError, setBankError] = useState('');
   const [formError, setFormError] = useState('');
 
   const currencySymbol = getCurrencyTypeApiValue(currency);
+  const activeBanks = (banksQuery.data ?? []).filter(
+    (bank) => bank.active && Boolean(bank.bankId)
+  );
+  const selectedBankId =
+    bankId ||
+    (activeBanks.length === 1 ? String(activeBanks[0].bankId) : '');
 
   const typeOptions = [
     { value: '', label: text.accountsTypePlaceholder },
@@ -81,6 +91,15 @@ export const AvailabilityAccountCreateModal: React.FC<
   const handleTypeChange = (value: string) => {
     setAccountType(value);
     if (typeError) setTypeError('');
+    if (value !== 'BANK') {
+      setBankId('');
+      if (bankError) setBankError('');
+    }
+  };
+
+  const handleBankChange = (value: string) => {
+    setBankId(value);
+    if (bankError) setBankError('');
   };
 
   /**
@@ -113,9 +132,14 @@ export const AvailabilityAccountCreateModal: React.FC<
     const trimmedName = name.trim();
     const nextNameError = trimmedName ? '' : text.accountsNameRequired;
     const nextTypeError = accountType ? '' : text.accountsTypeRequired;
+    const nextBankError =
+      accountType === 'BANK' && !selectedBankId
+        ? text.accountsBankAccountRequired
+        : '';
     setNameError(nextNameError);
     setTypeError(nextTypeError);
-    if (nextNameError || nextTypeError) return;
+    setBankError(nextBankError);
+    if (nextNameError || nextTypeError || nextBankError) return;
 
     try {
       await onSave({
@@ -125,6 +149,7 @@ export const AvailabilityAccountCreateModal: React.FC<
           accountType as CreateAvailabilityAccountInput['accountType'],
         symbol: currencySymbol,
         balance: balanceValue,
+        source: accountType === 'BANK' ? selectedBankId : undefined,
       });
       onClose();
     } catch (error) {
@@ -231,6 +256,40 @@ export const AvailabilityAccountCreateModal: React.FC<
               disabled={isSaving}
             />
           </FormField>
+
+          {accountType === 'BANK' && (
+            <FormField
+              label={text.accountsBankAccountLabel}
+              htmlFor="availability-account-create-bank"
+              required
+              error={bankError}
+              hint={
+                banksQuery.isLoading
+                  ? t.common.loading
+                  : activeBanks.length === 0
+                    ? text.accountsBankAccountEmpty
+                    : undefined
+              }
+            >
+              <Select
+                id="availability-account-create-bank"
+                value={selectedBankId}
+                onChange={(event) => handleBankChange(event.target.value)}
+                options={[
+                  {
+                    value: '',
+                    label: text.accountsBankAccountPlaceholder,
+                  },
+                  ...activeBanks.map((bank) => ({
+                    value: String(bank.bankId),
+                    label: bank.name,
+                  })),
+                ]}
+                disabled={isSaving || banksQuery.isLoading}
+                hasError={Boolean(bankError)}
+              />
+            </FormField>
+          )}
 
           <div className="rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/40">
             <Switch

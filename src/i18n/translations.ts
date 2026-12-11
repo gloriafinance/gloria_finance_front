@@ -302,6 +302,10 @@ export interface Translations {
     accountsTypeLabel: string;
     accountsTypePlaceholder: string;
     accountsTypeRequired: string;
+    accountsBankAccountLabel: string;
+    accountsBankAccountPlaceholder: string;
+    accountsBankAccountRequired: string;
+    accountsBankAccountEmpty: string;
     accountsCurrencyLabel: string;
     currencyReal: string;
     currencyBolivar: string;
@@ -1990,6 +1994,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypeLabel: "Tipo",
       accountsTypePlaceholder: "Selecione o tipo",
       accountsTypeRequired: "Selecione o tipo da conta.",
+      accountsBankAccountLabel: "Conta bancária",
+      accountsBankAccountPlaceholder: "Selecione a conta bancária",
+      accountsBankAccountRequired: "Selecione a conta bancária.",
+      accountsBankAccountEmpty: "Nenhuma conta bancária cadastrada.",
       accountsCurrencyLabel: "Moeda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -3857,6 +3865,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypeLabel: "Tipo",
       accountsTypePlaceholder: "Selecciona el tipo",
       accountsTypeRequired: "Selecciona el tipo de cuenta.",
+      accountsBankAccountLabel: "Cuenta bancaria",
+      accountsBankAccountPlaceholder: "Selecciona la cuenta bancaria",
+      accountsBankAccountRequired: "Selecciona la cuenta bancaria.",
+      accountsBankAccountEmpty: "No hay cuentas bancarias registradas.",
       accountsCurrencyLabel: "Moneda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -5726,6 +5738,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypeLabel: "Type",
       accountsTypePlaceholder: "Select the type",
       accountsTypeRequired: "Select the account type.",
+      accountsBankAccountLabel: "Bank account",
+      accountsBankAccountPlaceholder: "Select the bank account",
+      accountsBankAccountRequired: "Select the bank account.",
+      accountsBankAccountEmpty: "No bank accounts registered.",
       accountsCurrencyLabel: "Currency",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
