@@ -17,7 +17,7 @@ export interface SearchableSelectProps {
   onChange: (value: string, option?: SearchableSelectOption | null) => void;
   id?: string;
   ariaLabel?: string;
-  sizeVariant?: 'md' | 'lg';
+  sizeVariant?: 'sm' | 'md' | 'lg';
   /** Hide the integrated search box for short option lists. */
   searchable?: boolean;
   placeholder?: string;
@@ -215,7 +215,11 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
         aria-haspopup="listbox"
         aria-label={ariaLabel}
         className={`w-full min-w-0 bg-slate-50/80 dark:bg-slate-800/80 border rounded-xl text-left flex items-center justify-between gap-2 transition-all outline-hidden ${
-          sizeVariant === 'lg' ? 'h-12 px-3.5 text-sm' : 'px-3 py-2 text-xs'
+          sizeVariant === 'lg'
+            ? 'h-12 px-3.5 text-sm'
+            : sizeVariant === 'sm'
+              ? 'h-8 px-2.5 text-xs'
+              : 'px-3 py-2 text-xs'
         } ${
           hasError
             ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-300 dark:border-rose-700 text-rose-950 dark:text-rose-100'

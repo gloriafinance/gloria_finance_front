@@ -1,7 +1,7 @@
 import { Globe } from 'lucide-react';
 import React from 'react';
 import type { SupportedLang } from '../../i18n/translations';
-import { Select } from '../ui';
+import { SearchableSelect } from '../ui';
 
 const LANGUAGE_OPTIONS = [
   { value: 'pt-BR', label: '🇧🇷 Português' },
@@ -25,15 +25,16 @@ export const PublicLanguageSelector: React.FC<PublicLanguageSelectorProps> = ({
 }) => {
   return (
     <div className="w-[10.5rem]">
-      <Select
+      <SearchableSelect
         sizeVariant="sm"
+        searchable={false}
+        clearable={false}
         leftIcon={<Globe className="h-3.5 w-3.5" />}
-        aria-label={label}
+        ariaLabel={label}
+        placeholder={label}
         value={language}
         options={LANGUAGE_OPTIONS}
-        onChange={(event) =>
-          onChange(event.target.value as SupportedLang)
-        }
+        onChange={(value) => onChange(value as SupportedLang)}
       />
     </div>
   );

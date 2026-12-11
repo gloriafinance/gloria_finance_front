@@ -1,7 +1,7 @@
 import { Camera, UserRound } from 'lucide-react';
 import React, { useRef } from 'react';
 import type { MemberRegistrationCopy } from '../../i18n/translations';
-import { Button } from '../ui';
+import { Button, Input } from '../ui';
 
 interface ProfilePhotoPickerProps {
   copy: MemberRegistrationCopy;
@@ -53,7 +53,7 @@ export const ProfilePhotoPicker: React.FC<ProfilePhotoPickerProps> = ({
         </div>
       </div>
 
-      <input
+      <Input
         ref={inputRef}
         type="file"
         accept={ACCEPTED_PHOTO_TYPES}
