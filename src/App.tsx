@@ -6,6 +6,7 @@ import { LoginPage } from './pages/LoginPage';
 import { MemberRegistrationPage } from './pages/MemberRegistrationPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { FinancialRecordsPage } from './pages/FinancialRecordsPage';
+import { ContributionsPage } from './pages/ContributionsPage';
 import { CommitmentsPage } from './pages/CommitmentsPage';
 import { PurchasesPage } from './pages/PurchasesPage';
 import { RecurringPaymentsPage } from './pages/RecurringPaymentsPage';
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/records" element={<FinancialRecordsPage />} />
+        <Route path="/contributions" element={<ContributionsPage />} />
         <Route path="/commitments" element={<CommitmentsPage />} />
         <Route path="/purchases" element={<PurchasesPage />} />
         <Route
