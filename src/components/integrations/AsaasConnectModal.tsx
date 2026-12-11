@@ -220,7 +220,7 @@ export const AsaasConnectModal: React.FC<AsaasConnectModalProps> = ({
             </div>
           </div>
         ) : (
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
             <div className="rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -341,7 +341,7 @@ export const AsaasConnectModal: React.FC<AsaasConnectModalProps> = ({
               <div className="rounded-2xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-[#462371] dark:text-purple-300" />
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
                     {copy.beforeTitle}
                   </h4>
                 </div>
@@ -350,7 +350,7 @@ export const AsaasConnectModal: React.FC<AsaasConnectModalProps> = ({
                     (item) => (
                       <div key={item} className="flex items-start gap-2">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                        <p className="text-[10px] leading-relaxed text-slate-600 dark:text-slate-300">
+                        <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                           {item}
                         </p>
                       </div>
@@ -362,11 +362,11 @@ export const AsaasConnectModal: React.FC<AsaasConnectModalProps> = ({
               <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-800/30">
                 <div className="flex items-center gap-2">
                   <HelpCircle className="h-4 w-4 text-[#462371] dark:text-purple-300" />
-                  <h4 className="text-[10px] font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-100">
                     {copy.helpTitle}
                   </h4>
                 </div>
-                <p className="mt-2 text-[10px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   {copy.helpDescription}
                 </p>
                 <Button
