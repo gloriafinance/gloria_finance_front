@@ -2,6 +2,7 @@
 export interface BrazilianBank {
   code: string;
   name: string;
+  logoUrl?: string;
 }
 
 export const BRAZILIAN_BANKS: BrazilianBank[] = [

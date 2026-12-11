@@ -10,6 +10,7 @@ import {
 import type { CreateTreasuryAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
 import type { BankAccountKind } from '../../services/bankApiService';
 import { useTranslation } from '../../i18n/useTranslation';
+import { BankLogo } from './BankLogo';
 import { useBrazilianBanksQuery } from '../../hooks/useBankApiQueries';
 import { BRAZILIAN_BANKS } from '../../lib/brazilianBanks';
 import {
@@ -99,8 +100,15 @@ export const AvailabilityAccountCreateModal: React.FC<
     ...banks.map((bank) => ({
       value: bank.code,
       label: `${bank.code} — ${bank.name}`,
+      icon: (
+        <BankLogo url={bank.logoUrl} name={bank.name} code={bank.code} />
+      ),
     })),
-    { value: 'OTHER', label: text.accountsBankOther },
+    {
+      value: 'OTHER',
+      label: text.accountsBankOther,
+      icon: <BankLogo name={text.accountsBankOther} />,
+    },
   ];
 
   const typeOptions = [

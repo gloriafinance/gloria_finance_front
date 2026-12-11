@@ -6,6 +6,7 @@ interface BrasilApiBank {
   code?: number | string | null;
   name?: string;
   fullName?: string;
+  logo_url?: string | null;
 }
 
 /**
@@ -36,7 +37,11 @@ export async function fetchBrazilianBanks(): Promise<BrazilianBank[]> {
     const name = (candidate.fullName || candidate.name || '').trim();
     if (!name || byCode.has(code)) continue;
 
-    byCode.set(code, { code, name });
+    byCode.set(code, {
+      code,
+      name,
+      logoUrl: candidate.logo_url || undefined,
+    });
   }
 
   return [...byCode.values()].sort(

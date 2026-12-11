@@ -9,6 +9,8 @@ export interface SearchableSelectOption {
   sublabel?: string;
   keywords?: string;
   disabled?: boolean;
+  /** Optional leading visual, e.g. a bank logo. */
+  icon?: React.ReactNode;
 }
 
 export interface SearchableSelectProps {
@@ -249,10 +251,15 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
               <span>{loadingText}</span>
             </span>
           ) : selectedOption ? (
-            <span className="text-slate-900 dark:text-slate-100 font-medium truncate">
-              {selectedOption.label}
-              {selectedOption.sublabel ? ` (${selectedOption.sublabel})` : ''}
-            </span>
+            <>
+              {selectedOption.icon && (
+                <span className="shrink-0">{selectedOption.icon}</span>
+              )}
+              <span className="text-slate-900 dark:text-slate-100 font-medium truncate">
+                {selectedOption.label}
+                {selectedOption.sublabel ? ` (${selectedOption.sublabel})` : ''}
+              </span>
+            </>
           ) : (
             <span className="text-slate-400 dark:text-slate-500 truncate">
               {placeholder}
@@ -367,13 +374,20 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                     } ${option.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                   >
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-semibold">{option.label}</div>
-                      {option.sublabel && (
-                        <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
-                          {option.sublabel}
-                        </div>
+                    <div className="flex min-w-0 flex-1 items-center gap-2">
+                      {option.icon && (
+                        <span className="shrink-0">{option.icon}</span>
                       )}
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate font-semibold">
+                          {option.label}
+                        </div>
+                        {option.sublabel && (
+                          <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                            {option.sublabel}
+                          </div>
+                        )}
+                      </div>
                     </div>
                     {isSelected && (
                       <Check className="w-3.5 h-3.5 text-[#462371] dark:text-purple-300 shrink-0" />
