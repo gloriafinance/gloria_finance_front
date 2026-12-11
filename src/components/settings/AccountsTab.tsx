@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Building2,
   CheckCircle2,
@@ -27,6 +26,7 @@ import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
 import { useAuthStore } from '../../store/useAuthStore';
 import { isBrazilCountry } from '../../lib/countries';
+import { AsaasConnectModal } from '../integrations/AsaasConnectModal';
 import { AsaasHero } from '../integrations/AsaasHero';
 import { AsaasHowItWorksModal } from '../integrations/AsaasHowItWorksModal';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
@@ -65,7 +65,6 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
 }) => {
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
-  const navigate = useNavigate();
   const authCountry = useAuthStore((state) => state.country);
   const knownCountries = [authCountry, church.country].filter(Boolean);
   const isBrazil =
@@ -73,6 +72,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isAsaasHowOpen, setIsAsaasHowOpen] = useState(false);
+  const [isAsaasConnectOpen, setIsAsaasConnectOpen] = useState(false);
   const [editingAccount, setEditingAccount] =
     useState<ApiAvailabilityAccount | null>(null);
   const [deletingAccount, setDeletingAccount] =
@@ -260,9 +260,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
       {isBrazil && (
         <AsaasHero
           connected={Boolean(church.asaasConnect)}
-          onConnect={() =>
-            navigate('/financial-configuration/accounts/asaas')
-          }
+          onConnect={() => setIsAsaasConnectOpen(true)}
           onHowItWorks={() => setIsAsaasHowOpen(true)}
         />
       )}
@@ -393,12 +391,19 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </div>
       )}
 
+      {isAsaasConnectOpen && (
+        <AsaasConnectModal
+          isOpen
+          onClose={() => setIsAsaasConnectOpen(false)}
+        />
+      )}
+
       <AsaasHowItWorksModal
         isOpen={isAsaasHowOpen}
         onClose={() => setIsAsaasHowOpen(false)}
         onConnect={() => {
           setIsAsaasHowOpen(false);
-          navigate('/financial-configuration/accounts/asaas');
+          setIsAsaasConnectOpen(true);
         }}
         connected={Boolean(church.asaasConnect)}
       />
