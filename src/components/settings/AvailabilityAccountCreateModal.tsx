@@ -10,6 +10,8 @@ import {
 import type { CreateTreasuryAccountInput } from '../../hooks/useFinancialRecordsApiQueries';
 import type { BankAccountKind } from '../../services/bankApiService';
 import { useTranslation } from '../../i18n/useTranslation';
+import { useBrazilianBanksQuery } from '../../hooks/useBankApiQueries';
+import { BRAZILIAN_BANKS } from '../../lib/brazilianBanks';
 import {
   Button,
   FormField,
@@ -29,8 +31,10 @@ interface AvailabilityAccountCreateModalProps {
 }
 
 interface BankFieldErrors {
+  selection?: string;
   name?: string;
   code?: string;
+  tag?: string;
   agency?: string;
   account?: string;
   digit?: string;
@@ -75,8 +79,10 @@ export const AvailabilityAccountCreateModal: React.FC<
   const [typeError, setTypeError] = useState('');
   const [formError, setFormError] = useState('');
 
+  const [bankSelection, setBankSelection] = useState('');
   const [bankName, setBankName] = useState('');
   const [bankCode, setBankCode] = useState('');
+  const [bankTag, setBankTag] = useState('');
   const [bankAgency, setBankAgency] = useState('');
   const [bankAccount, setBankAccount] = useState('');
   const [bankDigit, setBankDigit] = useState('');
@@ -84,7 +90,18 @@ export const AvailabilityAccountCreateModal: React.FC<
     useState<BankAccountKind>('CURRENT');
   const [bankErrors, setBankErrors] = useState<BankFieldErrors>({});
 
+  const banksQuery = useBrazilianBanksQuery();
+  const banks = banksQuery.data ?? BRAZILIAN_BANKS;
   const currencySymbol = getCurrencyTypeApiValue(currency);
+
+  const bankOptions = [
+    { value: '', label: text.accountsBankSelectionPlaceholder },
+    ...banks.map((bank) => ({
+      value: bank.code,
+      label: `${bank.code} — ${bank.name}`,
+    })),
+    { value: 'OTHER', label: text.accountsBankOther },
+  ];
 
   const typeOptions = [
     { value: '', label: text.accountsTypePlaceholder },
@@ -116,6 +133,25 @@ export const AvailabilityAccountCreateModal: React.FC<
     if (typeError) setTypeError('');
     if (value !== 'BANK') {
       setBankErrors({});
+    }
+  };
+
+  const handleBankSelectionChange = (value: string) => {
+    setBankSelection(value);
+    clearBankError('selection');
+    clearBankError('name');
+    clearBankError('code');
+
+    if (value === 'OTHER') {
+      setBankName('');
+      setBankCode('');
+      return;
+    }
+
+    const bank = banks.find((candidate) => candidate.code === value);
+    if (bank) {
+      setBankName(bank.name);
+      setBankCode(bank.code);
     }
   };
 
@@ -152,11 +188,19 @@ export const AvailabilityAccountCreateModal: React.FC<
 
     const nextBankErrors: BankFieldErrors = {};
     if (accountType === 'BANK') {
-      if (!bankName.trim()) {
-        nextBankErrors.name = text.accountsBankNameRequired;
+      if (!bankSelection) {
+        nextBankErrors.selection = text.accountsBankSelectionRequired;
+      } else if (bankSelection === 'OTHER') {
+        if (!bankName.trim()) {
+          nextBankErrors.name = text.accountsBankNameRequired;
+        }
+        if (!bankCode.trim()) {
+          nextBankErrors.code = text.accountsBankCodeRequired;
+        }
       }
-      if (!bankCode.trim()) {
-        nextBankErrors.code = text.accountsBankCodeRequired;
+
+      if (!bankTag.trim()) {
+        nextBankErrors.tag = text.accountsBankTagRequired;
       }
       if (!bankAgency.trim()) {
         nextBankErrors.agency = text.accountsBankAgencyRequired;
@@ -194,9 +238,13 @@ export const AvailabilityAccountCreateModal: React.FC<
         bank:
           accountType === 'BANK'
             ? {
-                name: bankName.trim(),
-                tag: trimmedName,
-                codeBank: bankCode.trim(),
+                name:
+                  banks.find((bank) => bank.code === bankSelection)?.name ??
+                  bankName.trim(),
+                tag: bankTag.trim(),
+                codeBank:
+                  banks.find((bank) => bank.code === bankSelection)?.code ??
+                  bankCode.trim(),
                 agency: bankAgency.trim(),
                 account: bankAccount.trim(),
                 accountDigit: bankDigit.trim(),
@@ -325,42 +373,86 @@ export const AvailabilityAccountCreateModal: React.FC<
               </div>
 
               <FormField
-                label={text.accountsBankNameLabel}
-                htmlFor="availability-account-bank-name"
+                label={text.accountsBankSelectionLabel}
+                htmlFor="availability-account-bank-select"
                 required
-                error={bankErrors.name}
+                error={bankErrors.selection}
               >
-                <Input
-                  id="availability-account-bank-name"
-                  required
-                  value={bankName}
-                  onChange={(event) => {
-                    setBankName(event.target.value);
-                    clearBankError('name');
-                  }}
-                  placeholder={text.accountsBankNamePlaceholder}
-                  hasError={Boolean(bankErrors.name)}
+                <SearchableSelect
+                  id="availability-account-bank-select"
+                  ariaLabel={text.accountsBankSelectionLabel}
+                  value={bankSelection}
+                  onChange={(value) => handleBankSelectionChange(value)}
+                  options={bankOptions}
+                  placeholder={text.accountsBankSelectionPlaceholder}
+                  searchable
+                  clearable={false}
+                  hasError={Boolean(bankErrors.selection)}
                   disabled={isSaving}
                 />
               </FormField>
 
+              {bankSelection === 'OTHER' && (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <FormField
+                    label={text.accountsBankNameLabel}
+                    htmlFor="availability-account-bank-name"
+                    required
+                    error={bankErrors.name}
+                  >
+                    <Input
+                      id="availability-account-bank-name"
+                      required
+                      value={bankName}
+                      onChange={(event) => {
+                        setBankName(event.target.value);
+                        clearBankError('name');
+                      }}
+                      placeholder={text.accountsBankNamePlaceholder}
+                      hasError={Boolean(bankErrors.name)}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  <FormField
+                    label={text.accountsBankCodeLabel}
+                    htmlFor="availability-account-bank-code"
+                    required
+                    error={bankErrors.code}
+                  >
+                    <Input
+                      id="availability-account-bank-code"
+                      required
+                      value={bankCode}
+                      onChange={(event) => {
+                        setBankCode(event.target.value);
+                        clearBankError('code');
+                      }}
+                      placeholder={text.accountsBankCodePlaceholder}
+                      hasError={Boolean(bankErrors.code)}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <FormField
-                  label={text.accountsBankCodeLabel}
-                  htmlFor="availability-account-bank-code"
+                  label={text.accountsBankTagLabel}
+                  htmlFor="availability-account-bank-tag"
                   required
-                  error={bankErrors.code}
+                  error={bankErrors.tag}
                 >
                   <Input
-                    id="availability-account-bank-code"
+                    id="availability-account-bank-tag"
                     required
-                    value={bankCode}
+                    value={bankTag}
                     onChange={(event) => {
-                      setBankCode(event.target.value);
-                      clearBankError('code');
+                      setBankTag(event.target.value);
+                      clearBankError('tag');
                     }}
-                    placeholder={text.accountsBankCodePlaceholder}
-                    hasError={Boolean(bankErrors.code)}
+                    placeholder={text.accountsBankTagPlaceholder}
+                    hasError={Boolean(bankErrors.tag)}
                     disabled={isSaving}
                   />
                 </FormField>

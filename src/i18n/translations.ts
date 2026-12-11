@@ -336,6 +336,13 @@ export interface Translations {
     accountsBankTypePayment: string;
     accountsBankTypeSalary: string;
     accountsBankIdMissing: string;
+    accountsBankSelectionLabel: string;
+    accountsBankSelectionPlaceholder: string;
+    accountsBankSelectionRequired: string;
+    accountsBankOther: string;
+    accountsBankTagLabel: string;
+    accountsBankTagPlaceholder: string;
+    accountsBankTagRequired: string;
     accountsCurrencyLabel: string;
     currencyReal: string;
     currencyBolivar: string;
@@ -2062,6 +2069,13 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankTypeSalary: "Conta salário",
       accountsBankIdMissing:
         "O banco foi registrado, mas a API não retornou o ID. Atualize a API e tente novamente.",
+      accountsBankSelectionLabel: "Banco",
+      accountsBankSelectionPlaceholder: "Selecione o banco",
+      accountsBankSelectionRequired: "Selecione o banco.",
+      accountsBankOther: "Outro banco",
+      accountsBankTagLabel: "Tag",
+      accountsBankTagPlaceholder: "Ex.: Conta principal",
+      accountsBankTagRequired: "Informe uma tag para o banco.",
       accountsCurrencyLabel: "Moeda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -3967,6 +3981,13 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankTypeSalary: "Cuenta salario",
       accountsBankIdMissing:
         "El banco se registró, pero la API no devolvió el ID. Actualiza la API e inténtalo de nuevo.",
+      accountsBankSelectionLabel: "Banco",
+      accountsBankSelectionPlaceholder: "Selecciona el banco",
+      accountsBankSelectionRequired: "Selecciona el banco.",
+      accountsBankOther: "Otro banco",
+      accountsBankTagLabel: "Tag",
+      accountsBankTagPlaceholder: "Ej.: Cuenta principal",
+      accountsBankTagRequired: "Ingresa una tag para el banco.",
       accountsCurrencyLabel: "Moneda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -5874,6 +5895,13 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankTypeSalary: "Salary account",
       accountsBankIdMissing:
         "The bank was registered, but the API did not return the ID. Update the API and try again.",
+      accountsBankSelectionLabel: "Bank",
+      accountsBankSelectionPlaceholder: "Select the bank",
+      accountsBankSelectionRequired: "Select the bank.",
+      accountsBankOther: "Other bank",
+      accountsBankTagLabel: "Tag",
+      accountsBankTagPlaceholder: "e.g. Main account",
+      accountsBankTagRequired: "Enter a tag for the bank.",
       accountsCurrencyLabel: "Currency",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
