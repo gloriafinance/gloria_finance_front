@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   ContributionsApiService,
   type ContributionListFilters,
@@ -20,7 +20,6 @@ export function useContributionsQuery(
     enabled: Boolean(token) && enabled,
     staleTime: 1000 * 60,
     refetchOnWindowFocus: false,
-    placeholderData: keepPreviousData,
   });
 }
 

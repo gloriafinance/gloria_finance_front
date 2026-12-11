@@ -4,7 +4,7 @@ import { ApproveContributionModal } from '../components/contributions/ApproveCon
 import { ContributionsView } from '../components/contributions/ContributionsView';
 import { ContributionDetailModal } from '../components/contributions/ContributionDetailModal';
 import { Button, ConfirmDialog, PageHeader } from '../components/ui';
-import { useAllChurchMembersQuery } from '../hooks/useMemberApiQueries';
+import { useChurchMembersQuery } from '../hooks/useMemberApiQueries';
 import {
   useContributionsQuery,
   useUpdateContributionStatusMutation,
@@ -56,8 +56,8 @@ export const ContributionsPage: React.FC = () => {
     startDate && endDate && startDate > endDate
   );
 
-  const membersQuery = useAllChurchMembersQuery();
-  const members = membersQuery.data?.items ?? [];
+  const membersQuery = useChurchMembersQuery();
+  const members = membersQuery.data ?? [];
   const accountsQuery = useDashboardAvailabilityAccountsQuery();
   const updateStatusMutation = useUpdateContributionStatusMutation();
 
