@@ -2,6 +2,7 @@ import {
   Award,
   CalendarDays,
   Check,
+  Eye,
   Mail,
   MapPin,
   Pencil,
@@ -19,6 +20,7 @@ interface MemberCardProps {
   dateLabel: string;
   dateValue?: string;
   onEdit?: (member: ChurchMember) => void;
+  onView?: (member: ChurchMember) => void;
   onApprove?: (member: ChurchMember) => void;
   onReject?: (member: ChurchMember) => void;
 }
@@ -38,6 +40,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({
   dateLabel,
   dateValue,
   onEdit,
+  onView,
   onApprove,
   onReject,
 }) => {
@@ -62,7 +65,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({
         <CalendarDays className="w-3.5 h-3.5 text-slate-400 shrink-0" />
         {dateLabel} {formatDateDDMMYYYY(dateValue)}
       </span>
-      {member.birthdate && (
+      {member.birthdate && !member.birthdate.startsWith('1900-01-01') && (
         <span className="flex items-center gap-1.5">
           <Award className="w-3.5 h-3.5 text-slate-400 shrink-0" />
           {t.members.birthdate} {formatDateDDMMYYYY(member.birthdate)}
@@ -154,8 +157,18 @@ export const MemberCard: React.FC<MemberCardProps> = ({
         ) : (
           <div className="space-y-3">
             {dates}
-            {(onApprove || onReject) && (
-              <div className="flex items-center justify-end gap-2">
+            {(onView || onApprove || onReject) && (
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {onView && (
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    icon={<Eye className="w-3 h-3" />}
+                    onClick={() => onView(member)}
+                  >
+                    {t.members.viewDetails}
+                  </Button>
+                )}
                 {onReject && (
                   <Button
                     variant="danger"

@@ -2,8 +2,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import React from 'react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ChurchMember } from '../../services/memberApiService';
-import { Button, FormField } from '../ui';
-import { CreatableCombobox } from './CreatableCombobox';
+import { Button, CreatableCombobox, FormField } from '../ui';
 import { PersonCombobox } from './PersonCombobox';
 import {
   createAssignmentId,

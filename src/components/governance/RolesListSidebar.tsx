@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { RbacRole, Member } from '../../types/gloria';
 import { getRoleStats } from '../../lib/governanceHelpers';
+import { Button } from '../ui';
 
 interface RolesListSidebarProps {
   roles: RbacRole[];
@@ -111,24 +112,27 @@ export const RolesListSidebar: React.FC<RolesListSidebarProps> = ({
                   className="flex items-center gap-1 opacity-80 group-hover:opacity-100"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="xs"
+                    icon={<Copy className="w-3.5 h-3.5" />}
                     onClick={() => onDuplicateRole(role.id, role.name)}
-                    className="p-1.5 text-slate-400 hover:text-[#462371] hover:bg-white rounded-lg transition-colors"
                     title="Duplicar este rol como plantilla"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                  </button>
+                    aria-label="Duplicar este rol como plantilla"
+                  />
 
                   {!role.isSystem && (
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="xs"
+                      icon={<Trash2 className="w-3.5 h-3.5" />}
                       onClick={() => onDeleteRole(role.id)}
-                      className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                       title="Eliminar rol personalizado"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      aria-label="Eliminar rol personalizado"
+                      className="text-rose-600 hover:text-rose-700"
+                    />
                   )}
                 </div>
               </div>

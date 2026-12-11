@@ -245,14 +245,16 @@ export const RecordsTable: React.FC<RecordsTableProps> = ({
                       )}
 
                       {!isCanceled && (
-                        <button
+                        <Button
                           type="button"
+                          variant="ghost"
+                          size="xs"
                           onClick={() => onRequestCancel(r)}
                           title={t.records.table.cancelRecord}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
+                          aria-label={t.records.table.cancelRecord}
+                          icon={<Trash2 className="w-3.5 h-3.5" />}
+                          className="p-1.5! text-slate-400! hover:text-rose-600! hover:bg-rose-50! dark:hover:bg-rose-950/50!"
+                        />
                       )}
                     </div>
                   </TableCell>

@@ -4,6 +4,7 @@ import { MembersView } from '../components/MembersView';
 import { EditMemberModal } from '../components/members/EditMemberModal';
 import { PendingMembersView } from '../components/members/PendingMembersView';
 import { RegistrationLinkModal } from '../components/members/RegistrationLinkModal';
+import { ViewPendingMemberModal } from '../components/members/ViewPendingMemberModal';
 import {
   useAllChurchMembersQuery,
   useAllPendingReviewMembersQuery,
@@ -59,6 +60,8 @@ export const MembersPage: React.FC = () => {
   const [pendingPerPage, setPendingPerPage] = useState(10);
 
   const [editingMember, setEditingMember] = useState<ChurchMember | null>(null);
+  const [viewingPendingMember, setViewingPendingMember] =
+    useState<ChurchMember | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [isRegistrationLinkOpen, setIsRegistrationLinkOpen] = useState(false);
@@ -411,6 +414,7 @@ export const MembersPage: React.FC = () => {
             onRetry={handlePendingRetry}
             onPageChange={handlePendingPageChange}
             onItemsPerPageChange={handlePendingItemsPerPageChange}
+            onViewMember={setViewingPendingMember}
             onApproveMember={(member) =>
               handleOpenPendingAction('approve', member)
             }
@@ -420,6 +424,22 @@ export const MembersPage: React.FC = () => {
           />
         )}
       </div>
+
+      {viewingPendingMember && (
+        <ViewPendingMemberModal
+          member={viewingPendingMember}
+          isOpen
+          onClose={() => setViewingPendingMember(null)}
+          onApprove={(member) => {
+            setViewingPendingMember(null);
+            handleOpenPendingAction('approve', member);
+          }}
+          onReject={(member) => {
+            setViewingPendingMember(null);
+            handleOpenPendingAction('reject', member);
+          }}
+        />
+      )}
 
       {pendingAction && (
         <ConfirmDialog

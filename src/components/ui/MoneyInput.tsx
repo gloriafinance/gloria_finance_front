@@ -12,6 +12,7 @@ export interface MoneyInputProps {
   error?: string;
   className?: string;
   id?: string;
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
 }
 
 export const MoneyInput: React.FC<MoneyInputProps> = ({
@@ -25,6 +26,7 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
   error,
   className = '',
   id,
+  onKeyDown,
 }) => {
   const dynamicPlaceholder = placeholder || CurrencyFormatter.getPlaceholder(currencySymbol);
 
@@ -61,8 +63,10 @@ export const MoneyInput: React.FC<MoneyInputProps> = ({
           type="text"
           inputMode="numeric"
           disabled={disabled}
+          required={required}
           value={value}
           onChange={handleChange}
+          onKeyDown={onKeyDown}
           placeholder={dynamicPlaceholder}
           className={`w-full pl-10 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border ${
             error

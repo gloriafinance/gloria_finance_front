@@ -3,7 +3,6 @@ import {
   Shield,
   ShieldCheck,
   AlertTriangle,
-  Search,
   CheckCheck,
   XCircle,
   Receipt,
@@ -16,12 +15,13 @@ import {
   Settings,
   Lock,
 } from 'lucide-react';
-import { RbacRole, RbacPermission } from '../../types/gloria';
+import { RbacRole } from '../../types/gloria';
 import {
   GOVERNANCE_MODULES,
   filterPermissions,
   groupPermissionsByModule,
 } from '../../lib/governanceHelpers';
+import { Button, SearchInput, Switch } from '../ui';
 
 interface RolePermissionsMatrixProps {
   activeRole: RbacRole;
@@ -119,56 +119,51 @@ export const RolePermissionsMatrix: React.FC<RolePermissionsMatrixProps> = ({
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
+            <SearchInput
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={setSearchTerm}
               placeholder="Buscar permiso, acción o módulo..."
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#462371] focus:bg-white transition-colors"
+              aria-label="Buscar permiso, acción o módulo"
             />
           </div>
 
           {searchTerm && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => setSearchTerm('')}
-              className="text-xs font-bold text-slate-500 hover:text-slate-800 px-3 py-2"
             >
               Limpiar búsqueda
-            </button>
+            </Button>
           )}
         </div>
 
         {/* Module Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-          <button
+          <Button
             type="button"
             onClick={() => setSelectedModuleKey('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-              selectedModuleKey === 'all'
-                ? 'bg-[#462371] text-white shadow-xs'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-            }`}
+            variant={selectedModuleKey === 'all' ? 'primary' : 'secondary'}
+            size="sm"
+            className="whitespace-nowrap"
           >
             Todos los Módulos
-          </button>
+          </Button>
 
           {GOVERNANCE_MODULES.map((mod) => {
             const isSelected = selectedModuleKey === mod.key;
             return (
-              <button
+              <Button
                 key={mod.key}
                 type="button"
                 onClick={() => setSelectedModuleKey(mod.key)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
-                  isSelected
-                    ? 'bg-[#462371] text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
+                variant={isSelected ? 'primary' : 'secondary'}
+                size="sm"
+                className="whitespace-nowrap"
               >
                 {mod.shortLabel}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -220,27 +215,29 @@ export const RolePermissionsMatrix: React.FC<RolePermissionsMatrixProps> = ({
                       {grantedCount} / {perms.length} activos
                     </span>
 
-                    <button
+                    <Button
                       type="button"
+                      variant="success"
+                      size="xs"
+                      icon={<CheckCheck className="w-3.5 h-3.5" />}
                       onClick={() => onToggleAllInModule(activeRole.id, mod.key, true)}
                       disabled={allGranted}
-                      className="px-2.5 py-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 disabled:opacity-40 rounded-lg border border-emerald-200 flex items-center gap-1 transition-colors"
                       title="Autorizar todos los permisos de este módulo"
                     >
-                      <CheckCheck className="w-3.5 h-3.5" />
-                      <span>Todos</span>
-                    </button>
+                      Todos
+                    </Button>
 
-                    <button
+                    <Button
                       type="button"
+                      variant="outline"
+                      size="xs"
+                      icon={<XCircle className="w-3.5 h-3.5" />}
                       onClick={() => onToggleAllInModule(activeRole.id, mod.key, false)}
                       disabled={grantedCount === 0}
-                      className="px-2.5 py-1 text-[11px] font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 rounded-lg border border-slate-200 flex items-center gap-1 transition-colors"
                       title="Desmarcar todos los permisos de este módulo"
                     >
-                      <XCircle className="w-3.5 h-3.5" />
-                      <span>Ninguno</span>
-                    </button>
+                      Ninguno
+                    </Button>
                   </div>
                 </div>
 
@@ -274,21 +271,23 @@ export const RolePermissionsMatrix: React.FC<RolePermissionsMatrixProps> = ({
                         </span>
                       </div>
 
-                      {/* Interactive Toggle Button */}
-                      <button
-                        type="button"
-                        onClick={() => onTogglePermission(activeRole.id, perm.id)}
-                        className={`w-12 h-6 flex items-center rounded-full p-1 transition-colors shrink-0 mt-0.5 ${
-                          perm.granted ? 'bg-[#462371]' : 'bg-slate-300'
-                        }`}
+                      {/* Interactive Permission Toggle */}
+                      <div
+                        className="shrink-0 mt-0.5"
                         title={perm.granted ? 'Revocar permiso' : 'Conceder permiso'}
                       >
-                        <div
-                          className={`bg-white w-4 h-4 rounded-full shadow-md transform transition-transform ${
-                            perm.granted ? 'translate-x-6' : 'translate-x-0'
-                          }`}
+                        <Switch
+                          id={`permission-${perm.id}`}
+                          size="md"
+                          checked={perm.granted}
+                          onChange={() => onTogglePermission(activeRole.id, perm.id)}
+                          label={
+                            <span className="sr-only">
+                              {perm.granted ? 'Revocar permiso' : 'Conceder permiso'}: {perm.label}
+                            </span>
+                          }
                         />
-                      </button>
+                      </div>
                     </div>
                   ))}
                 </div>

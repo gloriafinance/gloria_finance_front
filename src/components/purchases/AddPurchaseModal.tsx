@@ -61,31 +61,29 @@ export const AddPurchaseModal: React.FC<AddPurchaseModalProps> = ({
       {/* Tab Selector: Cash vs Credit (Design System Segmented Control) */}
       <div className="px-6 pt-4 pb-1 shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800">
         <div className="flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl mb-2">
-          <button
+          <Button
             type="button"
+            variant={activeTab === 'cash' ? 'outline' : 'ghost'}
+            size="sm"
+            fullWidth
             onClick={() => setActiveTab('cash')}
-            className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
-              activeTab === 'cash'
-                ? 'bg-white dark:bg-slate-900 text-[#462371] dark:text-purple-300 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            aria-pressed={activeTab === 'cash'}
+            icon={<Banknote className="w-4 h-4" />}
           >
-            <Banknote className="w-4 h-4" />
-            <span>{t.purchases.tabCash}</span>
-          </button>
+            {t.purchases.tabCash}
+          </Button>
 
-          <button
+          <Button
             type="button"
+            variant={activeTab === 'credit' ? 'outline' : 'ghost'}
+            size="sm"
+            fullWidth
             onClick={() => setActiveTab('credit')}
-            className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
-              activeTab === 'credit'
-                ? 'bg-white dark:bg-slate-900 text-[#462371] dark:text-purple-300 shadow-xs'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-            }`}
+            aria-pressed={activeTab === 'credit'}
+            icon={<CreditCard className="w-4 h-4" />}
           >
-            <CreditCard className="w-4 h-4" />
-            <span>{t.purchases.tabCredit}</span>
-          </button>
+            {t.purchases.tabCredit}
+          </Button>
         </div>
       </div>
 

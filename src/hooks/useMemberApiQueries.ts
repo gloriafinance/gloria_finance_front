@@ -8,6 +8,7 @@ import {
 import {
   ChurchMember,
   ChurchMemberAllResponse,
+  ChurchMemberDetail,
   ChurchMemberListParams,
   ChurchMemberListResponse,
   MemberApiService,
@@ -24,6 +25,9 @@ export const CHURCH_MEMBERS_PENDING_REVIEW_QUERY_KEY = [
 ] as const;
 export const MEMBER_REGISTRATION_LINK_QUERY_KEY = [
   'memberRegistrationLink',
+] as const;
+export const CHURCH_MEMBER_PENDING_DETAIL_QUERY_KEY = [
+  'churchMemberPendingDetail',
 ] as const;
 
 /**
@@ -124,6 +128,28 @@ export function useAllPendingReviewMembersQuery(enabled: boolean = true) {
     staleTime: 0,
     refetchOnWindowFocus: true,
     placeholderData: keepPreviousData,
+  });
+}
+
+/**
+ * Fetches the complete pending-review profile (including the signed photo URL)
+ * for the detail modal shown before approving or rejecting.
+ * GET /api/v1/church/member/pending-review/{memberId}
+ */
+export function usePendingReviewMemberQuery(
+  memberId: string | null,
+  enabled: boolean = true
+) {
+  const token = useAuthStore((s) => s.token);
+
+  return useQuery<ChurchMemberDetail>({
+    queryKey: [...CHURCH_MEMBER_PENDING_DETAIL_QUERY_KEY, memberId],
+    queryFn: () =>
+      MemberApiService.getPendingReviewMember(memberId as string),
+    enabled: Boolean(token) && Boolean(memberId) && enabled,
+    staleTime: 0,
+    refetchOnWindowFocus: false,
+    retry: false,
   });
 }
 

@@ -7,6 +7,82 @@ type CategoryExplanation = {
   example: string;
 };
 
+/**
+ * Copy for the public member registration page reached from the invitation
+ * link (`/member-registration/:token`). It is intentionally isolated from the
+ * authenticated ERP copy so the page can pick its own language.
+ */
+export interface MemberRegistrationCopy {
+  brandTagline: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  churchFallback: string;
+  language: string;
+  requiredNote: string;
+  loading: string;
+  photoSectionTitle: string;
+  photoAdd: string;
+  photoChange: string;
+  photoHint: string;
+  photoRequired: string;
+  photoTooLarge: string;
+  photoInvalidType: string;
+  photoProcessError: string;
+  personalSectionTitle: string;
+  fullName: string;
+  fullNamePlaceholder: string;
+  fullNameRequired: string;
+  phone: string;
+  phonePlaceholder: string;
+  phoneRequired: string;
+  email: string;
+  emailPlaceholder: string;
+  emailInvalid: string;
+  cpf: string;
+  document: string;
+  cpfPlaceholder: string;
+  documentPlaceholder: string;
+  birthdate: string;
+  birthdateFuture: string;
+  conversionDate: string;
+  conversionDateRequired: string;
+  conversionDateFuture: string;
+  gender: string;
+  genderPlaceholder: string;
+  genderMale: string;
+  genderFemale: string;
+  genderNotInformed: string;
+  addressTitle: string;
+  addressOptional: string;
+  addressStreet: string;
+  addressNumber: string;
+  addressComplement: string;
+  addressDistrict: string;
+  addressCity: string;
+  addressState: string;
+  addressZipCode: string;
+  lgpdLabel: string;
+  lgpdRequired: string;
+  submit: string;
+  submitting: string;
+  submitErrorTitle: string;
+  submitErrorGeneric: string;
+  submitErrorDuplicate: string;
+  submitErrorPhoto: string;
+  submitErrorToken: string;
+  submitErrorNetwork: string;
+  successTitle: string;
+  successMessage: string;
+  successHint: string;
+  invalidTitle: string;
+  invalidMessage: string;
+  loadErrorTitle: string;
+  loadErrorMessage: string;
+  retry: string;
+  secureNote: string;
+}
+
 export interface Translations {
   common: {
     refresh: string;
@@ -216,6 +292,28 @@ export interface Translations {
     accountsNameRequired: string;
     accountsUpdateSuccess: string;
     accountsUpdateError: string;
+    accountsNew: string;
+    accountsCreateTitle: string;
+    accountsCreateSubtitle: string;
+    accountsCreateAction: string;
+    accountsCreateSuccess: string;
+    accountsCreateError: string;
+    accountsBalanceField: string;
+    accountsTypeLabel: string;
+    accountsTypePlaceholder: string;
+    accountsTypeRequired: string;
+    accountsBankAccountLabel: string;
+    accountsBankAccountPlaceholder: string;
+    accountsBankAccountRequired: string;
+    accountsBankAccountEmpty: string;
+    accountsCurrencyLabel: string;
+    currencyReal: string;
+    currencyBolivar: string;
+    currencyDollar: string;
+    currencySonic: string;
+    currencyBitcoin: string;
+    currencyTether: string;
+    currencyGrams: string;
     monthsTab: string;
     conceptCatalog: string;
     conceptSubtitle: string;
@@ -311,6 +409,7 @@ export interface Translations {
       operational: { title: string; description: string };
     };
   };
+  memberRegistration: MemberRegistrationCopy;
   members: {
     eyebrow: string;
     title: string;
@@ -393,6 +492,29 @@ export interface Translations {
     errPhoneRequired: string;
     errDniRequired: string;
     errStatusRequired: string;
+    viewDetails: string;
+    pendingDetailTitle: string;
+    pendingDetailSubtitle: string;
+    detailPersonalData: string;
+    detailAddressData: string;
+    detailMembershipData: string;
+    detailConsentData: string;
+    detailNoData: string;
+    gender: string;
+    genderMale: string;
+    genderFemale: string;
+    genderNotInformed: string;
+    addressStreet: string;
+    addressNumber: string;
+    addressComplement: string;
+    addressDistrict: string;
+    addressCity: string;
+    addressState: string;
+    addressZipCode: string;
+    lgpdConsentAccepted: string;
+    lgpdConsentRejected: string;
+    lgpdConsentAt: string;
+    lgpdConsentSource: string;
     registrationLink: string;
     registrationLinkTitle: string;
     registrationLinkSubtitle: string;
@@ -1862,6 +1984,28 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Informe o nome da conta.",
       accountsUpdateSuccess: "Conta atualizada com sucesso.",
       accountsUpdateError: "Não foi possível atualizar a conta.",
+      accountsNew: "Nova conta",
+      accountsCreateTitle: "Nova conta de disponibilidade",
+      accountsCreateSubtitle: "Registre uma conta da tesouraria com moeda, saldo inicial e tipo.",
+      accountsCreateAction: "Registrar conta",
+      accountsCreateSuccess: "Conta registrada com sucesso.",
+      accountsCreateError: "Não foi possível registrar a conta.",
+      accountsBalanceField: "Saldo",
+      accountsTypeLabel: "Tipo",
+      accountsTypePlaceholder: "Selecione o tipo",
+      accountsTypeRequired: "Selecione o tipo da conta.",
+      accountsBankAccountLabel: "Conta bancária",
+      accountsBankAccountPlaceholder: "Selecione a conta bancária",
+      accountsBankAccountRequired: "Selecione a conta bancária.",
+      accountsBankAccountEmpty: "Nenhuma conta bancária cadastrada.",
+      accountsCurrencyLabel: "Moeda",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dólar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Gramas",
       monthsTab: "Meses Financeiros",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
@@ -1957,6 +2101,90 @@ export const translations: Record<SupportedLang, Translations> = {
         operational: { title: "Evento operacional recorrente", description: "Habilite para compromissos rotineiros do dia a dia da igreja, ligados às operações principais." },
       },
     },
+    memberRegistration: {
+      brandTagline: "Gestão que serve à igreja",
+      eyebrow: "Cadastro de membros",
+      title: "Cadastro de membro",
+      subtitle:
+        "Preencha seus dados para que a secretaria da igreja possa revisar e confirmar seu cadastro.",
+      churchFallback: "Igreja",
+      language: "Idioma",
+      requiredNote: "Os campos com * são obrigatórios.",
+      loading: "Carregando o cadastro...",
+      photoSectionTitle: "Foto de perfil",
+      photoAdd: "Adicionar foto",
+      photoChange: "Trocar foto",
+      photoHint:
+        "Use uma foto nítida do seu rosto. Ela ajuda a igreja a identificar você.",
+      photoRequired: "A foto de perfil é obrigatória.",
+      photoTooLarge: "A foto deve ter no máximo 25 MB.",
+      photoInvalidType:
+        "Formato não aceito. Envie uma imagem JPEG, PNG ou WebP.",
+      photoProcessError:
+        "Não foi possível preparar a foto. Tente novamente.",
+      personalSectionTitle: "Dados pessoais",
+      fullName: "Nome completo",
+      fullNamePlaceholder: "Nome e sobrenome",
+      fullNameRequired: "Informe seu nome completo.",
+      phone: "Telefone",
+      phonePlaceholder: "Ex.: (11) 91234-5678",
+      phoneRequired: "Informe seu telefone.",
+      email: "E-mail",
+      emailPlaceholder: "voce@email.com",
+      emailInvalid: "Informe um e-mail válido.",
+      cpf: "CPF",
+      document: "Documento",
+      cpfPlaceholder: "000.000.000-00",
+      documentPlaceholder: "Número do documento",
+      birthdate: "Data de nascimento",
+      birthdateFuture: "A data de nascimento não pode ser futura.",
+      conversionDate: "Data de conversão",
+      conversionDateRequired: "Informe a data de conversão.",
+      conversionDateFuture: "A data de conversão não pode ser futura.",
+      gender: "Sexo",
+      genderPlaceholder: "Selecione",
+      genderMale: "Masculino",
+      genderFemale: "Feminino",
+      genderNotInformed: "Prefiro não informar",
+      addressTitle: "Endereço",
+      addressOptional: "(opcional)",
+      addressStreet: "Rua",
+      addressNumber: "Número",
+      addressComplement: "Complemento",
+      addressDistrict: "Bairro",
+      addressCity: "Cidade",
+      addressState: "Estado",
+      addressZipCode: "CEP",
+      lgpdLabel:
+        "Autorizo a igreja a armazenar meus dados e minha foto para fins administrativos internos relacionados à gestão de membros.",
+      lgpdRequired:
+        "É necessário aceitar o tratamento dos dados para continuar.",
+      submit: "Enviar meu cadastro",
+      submitting: "Enviando cadastro...",
+      submitErrorTitle: "Não foi possível enviar",
+      submitErrorGeneric:
+        "Algo deu errado ao enviar seu cadastro. Tente novamente.",
+      submitErrorDuplicate:
+        "Já existe um membro com este CPF/documento ou e-mail nesta igreja. Fale com a secretaria.",
+      submitErrorPhoto:
+        "Não foi possível enviar sua foto. Verifique o formato e o tamanho e tente novamente.",
+      submitErrorToken:
+        "Este link não é mais válido. Peça um novo link à igreja.",
+      submitErrorNetwork:
+        "Sem conexão com o servidor. Verifique sua internet e tente novamente.",
+      successTitle: "Cadastro enviado",
+      successMessage:
+        "Seus dados foram recebidos e ficarão pendentes de revisão pela secretaria da igreja.",
+      successHint:
+        "Você pode fechar esta página. Se precisar corrigir algo, use o mesmo link novamente.",
+      invalidTitle: "Link inválido ou expirado",
+      invalidMessage:
+        "Este link de cadastro não está mais disponível. Peça um novo link à secretaria da igreja.",
+      loadErrorTitle: "Não foi possível carregar",
+      loadErrorMessage: "Verifique sua conexão e tente novamente.",
+      retry: "Tentar novamente",
+      secureNote: "Seus dados são enviados com segurança para a igreja.",
+    },
     members: {
       eyebrow: "Secretaria & Membresia",
       title: "Membros da Igreja",
@@ -2049,6 +2277,29 @@ export const translations: Record<SupportedLang, Translations> = {
       errPhoneRequired: "Informe o telefone.",
       errDniRequired: "Informe o documento.",
       errStatusRequired: "Selecione a situação.",
+      viewDetails: "Ver detalhes",
+      pendingDetailTitle: "Detalhes do cadastro",
+      pendingDetailSubtitle: "Revise os dados antes de aprovar ou rejeitar.",
+      detailPersonalData: "Dados pessoais",
+      detailAddressData: "Endereço",
+      detailMembershipData: "Vínculo e datas",
+      detailConsentData: "Consentimento LGPD",
+      detailNoData: "Não informado",
+      gender: "Sexo",
+      genderMale: "Masculino",
+      genderFemale: "Feminino",
+      genderNotInformed: "Prefiro não informar",
+      addressStreet: "Rua",
+      addressNumber: "Número",
+      addressComplement: "Complemento",
+      addressDistrict: "Bairro",
+      addressCity: "Cidade",
+      addressState: "Estado",
+      addressZipCode: "CEP",
+      lgpdConsentAccepted: "Consentimento aceito",
+      lgpdConsentRejected: "Consentimento não aceito",
+      lgpdConsentAt: "Aceito em",
+      lgpdConsentSource: "Origem",
       registrationLink: "Gerar link de registro",
       registrationLinkTitle: "Link de registro de membros",
       registrationLinkSubtitle: "Compartilhe este link com os irmãos da igreja",
@@ -3604,6 +3855,28 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Ingresa el nombre de la cuenta.",
       accountsUpdateSuccess: "Cuenta actualizada correctamente.",
       accountsUpdateError: "No se pudo actualizar la cuenta.",
+      accountsNew: "Nueva cuenta",
+      accountsCreateTitle: "Nueva cuenta de disponibilidad",
+      accountsCreateSubtitle: "Registra una cuenta de tesorería con moneda, saldo inicial y tipo.",
+      accountsCreateAction: "Registrar cuenta",
+      accountsCreateSuccess: "Cuenta registrada correctamente.",
+      accountsCreateError: "No se pudo registrar la cuenta.",
+      accountsBalanceField: "Saldo",
+      accountsTypeLabel: "Tipo",
+      accountsTypePlaceholder: "Selecciona el tipo",
+      accountsTypeRequired: "Selecciona el tipo de cuenta.",
+      accountsBankAccountLabel: "Cuenta bancaria",
+      accountsBankAccountPlaceholder: "Selecciona la cuenta bancaria",
+      accountsBankAccountRequired: "Selecciona la cuenta bancaria.",
+      accountsBankAccountEmpty: "No hay cuentas bancarias registradas.",
+      accountsCurrencyLabel: "Moneda",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dólar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Gramos",
       monthsTab: "Meses Financieros",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
@@ -3699,6 +3972,89 @@ export const translations: Record<SupportedLang, Translations> = {
         operational: { title: "Evento operativo recurrente", description: "Actívalo para compromisos rutinarios del día a día de la iglesia, vinculados con sus operaciones principales." },
       },
     },
+    memberRegistration: {
+      brandTagline: "Gestión al servicio de la iglesia",
+      eyebrow: "Registro de miembros",
+      title: "Registro de miembro",
+      subtitle:
+        "Completa tus datos para que la secretaría de la iglesia pueda revisar y confirmar tu registro.",
+      churchFallback: "Iglesia",
+      language: "Idioma",
+      requiredNote: "Los campos con * son obligatorios.",
+      loading: "Cargando el registro...",
+      photoSectionTitle: "Foto de perfil",
+      photoAdd: "Agregar foto",
+      photoChange: "Cambiar foto",
+      photoHint:
+        "Usa una foto nítida de tu rostro. Ayuda a la iglesia a identificarte.",
+      photoRequired: "La foto de perfil es obligatoria.",
+      photoTooLarge: "La foto debe pesar como máximo 25 MB.",
+      photoInvalidType:
+        "Formato no admitido. Envía una imagen JPEG, PNG o WebP.",
+      photoProcessError: "No pudimos preparar la foto. Inténtalo de nuevo.",
+      personalSectionTitle: "Datos personales",
+      fullName: "Nombre completo",
+      fullNamePlaceholder: "Nombre y apellido",
+      fullNameRequired: "Ingresa tu nombre completo.",
+      phone: "Teléfono",
+      phonePlaceholder: "Ej.: +58 412 1234567",
+      phoneRequired: "Ingresa tu teléfono.",
+      email: "Correo electrónico",
+      emailPlaceholder: "tu@correo.com",
+      emailInvalid: "Ingresa un correo electrónico válido.",
+      cpf: "CPF",
+      document: "Documento",
+      cpfPlaceholder: "000.000.000-00",
+      documentPlaceholder: "Número de documento",
+      birthdate: "Fecha de nacimiento",
+      birthdateFuture: "La fecha de nacimiento no puede ser futura.",
+      conversionDate: "Fecha de conversión",
+      conversionDateRequired: "Ingresa la fecha de conversión.",
+      conversionDateFuture: "La fecha de conversión no puede ser futura.",
+      gender: "Sexo",
+      genderPlaceholder: "Selecciona",
+      genderMale: "Masculino",
+      genderFemale: "Femenino",
+      genderNotInformed: "Prefiero no informar",
+      addressTitle: "Dirección",
+      addressOptional: "(opcional)",
+      addressStreet: "Calle",
+      addressNumber: "Número",
+      addressComplement: "Complemento",
+      addressDistrict: "Urbanización / Barrio",
+      addressCity: "Ciudad",
+      addressState: "Estado",
+      addressZipCode: "Código postal",
+      lgpdLabel:
+        "Autorizo a la iglesia a almacenar mis datos y mi foto para fines administrativos internos relacionados con la gestión de miembros.",
+      lgpdRequired:
+        "Debes aceptar el tratamiento de los datos para continuar.",
+      submit: "Enviar mi registro",
+      submitting: "Enviando registro...",
+      submitErrorTitle: "No pudimos enviar",
+      submitErrorGeneric:
+        "Algo salió mal al enviar tu registro. Inténtalo de nuevo.",
+      submitErrorDuplicate:
+        "Ya existe un miembro con este documento o correo en esta iglesia. Habla con la secretaría.",
+      submitErrorPhoto:
+        "No pudimos enviar tu foto. Revisa el formato y el tamaño e inténtalo de nuevo.",
+      submitErrorToken:
+        "Este enlace ya no es válido. Pide uno nuevo a la iglesia.",
+      submitErrorNetwork:
+        "Sin conexión con el servidor. Revisa tu internet e inténtalo de nuevo.",
+      successTitle: "Registro enviado",
+      successMessage:
+        "Recibimos tus datos y quedarán pendientes de revisión por la secretaría de la iglesia.",
+      successHint:
+        "Puedes cerrar esta página. Si necesitas corregir algo, usa el mismo enlace otra vez.",
+      invalidTitle: "Enlace inválido o vencido",
+      invalidMessage:
+        "Este enlace de registro ya no está disponible. Pide uno nuevo a la secretaría de la iglesia.",
+      loadErrorTitle: "No pudimos cargar",
+      loadErrorMessage: "Revisa tu conexión e inténtalo de nuevo.",
+      retry: "Reintentar",
+      secureNote: "Tus datos se envían de forma segura a la iglesia.",
+    },
     members: {
       eyebrow: "Secretaría & Membresía",
       title: "Miembros de la Iglesia",
@@ -3791,6 +4147,29 @@ export const translations: Record<SupportedLang, Translations> = {
       errPhoneRequired: "Ingresa el teléfono.",
       errDniRequired: "Ingresa el documento.",
       errStatusRequired: "Selecciona la situación.",
+      viewDetails: "Ver detalles",
+      pendingDetailTitle: "Detalles del registro",
+      pendingDetailSubtitle: "Revisa los datos antes de aprobar o rechazar.",
+      detailPersonalData: "Datos personales",
+      detailAddressData: "Dirección",
+      detailMembershipData: "Vínculo y fechas",
+      detailConsentData: "Consentimiento LGPD",
+      detailNoData: "No informado",
+      gender: "Sexo",
+      genderMale: "Masculino",
+      genderFemale: "Femenino",
+      genderNotInformed: "Prefiero no informar",
+      addressStreet: "Calle",
+      addressNumber: "Número",
+      addressComplement: "Complemento",
+      addressDistrict: "Urbanización / Barrio",
+      addressCity: "Ciudad",
+      addressState: "Estado",
+      addressZipCode: "Código postal",
+      lgpdConsentAccepted: "Consentimiento aceptado",
+      lgpdConsentRejected: "Consentimiento no aceptado",
+      lgpdConsentAt: "Aceptado el",
+      lgpdConsentSource: "Origen",
       registrationLink: "Generar link de registro",
       registrationLinkTitle: "Link de registro de miembros",
       registrationLinkSubtitle:
@@ -5349,6 +5728,28 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsNameRequired: "Enter the account name.",
       accountsUpdateSuccess: "Account updated successfully.",
       accountsUpdateError: "Could not update the account.",
+      accountsNew: "New account",
+      accountsCreateTitle: "New treasury account",
+      accountsCreateSubtitle: "Register a treasury account with its currency, opening balance and type.",
+      accountsCreateAction: "Register account",
+      accountsCreateSuccess: "Account registered successfully.",
+      accountsCreateError: "Could not register the account.",
+      accountsBalanceField: "Balance",
+      accountsTypeLabel: "Type",
+      accountsTypePlaceholder: "Select the type",
+      accountsTypeRequired: "Select the account type.",
+      accountsBankAccountLabel: "Bank account",
+      accountsBankAccountPlaceholder: "Select the bank account",
+      accountsBankAccountRequired: "Select the bank account.",
+      accountsBankAccountEmpty: "No bank accounts registered.",
+      accountsCurrencyLabel: "Currency",
+      currencyReal: "Real",
+      currencyBolivar: "Bolívar",
+      currencyDollar: "Dollar",
+      currencySonic: "Sonic",
+      currencyBitcoin: "Bitcoin",
+      currencyTether: "Tether",
+      currencyGrams: "Grams",
       monthsTab: "Financial Months",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",
@@ -5444,6 +5845,89 @@ export const translations: Record<SupportedLang, Translations> = {
         operational: { title: "Recurring operational event", description: "Enable for routine church commitments tied to its core operations." },
       },
     },
+    memberRegistration: {
+      brandTagline: "Management in service of the church",
+      eyebrow: "Member registration",
+      title: "Member registration",
+      subtitle:
+        "Fill in your details so the church office can review and confirm your registration.",
+      churchFallback: "Church",
+      language: "Language",
+      requiredNote: "Fields marked with * are required.",
+      loading: "Loading registration...",
+      photoSectionTitle: "Profile photo",
+      photoAdd: "Add photo",
+      photoChange: "Change photo",
+      photoHint:
+        "Use a clear photo of your face. It helps the church identify you.",
+      photoRequired: "Profile photo is required.",
+      photoTooLarge: "Photo must be 25 MB or smaller.",
+      photoInvalidType:
+        "Unsupported format. Upload a JPEG, PNG, or WebP image.",
+      photoProcessError: "We could not process the photo. Please try again.",
+      personalSectionTitle: "Personal details",
+      fullName: "Full name",
+      fullNamePlaceholder: "First and last name",
+      fullNameRequired: "Enter your full name.",
+      phone: "Phone",
+      phonePlaceholder: "e.g. +1 555 123 4567",
+      phoneRequired: "Enter your phone number.",
+      email: "Email",
+      emailPlaceholder: "you@email.com",
+      emailInvalid: "Enter a valid email address.",
+      cpf: "CPF",
+      document: "Document",
+      cpfPlaceholder: "000.000.000-00",
+      documentPlaceholder: "Document number",
+      birthdate: "Date of birth",
+      birthdateFuture: "Date of birth cannot be in the future.",
+      conversionDate: "Conversion date",
+      conversionDateRequired: "Enter the conversion date.",
+      conversionDateFuture: "Conversion date cannot be in the future.",
+      gender: "Gender",
+      genderPlaceholder: "Select",
+      genderMale: "Male",
+      genderFemale: "Female",
+      genderNotInformed: "Prefer not to say",
+      addressTitle: "Address",
+      addressOptional: "(optional)",
+      addressStreet: "Street",
+      addressNumber: "Number",
+      addressComplement: "Complement",
+      addressDistrict: "Neighborhood",
+      addressCity: "City",
+      addressState: "State",
+      addressZipCode: "ZIP code",
+      lgpdLabel:
+        "I authorize the church to store my data and photo for internal administrative purposes related to member management.",
+      lgpdRequired:
+        "You must accept the data processing to continue.",
+      submit: "Submit my registration",
+      submitting: "Submitting registration...",
+      submitErrorTitle: "We could not submit",
+      submitErrorGeneric:
+        "Something went wrong while submitting your registration. Please try again.",
+      submitErrorDuplicate:
+        "A member with this document or email already exists in this church. Please contact the church office.",
+      submitErrorPhoto:
+        "We could not upload your photo. Check the format and size, then try again.",
+      submitErrorToken:
+        "This link is no longer valid. Ask the church for a new one.",
+      submitErrorNetwork:
+        "No connection to the server. Check your internet and try again.",
+      successTitle: "Registration submitted",
+      successMessage:
+        "We received your details. They will stay pending review by the church office.",
+      successHint:
+        "You can close this page. If you need to fix something, use the same link again.",
+      invalidTitle: "Invalid or expired link",
+      invalidMessage:
+        "This registration link is no longer available. Ask the church office for a new one.",
+      loadErrorTitle: "We could not load",
+      loadErrorMessage: "Check your connection and try again.",
+      retry: "Try again",
+      secureNote: "Your data is sent securely to the church.",
+    },
     members: {
       eyebrow: "Secretariat & Membership",
       title: "Church Members",
@@ -5535,6 +6019,29 @@ export const translations: Record<SupportedLang, Translations> = {
       errPhoneRequired: "Enter the phone number.",
       errDniRequired: "Enter the document number.",
       errStatusRequired: "Select a status.",
+      viewDetails: "View details",
+      pendingDetailTitle: "Registration details",
+      pendingDetailSubtitle: "Review the data before approving or rejecting.",
+      detailPersonalData: "Personal details",
+      detailAddressData: "Address",
+      detailMembershipData: "Membership and dates",
+      detailConsentData: "LGPD consent",
+      detailNoData: "Not provided",
+      gender: "Gender",
+      genderMale: "Male",
+      genderFemale: "Female",
+      genderNotInformed: "Prefer not to say",
+      addressStreet: "Street",
+      addressNumber: "Number",
+      addressComplement: "Complement",
+      addressDistrict: "Neighborhood",
+      addressCity: "City",
+      addressState: "State",
+      addressZipCode: "ZIP code",
+      lgpdConsentAccepted: "Consent accepted",
+      lgpdConsentRejected: "Consent not accepted",
+      lgpdConsentAt: "Accepted on",
+      lgpdConsentSource: "Source",
       registrationLink: "Generate registration link",
       registrationLinkTitle: "Member registration link",
       registrationLinkSubtitle: "Share this link with the church members",

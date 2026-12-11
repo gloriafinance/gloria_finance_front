@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingBag, Plus, RotateCw } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
+import { Button } from '../ui';
 
 interface PurchasesHeaderProps {
   totalCount: number;
@@ -39,24 +40,26 @@ export const PurchasesHeader: React.FC<PurchasesHeaderProps> = ({
       </div>
 
       <div className="flex items-center gap-2">
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="md"
           onClick={onRefresh}
           disabled={isLoading}
-          className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors disabled:opacity-50"
+          aria-label={t.common.refresh}
           title={t.common.refresh}
-        >
-          <RotateCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-        </button>
+          icon={<RotateCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />}
+        />
 
-        <button
+        <Button
           type="button"
+          variant="primary"
+          size="md"
           onClick={onOpenNewPurchase}
-          className="px-4 py-2.5 rounded-xl bg-[#462371] hover:bg-[#321856] active:bg-[#321856] text-white text-xs font-bold flex items-center gap-2 transition-all shadow-md shadow-purple-950/20 active:scale-98"
+          icon={<Plus className="w-4 h-4" />}
         >
-          <Plus className="w-4 h-4" />
-          <span>{t.purchases.newPurchase}</span>
-        </button>
+          {t.purchases.newPurchase}
+        </Button>
       </div>
     </div>
   );

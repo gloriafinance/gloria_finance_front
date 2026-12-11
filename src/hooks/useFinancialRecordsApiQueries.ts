@@ -4,6 +4,7 @@ import {
   DashboardApiService,
   resolveVoucherUrl,
   type ApiAvailabilityAccount,
+  type CreateApiAvailabilityAccountRequest,
   type UpdateApiAvailabilityAccountRequest,
 } from "../services/dashboardApiService";
 import {
@@ -579,6 +580,40 @@ export function useAvailabilityAccountsQuery() {
     },
     enabled: Boolean(token && churchId),
     staleTime: 1000 * 60 * 5,
+  });
+}
+
+export type CreateAvailabilityAccountInput = Omit<
+  CreateApiAvailabilityAccountRequest,
+  "churchId"
+>;
+
+/**
+ * Registers a new treasury availability account.
+ * POST /api/v1/finance/configuration/availability-account
+ *
+ * The payload intentionally omits `availabilityAccountId`: the backend
+ * assigns the identifier when creating.
+ */
+export function useCreateAvailabilityAccountMutation() {
+  const queryClient = useQueryClient();
+  const localChurch = useGloriaStore((state) => state.church);
+  const sessionChurchId = useAuthStore((state) => state.churchSession?.churchId);
+
+  return useMutation({
+    mutationFn: async (input: CreateAvailabilityAccountInput) => {
+      const churchId = sessionChurchId || localChurch?.id || "";
+      if (!churchId) throw new Error("CHURCH_ID_MISSING");
+      return DashboardApiService.createAvailabilityAccount({ ...input, churchId });
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["availabilityAccounts"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["dashboard", "availability-accounts"],
+        }),
+      ]);
+    },
   });
 }
 

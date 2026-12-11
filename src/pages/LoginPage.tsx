@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   AlertCircle,
   HelpCircle,
-  X,
   Moon,
   Sun,
   Globe,
@@ -26,7 +25,7 @@ import { GloriaLoginResponse } from '../types/gloria';
 import { resolveCurrencySymbol, parseJwtPayload } from '../lib/formatters';
 import { buildApiUrl } from '../lib/apiConfig';
 import { useTranslation } from '../i18n/useTranslation';
-import { Button } from '../components/ui';
+import { Button, FormField, Input, Modal } from '../components/ui';
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -358,76 +357,69 @@ export const LoginPage: React.FC = () => {
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email Input */}
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block">
-                  {text.email} <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={text.emailPlaceholder}
-                    className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#462371] focus:bg-white dark:focus:bg-slate-850 transition-colors"
-                  />
-                </div>
-              </div>
+              <FormField label={text.email} htmlFor="login-email" required>
+                <Input
+                  id="login-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={text.emailPlaceholder}
+                  leftIcon={<Mail className="w-4 h-4" />}
+                />
+              </FormField>
 
               {/* Password Input with eye toggle */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    {text.password} <span className="text-rose-500">*</span>
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => setIsForgotModalOpen(true)}
-                    className="text-[11px] font-semibold text-[#462371] dark:text-purple-300 hover:underline"
-                  >
-                    {text.forgotPassword}
-                  </button>
-                </div>
+              <FormField label={text.password} htmlFor="login-password" required>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
+                  <Input
+                    id="login-password"
                     type={showPassword ? 'text' : 'password'}
                     required
+                    autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={text.passwordPlaceholder}
-                    className="w-full pl-10 pr-10 py-2.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#462371] focus:bg-white dark:focus:bg-slate-850 transition-colors"
+                    leftIcon={<Lock className="w-4 h-4" />}
+                    className="pr-10"
                   />
-                  <button
+                  <Button
                     type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+                    variant="ghost"
+                    size="xs"
+                    icon={showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    aria-label={showPassword ? text.hidePassword : text.showPassword}
                     title={showPassword ? text.hidePassword : text.showPassword}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
+                  />
                 </div>
-              </div>
+                <div className="flex justify-end">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
+                    onClick={() => setIsForgotModalOpen(true)}
+                  >
+                    {text.forgotPassword}
+                  </Button>
+                </div>
+              </FormField>
 
               {/* Submit Button */}
-              <button
+              <Button
                 type="submit"
+                variant="primary"
+                size="md"
+                fullWidth
+                isLoading={isLoading}
                 disabled={isLoading}
-                className="w-full py-3 px-4 rounded-xl bg-[#462371] hover:bg-[#321856] active:bg-[#321856] text-white text-xs font-bold shadow-lg shadow-purple-950/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.01] active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+                rightIcon={<ArrowRight className="w-4 h-4" />}
+                className="mt-2 py-3"
               >
-                {isLoading ? (
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>{text.submitting}</span>
-                  </div>
-                ) : (
-                  <>
-                    <span>{text.submit}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+                {isLoading ? text.submitting : text.submit}
+              </Button>
             </form>
 
           </div>
@@ -436,13 +428,15 @@ export const LoginPage: React.FC = () => {
           <div className="text-center space-y-2 text-xs text-slate-400 dark:text-slate-500">
             <p>
               {text.contactPrompt}{' '}
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="xs"
                 onClick={() => setIsForgotModalOpen(true)}
-                className="font-bold text-[#462371] dark:text-purple-300 hover:underline"
+                className="-mx-2 text-xs font-bold"
               >
                 {text.contactAdministrator}
-              </button>
+              </Button>
             </p>
             <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-0.5">
               <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
@@ -457,45 +451,40 @@ export const LoginPage: React.FC = () => {
       </div>
 
       {/* Forgot Password / Support Modal */}
-      {isForgotModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 text-xs animate-fade-in">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <div className="flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#462371] dark:text-purple-400" />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {text.recoveryTitle}
-                </h3>
-              </div>
-              <button
-                onClick={() => setIsForgotModalOpen(false)}
-                className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      <Modal
+        isOpen={isForgotModalOpen}
+        onClose={() => setIsForgotModalOpen(false)}
+        size="md"
+      >
+        <Modal.Header
+          title={text.recoveryTitle}
+          icon={<HelpCircle className="h-5 w-5" />}
+          onClose={() => setIsForgotModalOpen(false)}
+        />
+        <Modal.Body>
+          <div className="space-y-3 text-slate-600 dark:text-slate-300">
+            <p>
+              {text.recoveryInstructions}{' '}
+              <code>/api/v1/user/recovery-password</code>{' '}
+              {text.recoveryInstructionsSuffix}
+            </p>
 
-            <div className="space-y-3 text-slate-600 dark:text-slate-300">
-              <p>
-                {text.recoveryInstructions}{' '}<code>/api/v1/user/recovery-password</code>{' '}{text.recoveryInstructionsSuffix}
-              </p>
-
-              <p className="rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800 p-3.5 text-[11px] text-purple-900 dark:text-purple-200">
-                {text.recoveryHelp}
-              </p>
-            </div>
-
-            <div className="pt-2 flex justify-end">
-              <button
-                onClick={() => setIsForgotModalOpen(false)}
-                className="px-4 py-2 bg-[#462371] hover:bg-[#321856] text-white rounded-xl font-bold text-xs transition-colors"
-              >
-                {text.understood}
-              </button>
-            </div>
+            <p className="rounded-xl border border-purple-200/80 bg-purple-50 p-3.5 text-[11px] text-purple-900 dark:border-purple-800 dark:bg-purple-950/40 dark:text-purple-200">
+              {text.recoveryHelp}
+            </p>
           </div>
-        </div>
-      )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            type="button"
+            variant="primary"
+            size="md"
+            onClick={() => setIsForgotModalOpen(false)}
+          >
+            {text.understood}
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };

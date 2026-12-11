@@ -7,6 +7,7 @@ import {
   useCreateStaticFinancialConceptPixMutation,
   useCostCentersQuery,
   useFinancialConceptsQuery,
+  useCreateAvailabilityAccountMutation,
   useSaveFinancialConceptMutation,
   useUpdateAvailabilityAccountMutation,
   useUpdateCostCenterMutation,
@@ -18,6 +19,7 @@ export const FinancialConfigurationPage: React.FC = () => {
   const saveConceptMutation = useSaveFinancialConceptMutation();
   const createCostCenterMutation = useCreateCostCenterMutation();
   const updateCostCenterMutation = useUpdateCostCenterMutation();
+  const createAvailabilityAccountMutation = useCreateAvailabilityAccountMutation();
   const updateAvailabilityAccountMutation = useUpdateAvailabilityAccountMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
@@ -71,6 +73,10 @@ export const FinancialConfigurationPage: React.FC = () => {
       availabilityAccountsLoading={availabilityAccountsLoading}
       availabilityAccountsError={availabilityAccountsError}
       onRetryAvailabilityAccounts={() => void refetchAvailabilityAccounts()}
+      onCreateAvailabilityAccount={(input) =>
+        createAvailabilityAccountMutation.mutateAsync(input)
+      }
+      isCreatingAvailabilityAccount={createAvailabilityAccountMutation.isPending}
       onUpdateAvailabilityAccount={(input) =>
         updateAvailabilityAccountMutation.mutateAsync(input)
       }

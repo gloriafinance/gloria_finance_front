@@ -21,7 +21,7 @@ import {
   LoadingState,
   Modal,
   SearchInput,
-  Select,
+  SearchableSelect,
   Table,
   TableBody,
   TableCell,
@@ -130,13 +130,19 @@ export const ConceptsTab: React.FC<ConceptsTabProps> = ({
           aria-label={text.searchByName}
         />
       </FormField>
-      <FormField label={text.filterByType}>
-        <Select
+      <FormField label={text.filterByType} htmlFor="concepts-filter-type">
+        <SearchableSelect
+          id="concepts-filter-type"
+          ariaLabel={text.filterByType}
           value={filters.type || ''}
-          onChange={(event) => onFiltersChange({
-            ...filters,
-            type: event.target.value ? event.target.value as ConceptType : undefined,
-          })}
+          onChange={(value) =>
+            onFiltersChange({
+              ...filters,
+              type: value ? (value as ConceptType) : undefined,
+            })
+          }
+          searchable={false}
+          clearable={false}
           options={[
             { value: '', label: text.allConceptTypes },
             { value: ConceptType.INCOME, label: text.income },
@@ -146,13 +152,24 @@ export const ConceptsTab: React.FC<ConceptsTabProps> = ({
           ]}
         />
       </FormField>
-      <FormField label={text.filterByCategory}>
-        <Select
+      <FormField
+        label={text.filterByCategory}
+        htmlFor="concepts-filter-category"
+      >
+        <SearchableSelect
+          id="concepts-filter-category"
+          ariaLabel={text.filterByCategory}
           value={filters.statementCategory || ''}
-          onChange={(event) => onFiltersChange({
-            ...filters,
-            statementCategory: event.target.value ? event.target.value as StatementCategory : undefined,
-          })}
+          onChange={(value) =>
+            onFiltersChange({
+              ...filters,
+              statementCategory: value
+                ? (value as StatementCategory)
+                : undefined,
+            })
+          }
+          searchable={false}
+          clearable={false}
           options={[
             { value: '', label: text.allCategories },
             ...Object.values(StatementCategory).map((category) => ({

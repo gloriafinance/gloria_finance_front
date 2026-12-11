@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import {
   Users,
   UserPlus,
-  Search,
   CheckCircle2,
   Mail,
   Phone,
   Church,
 } from 'lucide-react';
 import { Member, RbacRole } from '../../types/gloria';
+import { Button, SearchInput, Select } from '../ui';
 
 interface RoleMembersAssignmentProps {
   activeRole: RbacRole;
@@ -97,27 +97,31 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
           </div>
 
           <div className="flex-1 w-full flex items-center gap-2">
-            <select
-              value={selectedMemberToAdd}
-              onChange={(e) => setSelectedMemberToAdd(e.target.value)}
-              className="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-[#462371]"
-            >
-              <option value="">Selecciona un miembro del padrón...</option>
-              {unassignedMembers.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name} ({m.ministry || 'Sin ministerio asignado'})
-                </option>
-              ))}
-            </select>
+            <div className="flex-1 min-w-0">
+              <Select
+                value={selectedMemberToAdd}
+                onChange={(e) => setSelectedMemberToAdd(e.target.value)}
+                aria-label="Selecciona un miembro del padrón"
+                options={[
+                  { value: '', label: 'Selecciona un miembro del padrón...' },
+                  ...unassignedMembers.map((m) => ({
+                    value: m.id,
+                    label: `${m.name} (${m.ministry || 'Sin ministerio asignado'})`,
+                  })),
+                ]}
+              />
+            </div>
 
-            <button
+            <Button
               type="button"
+              variant="primary"
+              size="md"
               disabled={!selectedMemberToAdd}
               onClick={handleAssignNewMember}
-              className="px-4 py-2 bg-[#462371] hover:bg-[#321856] active:bg-[#321856] disabled:opacity-40 text-white rounded-xl text-xs font-bold transition-colors whitespace-nowrap shadow-xs shadow-purple-950/20"
+              className="shrink-0 whitespace-nowrap"
             >
               Asignar Rol
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -126,13 +130,11 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
       <div className="bg-white p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
+            <SearchInput
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={setSearchTerm}
               placeholder="Buscar colaborador por nombre, email o ministerio..."
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#462371] focus:bg-white transition-colors"
+              aria-label="Buscar colaborador por nombre, email o ministerio"
             />
           </div>
         </div>
@@ -189,17 +191,15 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
                   {/* Reassign Role Dropdown */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-bold text-slate-400">Cambiar a:</span>
-                    <select
-                      value={member.role}
-                      onChange={(e) => onUpdateMemberRole(member.id, e.target.value)}
-                      className="px-2 py-1 text-[11px] font-bold bg-white border border-slate-300 rounded-lg text-slate-700 focus:outline-none focus:border-[#462371]"
-                    >
-                      {allRoles.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.name}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="w-40 min-w-0">
+                      <Select
+                        value={member.role}
+                        onChange={(e) => onUpdateMemberRole(member.id, e.target.value)}
+                        sizeVariant="sm"
+                        aria-label={`Cambiar rol de ${member.name}`}
+                        options={allRoles.map((r) => ({ value: r.id, label: r.name }))}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>

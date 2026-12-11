@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Tag, User, Hash, Building2, Bookmark } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
+import { Button } from '../ui';
 
 interface RecordDescriptionCellProps {
   concept?: string;
@@ -121,16 +122,19 @@ export const RecordDescriptionCell: React.FC<RecordDescriptionCellProps> = ({
         <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug break-words">
           <span>{displayDetail}</span>
           {isLongDetail && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
+              aria-expanded={isExpanded}
               onClick={(e) => {
                 e.stopPropagation();
                 setIsExpanded((prev) => !prev);
               }}
-              className="ml-1.5 inline-block text-[10px] font-semibold text-[#462371] dark:text-purple-400 hover:underline cursor-pointer"
+              className="ml-1.5 p-0! text-[#462371]! hover:bg-transparent! hover:underline dark:text-purple-300!"
             >
               {isExpanded ? t.records.table.viewLess : t.records.table.viewMore}
-            </button>
+            </Button>
           )}
         </div>
       )}

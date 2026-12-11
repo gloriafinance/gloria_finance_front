@@ -321,7 +321,7 @@ export const ViewAccountReceivableModal: React.FC<ViewAccountReceivableModalProp
         {step === 'installments' ? (
           <>
             <Button variant="outline" size="md" onClick={close}>{t.common.close}</Button>
-            {selectedIds.length > 0 && <Button variant="success" size="md" onClick={() => setStep('payment')}>{tr.registerPayment}</Button>}
+            {selectedIds.length > 0 && <Button variant="primary" size="md" onClick={() => setStep('payment')}>{tr.registerPayment}</Button>}
           </>
         ) : (
           <>

@@ -14,7 +14,6 @@ import {
   Input,
   Modal,
   SearchableSelect,
-  Select,
   Switch,
   Textarea,
 } from '../ui';
@@ -225,17 +224,22 @@ export const CostCenterCreateModal: React.FC<CostCenterCreateModalProps> = ({
             />
           </FormField>
 
-          <FormField label={text.costCenterCategoryLabel} required>
-            <Select
+          <FormField
+            label={text.costCenterCategoryLabel}
+            htmlFor="cost-center-create-category"
+            required
+          >
+            <SearchableSelect
+              id="cost-center-create-category"
+              ariaLabel={text.costCenterCategoryLabel}
               value={form.category}
-              onChange={(event) =>
-                updateField(
-                  'category',
-                  event.target.value as ApiCostCenterCategory
-                )
+              onChange={(value) =>
+                updateField('category', value as ApiCostCenterCategory)
               }
               options={categoryOptions}
               disabled={isSaving}
+              searchable={false}
+              clearable={false}
             />
           </FormField>
           {selectedCategory && (

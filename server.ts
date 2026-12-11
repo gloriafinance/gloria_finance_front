@@ -21,6 +21,14 @@ function getGloriaApiBaseUrl(): string {
   return raw.trim().replace(/^['"]|['"]$/g, "").replace(/\/+$/, "");
 }
 
+async function readRawBody(req: express.Request) {
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
 function resolveUpstreamUrl(pathOrEndpoint: string): string {
   const baseUrl = getGloriaApiBaseUrl();
   const cleanPath = pathOrEndpoint.startsWith("/") ? pathOrEndpoint : `/${pathOrEndpoint}`;
@@ -188,14 +196,11 @@ app.all("/api/v1/*", async (req, res) => {
       const contentType = req.headers["content-type"] || "";
       if (
         contentType.includes("multipart/form-data") ||
-        contentType.includes("multipart")
+        contentType.includes("multipart") ||
+        contentType.startsWith("image/")
       ) {
-        // Collect raw stream chunks for multipart upload
-        const chunks: Buffer[] = [];
-        for await (const chunk of req) {
-          chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
-        }
-        fetchOptions.body = Buffer.concat(chunks);
+        // Forward raw multipart/image bodies, which express.json() does not parse.
+        fetchOptions.body = await readRawBody(req);
       } else if (contentType.includes("application/json")) {
         fetchOptions.body = JSON.stringify(req.body);
       } else if (

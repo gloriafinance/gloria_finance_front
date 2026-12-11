@@ -17,6 +17,7 @@ import { PageHeader, PageHeaderAction, UnderlineTabs } from './ui';
 import type { TabItem } from './ui';
 import type { SaveFinancialConceptInput } from '../hooks/useFinancialRecordsApiQueries';
 import type {
+  CreateAvailabilityAccountInput,
   CreateCostCenterInput,
   UpdateAvailabilityAccountInput,
   UpdateCostCenterInput,
@@ -36,6 +37,10 @@ interface FinancialConfigurationViewProps {
   availabilityAccountsLoading: boolean;
   availabilityAccountsError: unknown;
   onRetryAvailabilityAccounts: () => void;
+  onCreateAvailabilityAccount: (
+    input: CreateAvailabilityAccountInput
+  ) => Promise<unknown>;
+  isCreatingAvailabilityAccount: boolean;
   onUpdateAvailabilityAccount: (
     input: UpdateAvailabilityAccountInput
   ) => Promise<unknown>;
@@ -75,6 +80,8 @@ export const FinancialConfigurationView: React.FC<
   availabilityAccountsLoading,
   availabilityAccountsError,
   onRetryAvailabilityAccounts,
+  onCreateAvailabilityAccount,
+  isCreatingAvailabilityAccount,
   onUpdateAvailabilityAccount,
   isUpdatingAvailabilityAccount,
   concepts,
@@ -185,6 +192,8 @@ export const FinancialConfigurationView: React.FC<
           isLoading={availabilityAccountsLoading}
           error={availabilityAccountsError}
           onRetry={onRetryAvailabilityAccounts}
+          onCreateAccount={onCreateAvailabilityAccount}
+          isCreatingAccount={isCreatingAvailabilityAccount}
           onUpdateAccount={onUpdateAvailabilityAccount}
           isUpdatingAccount={isUpdatingAvailabilityAccount}
           church={church}

@@ -22,6 +22,7 @@ import { BankAccount, CostCenter, Supplier } from '../types/gloria';
 import { useTranslation } from '../i18n/useTranslation';
 import { CurrencyFormatter, formatToApiDate } from '../lib/formatters';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { Button } from '../components/ui';
 
 /**
  * PurchasesPage:
@@ -268,12 +269,16 @@ export const PurchasesPage: React.FC = () => {
               <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
             )}
             <span>{toast.message}</span>
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
               onClick={() => setToast(null)}
-              className="p-1 hover:opacity-70 transition-opacity ml-2"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
+              aria-label={t.common.close}
+              title={t.common.close}
+              icon={<X className="w-3.5 h-3.5" />}
+              className="ml-2"
+            />
           </div>
         </div>
       )}

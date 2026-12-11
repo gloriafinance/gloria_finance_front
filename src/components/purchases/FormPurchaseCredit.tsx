@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   Trash2,
   Sparkles,
-  Loader2,
   AlertCircle,
   Plus,
   CreditCard,
@@ -19,7 +18,7 @@ import { PurchaseItemsEditor, EditablePurchaseItem } from './PurchaseItemsEditor
 import { Supplier, CostCenter } from '../../types/gloria';
 import { SaveCreditPurchaseInput } from '../../services/purchaseApiService';
 import { useReadPurchasePdfMutation } from '../../hooks/usePurchaseApiQueries';
-import { FormField, Input, Select, Button } from '../ui';
+import { FormField, Input, Select, Button, MoneyInput } from '../ui';
 
 interface InstallmentRow {
   id: string;
@@ -125,17 +124,13 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
   };
 
   // Handle Total changes manually
-  const handleTotalChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value;
-    const digits = rawVal.replace(/\D/g, '');
-    if (!digits) {
+  const handleTotalChange = (formatted: string, numeric: number) => {
+    if (!formatted) {
       setTotalInput('');
       setTotal(0);
       syncSingleInstallment(0);
       return;
     }
-    const formatted = CurrencyFormatter.formatInput(digits, currencySymbol);
-    const numeric = CurrencyFormatter.cleanCurrency(formatted, currencySymbol);
     setTotalInput(formatted);
     setTotal(numeric);
     syncSingleInstallment(numeric);
@@ -143,10 +138,8 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
   };
 
   // Handle Tax changes
-  const handleTaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value;
-    const digits = rawVal.replace(/\D/g, '');
-    if (!digits) {
+  const handleTaxChange = (formatted: string, numeric: number) => {
+    if (!formatted) {
       setTaxInput('');
       setTax(0);
       const itemsSum = Number(
@@ -162,8 +155,6 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
       syncSingleInstallment(itemsSum);
       return;
     }
-    const formatted = CurrencyFormatter.formatInput(digits, currencySymbol);
-    const numeric = CurrencyFormatter.cleanCurrency(formatted, currencySymbol);
     setTaxInput(formatted);
     setTax(numeric);
 
@@ -228,9 +219,12 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
     setInstallments((prev) => prev.filter((i) => i.id !== id));
   };
 
-  const handleInstallmentAmountChange = (id: string, rawVal: string) => {
-    const digits = rawVal.replace(/\D/g, '');
-    if (!digits) {
+  const handleInstallmentAmountChange = (
+    id: string,
+    formatted: string,
+    numeric: number
+  ) => {
+    if (!formatted) {
       setInstallments((prev) =>
         prev.map((inst) =>
           inst.id === id ? { ...inst, amountInput: '', amount: 0 } : inst
@@ -238,8 +232,6 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
       );
       return;
     }
-    const formatted = CurrencyFormatter.formatInput(digits, currencySymbol);
-    const numeric = CurrencyFormatter.cleanCurrency(formatted, currencySymbol);
 
     setInstallments((prev) =>
       prev.map((inst) =>
@@ -506,52 +498,32 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
 
       {/* Row 3: Total & Tax matching AddRecordModal pattern */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <div>
-          <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-            <span>{t.purchases.modal.tax}</span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-              {currencySymbol}
-            </span>
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-bold font-mono text-xs">
-              {currencySymbol}
-            </div>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={taxInput}
-              onChange={handleTaxChange}
-              placeholder={moneyPlaceholder}
-              className="w-full pl-12 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold font-mono text-slate-700 dark:text-slate-300 focus:outline-none focus:border-[#462371] text-right"
-            />
-          </div>
-        </div>
+        <FormField
+          label={t.purchases.modal.tax}
+          htmlFor="purchase-credit-tax"
+        >
+          <MoneyInput
+            id="purchase-credit-tax"
+            currencySymbol={currencySymbol}
+            value={taxInput}
+            onChange={handleTaxChange}
+            placeholder={moneyPlaceholder}
+          />
+        </FormField>
 
-        <div>
-          <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-            <span>
-              {t.purchases.modal.total} *
-            </span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/60 text-[#462371] dark:text-purple-300">
-              {currencySymbol}
-            </span>
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 font-bold font-mono text-xs">
-              {currencySymbol}
-            </div>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={totalInput}
-              onChange={handleTotalChange}
-              placeholder={moneyPlaceholder}
-              className="w-full pl-12 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-mono font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#462371] text-right"
-              required
-            />
-          </div>
-        </div>
+        <FormField
+          label={t.purchases.modal.total}
+          htmlFor="purchase-credit-total"
+          required
+        >
+          <MoneyInput
+            id="purchase-credit-total"
+            currencySymbol={currencySymbol}
+            value={totalInput}
+            onChange={handleTotalChange}
+            placeholder={moneyPlaceholder}
+          />
+        </FormField>
       </div>
 
       {/* Tax Document Section */}
@@ -562,50 +534,51 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-              {t.purchases.modal.taxDocType}
-            </label>
-            <select
+          <FormField
+            label={t.purchases.modal.taxDocType}
+            htmlFor="purchase-credit-tax-doc-type"
+          >
+            <Select
+              id="purchase-credit-tax-doc-type"
               value={taxDocType}
               onChange={(e) =>
                 setTaxDocType(
                   e.target.value as 'INVOICE' | 'RECEIPT' | 'CONTRACT' | 'OTHER'
                 )
               }
-              className="w-full px-2.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none"
             >
               <option value="INVOICE">{t.purchases.modal.docInvoice}</option>
               <option value="RECEIPT">{t.purchases.modal.docReceipt}</option>
               <option value="CONTRACT">{t.purchases.modal.docContract}</option>
               <option value="OTHER">{t.purchases.modal.docOther}</option>
-            </select>
-          </div>
+            </Select>
+          </FormField>
 
-          <div>
-            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-              {t.purchases.modal.taxDocNumber}
-            </label>
-            <input
+          <FormField
+            label={t.purchases.modal.taxDocNumber}
+            htmlFor="purchase-credit-tax-doc-number"
+          >
+            <Input
+              id="purchase-credit-tax-doc-number"
               type="text"
               value={taxDocNumber}
               onChange={(e) => setTaxDocNumber(e.target.value)}
               placeholder="e.g. NF-004921"
-              className="w-full px-2.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-mono text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="font-mono"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
-              {t.purchases.modal.taxDocDate}
-            </label>
-            <input
+          <FormField
+            label={t.purchases.modal.taxDocDate}
+            htmlFor="purchase-credit-tax-doc-date"
+          >
+            <Input
+              id="purchase-credit-tax-doc-date"
               type="date"
               value={taxDocDate}
               onChange={(e) => setTaxDocDate(e.target.value)}
-              className="w-full px-2.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none"
             />
-          </div>
+          </FormField>
         </div>
       </div>
 
@@ -625,14 +598,15 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
             <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
               <span>Dividir em:</span>
               {[2, 3, 4, 6, 12].map((num) => (
-                <button
+                <Button
                   key={num}
                   type="button"
+                  variant="outline"
+                  size="xs"
                   onClick={() => handleQuickSplit(num)}
-                  className="px-2 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-600 hover:text-emerald-600 rounded text-[11px] font-bold transition-colors"
                 >
                   {num}x
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -650,50 +624,46 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
               </span>
 
               <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-0.5">
-                    {t.purchases.modal.amount}
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 font-mono text-xs">
-                      {currencySymbol}
-                    </div>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      value={inst.amountInput}
-                      onChange={(e) =>
-                        handleInstallmentAmountChange(inst.id, e.target.value)
-                      }
-                      placeholder={moneyPlaceholder}
-                      className="w-full pl-9 pr-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-mono font-bold text-slate-800 dark:text-slate-200 focus:outline-none text-right"
-                    />
-                  </div>
-                </div>
+                <FormField
+                  label={t.purchases.modal.amount}
+                  htmlFor={`purchase-credit-inst-${inst.id}-amount`}
+                >
+                  <MoneyInput
+                    id={`purchase-credit-inst-${inst.id}-amount`}
+                    currencySymbol={currencySymbol}
+                    value={inst.amountInput}
+                    onChange={(formatted, numeric) =>
+                      handleInstallmentAmountChange(inst.id, formatted, numeric)
+                    }
+                    placeholder={moneyPlaceholder}
+                  />
+                </FormField>
 
-                <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-0.5">
-                    {t.purchases.modal.dueDate}
-                  </label>
-                  <input
+                <FormField
+                  label={t.purchases.modal.dueDate}
+                  htmlFor={`purchase-credit-inst-${inst.id}-date`}
+                >
+                  <Input
+                    id={`purchase-credit-inst-${inst.id}-date`}
                     type="date"
                     value={inst.dueDate}
                     onChange={(e) =>
                       handleInstallmentDateChange(inst.id, e.target.value)
                     }
-                    className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-xs font-medium text-slate-800 dark:text-slate-200 focus:outline-none"
                   />
-                </div>
+                </FormField>
               </div>
 
               {installments.length > 1 && (
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="xs"
                   onClick={() => handleRemoveInstallment(inst.id)}
-                  className="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                  icon={<Trash2 className="w-3.5 h-3.5" />}
+                  aria-label={t.common.cancel}
+                  title={t.common.cancel}
+                />
               )}
             </div>
           ))}
@@ -701,14 +671,15 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
 
         {/* Add Installment & Summary */}
         <div className="flex items-center justify-between pt-1">
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
             onClick={handleAddInstallment}
-            className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
+            icon={<Plus className="w-3.5 h-3.5" />}
           >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{t.purchases.modal.addInstallment}</span>
-          </button>
+            {t.purchases.modal.addInstallment}
+          </Button>
 
           <div className="text-right text-xs">
             <span className="text-slate-500 mr-2">Soma parcelas:</span>

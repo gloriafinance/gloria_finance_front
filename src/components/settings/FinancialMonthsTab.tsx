@@ -1,6 +1,15 @@
 import React from 'react';
 import { Lock, Unlock } from 'lucide-react';
 import type { FinancialMonth } from '../../types/gloria';
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../ui';
 
 interface FinancialMonthsTabProps {
   financialMonths: FinancialMonth[];
@@ -31,36 +40,36 @@ export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
 
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase text-[10px]">
+          <Table>
+            <TableHeader>
               <tr>
-                <th className="py-3 px-4">Mes Financiero</th>
-                <th className="py-3 px-4 text-right">Total Entradas</th>
-                <th className="py-3 px-4 text-right">Total Salidas</th>
-                <th className="py-3 px-4 text-right">Superávit / Déficit</th>
-                <th className="py-3 px-4 text-center">Estado del Mes</th>
-                <th className="py-3 px-4 text-center">Cierre / Auditoría</th>
-                <th className="py-3 px-4 text-center">Acción</th>
+                <TableHead>Mes Financiero</TableHead>
+                <TableHead align="right">Total Entradas</TableHead>
+                <TableHead align="right">Total Salidas</TableHead>
+                <TableHead align="right">Superávit / Déficit</TableHead>
+                <TableHead align="center">Estado del Mes</TableHead>
+                <TableHead align="center">Cierre / Auditoría</TableHead>
+                <TableHead align="center">Acción</TableHead>
               </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
+            </TableHeader>
+            <TableBody>
               {financialMonths.map((fm) => {
                 const balance = fm.totalIncome - fm.totalExpense;
                 const isClosed = fm.status === 'CLOSED';
 
                 return (
-                  <tr key={fm.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/90 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white">{fm.monthName}</td>
-                    <td className="py-3.5 px-4 text-right font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
+                  <TableRow key={fm.id}>
+                    <TableCell className="font-bold text-slate-900 dark:text-white">{fm.monthName}</TableCell>
+                    <TableCell align="right" className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
                       +{churchCurrency} {fm.totalIncome.toLocaleString('es-CL')}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-red-700 dark:text-rose-400 font-semibold">
+                    </TableCell>
+                    <TableCell align="right" className="font-mono text-red-700 dark:text-rose-400 font-semibold">
                       -{churchCurrency} {fm.totalExpense.toLocaleString('es-CL')}
-                    </td>
-                    <td className="py-3.5 px-4 text-right font-mono font-bold text-slate-900 dark:text-white">
+                    </TableCell>
+                    <TableCell align="right" className="font-mono font-bold text-slate-900 dark:text-white">
                       {churchCurrency} {balance.toLocaleString('es-CL')}
-                    </td>
-                    <td className="py-3.5 px-4 text-center">
+                    </TableCell>
+                    <TableCell align="center">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase flex items-center justify-center gap-1 w-24 mx-auto ${
                           isClosed
@@ -78,27 +87,26 @@ export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
                           </>
                         )}
                       </span>
-                    </td>
-                    <td className="py-3.5 px-4 text-center text-[11px] text-slate-500">
+                    </TableCell>
+                    <TableCell align="center" className="text-[11px] text-slate-500">
                       {fm.closedBy || '—'}
-                    </td>
-                    <td className="py-3.5 px-4 text-center">
-                      <button
+                    </TableCell>
+                    <TableCell align="center">
+                      <Button
+                        type="button"
+                        variant={isClosed ? 'outline' : 'primary'}
+                        size="xs"
                         onClick={() => onToggleMonthStatus(fm.id)}
-                        className={`px-3 py-1 rounded-xl text-[11px] font-bold transition-colors ${
-                          isClosed
-                            ? 'bg-slate-200 hover:bg-slate-300 text-slate-700'
-                            : 'bg-purple-100 hover:bg-purple-200 text-[#462371]'
-                        }`}
+                        className="px-3"
                       >
                         {isClosed ? 'Reabrir Mes' : 'Cerrar Mes'}
-                      </button>
-                    </td>
-                  </tr>
+                      </Button>
+                    </TableCell>
+                  </TableRow>
                 );
               })}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
       </div>
     </div>

@@ -134,42 +134,52 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
                   aria-orientation="vertical"
                   className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 z-50 animate-fade-in space-y-1 font-sans"
                 >
-                  <button
+                  <Button
                     type="button"
                     role="menuitem"
+                    variant="ghost"
+                    size="sm"
+                    fullWidth
                     onClick={() => handleSelectFormat("csv")}
-                    className="w-full px-3 py-2 text-left rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors group cursor-pointer"
+                    className="group justify-start py-2"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/60 dark:border-emerald-800/60 group-hover:scale-105 transition-transform">
-                      <FileSpreadsheet className="w-4 h-4" />
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-slate-800 dark:text-slate-100 leading-tight">
-                        {t.records.exportAsCsv}
+                    <span className="flex items-center gap-2.5 text-left">
+                      <span className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/60 dark:border-emerald-800/60 group-hover:scale-105 transition-transform">
+                        <FileSpreadsheet className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
-                        {t.records.exportCsvSubtitle}
+                      <span className="flex flex-col min-w-0">
+                        <span className="font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                          {t.records.exportAsCsv}
+                        </span>
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
+                          {t.records.exportCsvSubtitle}
+                        </span>
                       </span>
-                    </div>
-                  </button>
-                  <button
+                    </span>
+                  </Button>
+                  <Button
                     type="button"
                     role="menuitem"
+                    variant="ghost"
+                    size="sm"
+                    fullWidth
                     onClick={() => handleSelectFormat("pdf")}
-                    className="w-full px-3 py-2 text-left rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5 transition-colors group cursor-pointer"
+                    className="group justify-start py-2"
                   >
-                    <div className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200/60 dark:border-rose-800/60 group-hover:scale-105 transition-transform">
-                      <FileText className="w-4 h-4" />
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-bold text-slate-800 dark:text-slate-100 leading-tight">
-                        {t.records.exportAsPdf}
+                    <span className="flex items-center gap-2.5 text-left">
+                      <span className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200/60 dark:border-rose-800/60 group-hover:scale-105 transition-transform">
+                        <FileText className="w-4 h-4" />
                       </span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
-                        {t.records.exportPdfSubtitle}
+                      <span className="flex flex-col min-w-0">
+                        <span className="font-bold text-slate-800 dark:text-slate-100 leading-tight">
+                          {t.records.exportAsPdf}
+                        </span>
+                        <span className="text-[10px] text-slate-400 dark:text-slate-500 font-normal leading-tight">
+                          {t.records.exportPdfSubtitle}
+                        </span>
                       </span>
-                    </div>
-                  </button>
+                    </span>
+                  </Button>
                 </div>
               )}
             </div>

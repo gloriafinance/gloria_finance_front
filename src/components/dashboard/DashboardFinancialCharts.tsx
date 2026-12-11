@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BarChart3, LineChart, TrendingUp, ArrowUpRight, ArrowDownRight, Scale } from 'lucide-react';
 import { MonthlyFinancialSummary } from '../../lib/dashboardMetrics';
 import { formatCurrency } from '../../lib/formatters';
+import { Button } from '../ui';
 
 interface DashboardFinancialChartsProps {
   data: MonthlyFinancialSummary[];
@@ -55,30 +56,26 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
         <div className="flex items-center gap-2">
           {/* Mode toggle */}
           <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-xs font-semibold">
-            <button
+            <Button
               type="button"
+              variant={chartMode === 'bars' ? 'outline' : 'ghost'}
+              size="xs"
+              icon={<BarChart3 className="w-3.5 h-3.5" />}
               onClick={() => setChartMode('bars')}
-              className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                chartMode === 'bars'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-bold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700'
-              }`}
+              aria-pressed={chartMode === 'bars'}
             >
-              <BarChart3 className="w-3.5 h-3.5" />
               <span>Receitas vs Despesas</span>
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              variant={chartMode === 'net' ? 'outline' : 'ghost'}
+              size="xs"
+              icon={<LineChart className="w-3.5 h-3.5" />}
               onClick={() => setChartMode('net')}
-              className={`px-3 py-1 rounded-lg transition-all flex items-center gap-1.5 ${
-                chartMode === 'net'
-                  ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs font-bold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700'
-              }`}
+              aria-pressed={chartMode === 'net'}
             >
-              <LineChart className="w-3.5 h-3.5" />
               <span>Resultado Líquido</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
