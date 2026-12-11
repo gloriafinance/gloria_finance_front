@@ -33,8 +33,13 @@ import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
 import type {
   CreateAvailabilityAccountInput,
+  CreateTreasuryAccountInput,
   UpdateAvailabilityAccountInput,
 } from '../../hooks/useFinancialRecordsApiQueries';
+import type {
+  CreateBankInput,
+  CreateBankResponse,
+} from '../../services/bankApiService';
 
 interface AccountsTabProps {
   accounts: ApiAvailabilityAccount[];
@@ -43,6 +48,8 @@ interface AccountsTabProps {
   onRetry: () => void;
   onCreateAccount: (input: CreateAvailabilityAccountInput) => Promise<unknown>;
   isCreatingAccount: boolean;
+  onCreateBank: (input: CreateBankInput) => Promise<CreateBankResponse>;
+  isCreatingBank: boolean;
   onUpdateAccount: (input: UpdateAvailabilityAccountInput) => Promise<unknown>;
   isUpdatingAccount: boolean;
   onDeleteAccount: (availabilityAccountId: string) => Promise<unknown>;
@@ -57,6 +64,8 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   onRetry,
   onCreateAccount,
   isCreatingAccount,
+  onCreateBank,
+  isCreatingBank,
   onUpdateAccount,
   isUpdatingAccount,
   onDeleteAccount,
@@ -94,8 +103,15 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
     if (toastTimeout.current) window.clearTimeout(toastTimeout.current);
   });
 
-  const handleCreate = async (input: CreateAvailabilityAccountInput) => {
-    const result = await onCreateAccount(input);
+  const handleCreate = async (input: CreateTreasuryAccountInput) => {
+    let bankId: string | undefined;
+
+    if (input.bank) {
+      const bank = await onCreateBank(input.bank);
+      bankId = bank.bankId;
+    }
+
+    const result = await onCreateAccount({ ...input.account, source: bankId });
     showToast(text.accountsCreateSuccess);
     return result;
   };
@@ -414,7 +430,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
       {isCreateOpen && (
         <AvailabilityAccountCreateModal
           defaultSymbol={baseSymbol}
-          isSaving={isCreatingAccount}
+          isSaving={isCreatingAccount || isCreatingBank}
           onClose={() => setIsCreateOpen(false)}
           onSave={handleCreate}
         />

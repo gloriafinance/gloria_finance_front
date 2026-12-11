@@ -313,6 +313,29 @@ export interface Translations {
     accountsBankAccountPlaceholder: string;
     accountsBankAccountRequired: string;
     accountsBankAccountEmpty: string;
+    accountsBankSectionTitle: string;
+    accountsBankSectionHint: string;
+    accountsBankNameLabel: string;
+    accountsBankNamePlaceholder: string;
+    accountsBankNameRequired: string;
+    accountsBankCodeLabel: string;
+    accountsBankCodePlaceholder: string;
+    accountsBankCodeRequired: string;
+    accountsBankAgencyLabel: string;
+    accountsBankAgencyPlaceholder: string;
+    accountsBankAgencyRequired: string;
+    accountsBankNumberLabel: string;
+    accountsBankNumberPlaceholder: string;
+    accountsBankNumberRequired: string;
+    accountsBankDigitLabel: string;
+    accountsBankDigitPlaceholder: string;
+    accountsBankDigitRequired: string;
+    accountsBankTypeLabel: string;
+    accountsBankTypeCurrent: string;
+    accountsBankTypeSavings: string;
+    accountsBankTypePayment: string;
+    accountsBankTypeSalary: string;
+    accountsBankIdMissing: string;
     accountsCurrencyLabel: string;
     currencyReal: string;
     currencyBolivar: string;
@@ -2014,6 +2037,31 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankAccountPlaceholder: "Selecione a conta bancária",
       accountsBankAccountRequired: "Selecione a conta bancária.",
       accountsBankAccountEmpty: "Nenhuma conta bancária cadastrada.",
+      accountsBankSectionTitle: "Dados do banco",
+      accountsBankSectionHint:
+        "O banco será cadastrado e usado como origem desta conta de tesouraria.",
+      accountsBankNameLabel: "Nome do banco",
+      accountsBankNamePlaceholder: "Ex.: Banco do Brasil",
+      accountsBankNameRequired: "Informe o nome do banco.",
+      accountsBankCodeLabel: "Código do banco",
+      accountsBankCodePlaceholder: "Ex.: 001",
+      accountsBankCodeRequired: "Informe o código do banco.",
+      accountsBankAgencyLabel: "Agência",
+      accountsBankAgencyPlaceholder: "Ex.: 1234",
+      accountsBankAgencyRequired: "Informe a agência.",
+      accountsBankNumberLabel: "Conta",
+      accountsBankNumberPlaceholder: "Ex.: 123456",
+      accountsBankNumberRequired: "Informe o número da conta.",
+      accountsBankDigitLabel: "Dígito",
+      accountsBankDigitPlaceholder: "Ex.: 7",
+      accountsBankDigitRequired: "Informe o dígito.",
+      accountsBankTypeLabel: "Tipo de conta bancária",
+      accountsBankTypeCurrent: "Conta corrente",
+      accountsBankTypeSavings: "Poupança",
+      accountsBankTypePayment: "Conta de pagamento",
+      accountsBankTypeSalary: "Conta salário",
+      accountsBankIdMissing:
+        "O banco foi registrado, mas a API não retornou o ID. Atualize a API e tente novamente.",
       accountsCurrencyLabel: "Moeda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -3894,6 +3942,31 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankAccountPlaceholder: "Selecciona la cuenta bancaria",
       accountsBankAccountRequired: "Selecciona la cuenta bancaria.",
       accountsBankAccountEmpty: "No hay cuentas bancarias registradas.",
+      accountsBankSectionTitle: "Datos del banco",
+      accountsBankSectionHint:
+        "El banco se registrará y se usará como origen de esta cuenta de tesorería.",
+      accountsBankNameLabel: "Nombre del banco",
+      accountsBankNamePlaceholder: "Ej.: Banco de Brasil",
+      accountsBankNameRequired: "Ingresa el nombre del banco.",
+      accountsBankCodeLabel: "Código del banco",
+      accountsBankCodePlaceholder: "Ej.: 001",
+      accountsBankCodeRequired: "Ingresa el código del banco.",
+      accountsBankAgencyLabel: "Agencia",
+      accountsBankAgencyPlaceholder: "Ej.: 1234",
+      accountsBankAgencyRequired: "Ingresa la agencia.",
+      accountsBankNumberLabel: "Cuenta",
+      accountsBankNumberPlaceholder: "Ej.: 123456",
+      accountsBankNumberRequired: "Ingresa el número de cuenta.",
+      accountsBankDigitLabel: "Dígito",
+      accountsBankDigitPlaceholder: "Ej.: 7",
+      accountsBankDigitRequired: "Ingresa el dígito.",
+      accountsBankTypeLabel: "Tipo de cuenta bancaria",
+      accountsBankTypeCurrent: "Cuenta corriente",
+      accountsBankTypeSavings: "Ahorro",
+      accountsBankTypePayment: "Cuenta de pago",
+      accountsBankTypeSalary: "Cuenta salario",
+      accountsBankIdMissing:
+        "El banco se registró, pero la API no devolvió el ID. Actualiza la API e inténtalo de nuevo.",
       accountsCurrencyLabel: "Moneda",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
@@ -5776,6 +5849,31 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsBankAccountPlaceholder: "Select the bank account",
       accountsBankAccountRequired: "Select the bank account.",
       accountsBankAccountEmpty: "No bank accounts registered.",
+      accountsBankSectionTitle: "Bank details",
+      accountsBankSectionHint:
+        "The bank will be registered and used as the source of this treasury account.",
+      accountsBankNameLabel: "Bank name",
+      accountsBankNamePlaceholder: "e.g. Bank of Brazil",
+      accountsBankNameRequired: "Enter the bank name.",
+      accountsBankCodeLabel: "Bank code",
+      accountsBankCodePlaceholder: "e.g. 001",
+      accountsBankCodeRequired: "Enter the bank code.",
+      accountsBankAgencyLabel: "Agency",
+      accountsBankAgencyPlaceholder: "e.g. 1234",
+      accountsBankAgencyRequired: "Enter the agency.",
+      accountsBankNumberLabel: "Account",
+      accountsBankNumberPlaceholder: "e.g. 123456",
+      accountsBankNumberRequired: "Enter the account number.",
+      accountsBankDigitLabel: "Digit",
+      accountsBankDigitPlaceholder: "e.g. 7",
+      accountsBankDigitRequired: "Enter the check digit.",
+      accountsBankTypeLabel: "Bank account type",
+      accountsBankTypeCurrent: "Checking account",
+      accountsBankTypeSavings: "Savings account",
+      accountsBankTypePayment: "Payment account",
+      accountsBankTypeSalary: "Salary account",
+      accountsBankIdMissing:
+        "The bank was registered, but the API did not return the ID. Update the API and try again.",
       accountsCurrencyLabel: "Currency",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",

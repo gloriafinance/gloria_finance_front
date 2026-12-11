@@ -12,6 +12,7 @@ import {
   CreateFinancialRecordDto,
   FinancialRecordsApiService,
 } from "../services/financialRecordsApiService";
+import type { CreateBankInput } from "../services/bankApiService";
 import { useAuthStore } from "../store/useAuthStore";
 import { useGloriaStore } from "../store/useGloriaStore";
 import {
@@ -587,6 +588,15 @@ export type CreateAvailabilityAccountInput = Omit<
   CreateApiAvailabilityAccountRequest,
   "churchId"
 >;
+
+/**
+ * A treasury account creation can also carry the bank registration that must
+ * run first. The bank id becomes the availability account `source`.
+ */
+export interface CreateTreasuryAccountInput {
+  account: CreateAvailabilityAccountInput;
+  bank?: CreateBankInput;
+}
 
 /**
  * Registers a new treasury availability account.

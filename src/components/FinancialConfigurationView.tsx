@@ -9,6 +9,10 @@ import type {
   FinancialMonth,
   FilterFinancialConceptRequest,
 } from '../types/gloria';
+import type {
+  CreateBankInput,
+  CreateBankResponse,
+} from '../services/bankApiService';
 import { ConceptsTab } from './settings/ConceptsTab';
 import { CostCentersTab } from './settings/CostCentersTab';
 import { AccountsTab } from './settings/AccountsTab';
@@ -41,6 +45,8 @@ interface FinancialConfigurationViewProps {
     input: CreateAvailabilityAccountInput
   ) => Promise<unknown>;
   isCreatingAvailabilityAccount: boolean;
+  onCreateBank: (input: CreateBankInput) => Promise<CreateBankResponse>;
+  isCreatingBank: boolean;
   onUpdateAvailabilityAccount: (
     input: UpdateAvailabilityAccountInput
   ) => Promise<unknown>;
@@ -85,6 +91,8 @@ export const FinancialConfigurationView: React.FC<
   onRetryAvailabilityAccounts,
   onCreateAvailabilityAccount,
   isCreatingAvailabilityAccount,
+  onCreateBank,
+  isCreatingBank,
   onUpdateAvailabilityAccount,
   isUpdatingAvailabilityAccount,
   onDeleteAvailabilityAccount,
@@ -212,6 +220,8 @@ export const FinancialConfigurationView: React.FC<
           onRetry={onRetryAvailabilityAccounts}
           onCreateAccount={onCreateAvailabilityAccount}
           isCreatingAccount={isCreatingAvailabilityAccount}
+          onCreateBank={onCreateBank}
+          isCreatingBank={isCreatingBank}
           onUpdateAccount={onUpdateAvailabilityAccount}
           isUpdatingAccount={isUpdatingAvailabilityAccount}
           onDeleteAccount={onDeleteAvailabilityAccount}

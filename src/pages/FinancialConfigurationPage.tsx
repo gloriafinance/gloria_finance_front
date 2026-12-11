@@ -13,6 +13,7 @@ import {
   useUpdateAvailabilityAccountMutation,
   useUpdateCostCenterMutation,
 } from '../hooks/useFinancialRecordsApiQueries';
+import { useCreateBankMutation } from '../hooks/useBankApiQueries';
 import { ConceptType, FilterFinancialConceptRequest, StatementCategory } from '../types/gloria';
 
 export const FinancialConfigurationPage: React.FC = () => {
@@ -21,6 +22,7 @@ export const FinancialConfigurationPage: React.FC = () => {
   const createCostCenterMutation = useCreateCostCenterMutation();
   const updateCostCenterMutation = useUpdateCostCenterMutation();
   const createAvailabilityAccountMutation = useCreateAvailabilityAccountMutation();
+  const createBankMutation = useCreateBankMutation();
   const updateAvailabilityAccountMutation = useUpdateAvailabilityAccountMutation();
   const deleteAvailabilityAccountMutation = useDeleteAvailabilityAccountMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
@@ -77,6 +79,8 @@ export const FinancialConfigurationPage: React.FC = () => {
         createAvailabilityAccountMutation.mutateAsync(input)
       }
       isCreatingAvailabilityAccount={createAvailabilityAccountMutation.isPending}
+      onCreateBank={(input) => createBankMutation.mutateAsync(input)}
+      isCreatingBank={createBankMutation.isPending}
       onUpdateAvailabilityAccount={(input) =>
         updateAvailabilityAccountMutation.mutateAsync(input)
       }
