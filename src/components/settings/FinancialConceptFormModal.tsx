@@ -3,7 +3,15 @@ import { ConceptType, StatementCategory } from '../../types/gloria';
 import type { FinancialConcept } from '../../types/gloria';
 import type { SaveFinancialConceptInput } from '../../hooks/useFinancialRecordsApiQueries';
 import { useTranslation } from '../../i18n/useTranslation';
-import { Button, FormField, Input, Modal, Select, Switch, Textarea } from '../ui';
+import {
+  Button,
+  FormField,
+  Input,
+  Modal,
+  SearchableSelect,
+  Switch,
+  Textarea,
+} from '../ui';
 
 interface FinancialConceptFormModalProps {
   concept: FinancialConcept | null;
@@ -139,11 +147,19 @@ export const FinancialConceptFormModal: React.FC<FinancialConceptFormModalProps>
           </FormField>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <FormField label={text.type} required>
-              <Select
+            <FormField
+              label={text.type}
+              htmlFor="financial-concept-type"
+              required
+            >
+              <SearchableSelect
+                id="financial-concept-type"
+                ariaLabel={text.type}
                 value={form.type}
-                onChange={(event) => updateField('type', event.target.value as ConceptType)}
+                onChange={(value) => updateField('type', value as ConceptType)}
                 disabled={isSaving}
+                searchable={false}
+                clearable={false}
                 options={[
                   { value: ConceptType.INCOME, label: text.income },
                   { value: ConceptType.OUTGO, label: text.outgo },
@@ -152,11 +168,24 @@ export const FinancialConceptFormModal: React.FC<FinancialConceptFormModalProps>
                 ]}
               />
             </FormField>
-            <FormField label={text.officialCategory} required>
-              <Select
+            <FormField
+              label={text.officialCategory}
+              htmlFor="financial-concept-statement-category"
+              required
+            >
+              <SearchableSelect
+                id="financial-concept-statement-category"
+                ariaLabel={text.officialCategory}
                 value={form.statementCategory}
-                onChange={(event) => updateField('statementCategory', event.target.value as StatementCategory)}
+                onChange={(value) =>
+                  updateField(
+                    'statementCategory',
+                    value as StatementCategory
+                  )
+                }
                 disabled={isSaving}
+                searchable={false}
+                clearable={false}
                 options={[
                   { value: StatementCategory.REVENUE, label: text.categoryRevenue },
                   { value: StatementCategory.COGS, label: text.categoryCogs },

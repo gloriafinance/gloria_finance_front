@@ -22,7 +22,7 @@ import {
   EmptyState,
   Pagination,
   SearchInput,
-  Select,
+  SearchableSelect,
 } from '../ui';
 import { ChurchDepartmentFormModal } from './ChurchDepartmentFormModal';
 
@@ -234,11 +234,13 @@ export const ChurchDepartmentsTab: React.FC = () => {
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3">
           <div className="w-full sm:w-56">
-            <Select
+            <SearchableSelect
               value={statusFilter}
-              onChange={(event) => handleStatusFilterChange(event.target.value)}
-              aria-label={t.departments.filterStatus}
+              onChange={(value) => handleStatusFilterChange(value)}
+              ariaLabel={t.departments.filterStatus}
               options={filterOptions}
+              searchable={false}
+              clearable={false}
             />
           </div>
 
