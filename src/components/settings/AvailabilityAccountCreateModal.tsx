@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Landmark } from 'lucide-react';
+import { AlertTriangle, Coins, Landmark } from 'lucide-react';
 import {
   CurrencyFormatter,
   CurrencyType,
@@ -11,11 +11,12 @@ import type { CreateAvailabilityAccountInput } from '../../hooks/useFinancialRec
 import { useTranslation } from '../../i18n/useTranslation';
 import {
   Button,
+  CreatableCombobox,
   FormField,
   Input,
   Modal,
   MoneyInput,
-  Select,
+  SearchableSelect,
   Switch,
 } from '../ui';
 
@@ -43,22 +44,26 @@ export const AvailabilityAccountCreateModal: React.FC<
   ];
 
   const resolvedDefault = resolveCurrencySymbol(defaultSymbol);
-  const initialCurrency =
+  const initialCurrencyOption =
     currencyOptions.find(
       (option) => getCurrencyTypeApiValue(option.value) === resolvedDefault
-    )?.value ?? CurrencyType.REAL;
+    ) ?? currencyOptions[0];
 
   const [name, setName] = useState('');
-  const [currency, setCurrency] = useState<CurrencyType>(initialCurrency);
+  const [currencyLabel, setCurrencyLabel] = useState(
+    initialCurrencyOption.label
+  );
+  const [currencySymbol, setCurrencySymbol] = useState(
+    getCurrencyTypeApiValue(initialCurrencyOption.value)
+  );
   const [balanceText, setBalanceText] = useState('');
   const [balanceValue, setBalanceValue] = useState(0);
   const [accountType, setAccountType] = useState('');
   const [isActive, setIsActive] = useState(true);
   const [nameError, setNameError] = useState('');
   const [typeError, setTypeError] = useState('');
+  const [currencyError, setCurrencyError] = useState('');
   const [formError, setFormError] = useState('');
-
-  const currencySymbol = getCurrencyTypeApiValue(currency);
 
   const typeOptions = [
     { value: '', label: text.accountsTypePlaceholder },
@@ -92,11 +97,25 @@ export const AvailabilityAccountCreateModal: React.FC<
     return Math.round(amount * factor).toString();
   };
 
-  const handleCurrencyChange = (nextCurrency: CurrencyType) => {
-    setCurrency(nextCurrency);
+  const handleCurrencyChange = (nextLabel: string) => {
+    const trimmed = nextLabel.trim();
+    const matched = currencyOptions.find(
+      (option) => option.label.toLowerCase() === trimmed.toLowerCase()
+    );
+
+    setCurrencyLabel(nextLabel);
+    if (currencyError) setCurrencyError('');
+
+    if (!matched) {
+      setCurrencySymbol(trimmed ? resolveCurrencySymbol(trimmed) : '');
+      return;
+    }
+
+    const nextSymbol = getCurrencyTypeApiValue(matched.value);
+    setCurrencySymbol(nextSymbol);
+
     if (!balanceText) return;
 
-    const nextSymbol = getCurrencyTypeApiValue(nextCurrency);
     const reformatted = CurrencyFormatter.formatInput(
       toInputDigits(balanceValue, nextSymbol),
       nextSymbol
@@ -112,9 +131,14 @@ export const AvailabilityAccountCreateModal: React.FC<
     const trimmedName = name.trim();
     const nextNameError = trimmedName ? '' : text.accountsNameRequired;
     const nextTypeError = accountType ? '' : text.accountsTypeRequired;
+    const nextCurrencyError =
+      currencyLabel.trim() && currencySymbol
+        ? ''
+        : text.accountsCurrencyRequired;
     setNameError(nextNameError);
     setTypeError(nextTypeError);
-    if (nextNameError || nextTypeError) return;
+    setCurrencyError(nextCurrencyError);
+    if (nextNameError || nextTypeError || nextCurrencyError) return;
 
     try {
       await onSave({
@@ -178,14 +202,23 @@ export const AvailabilityAccountCreateModal: React.FC<
           </FormField>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField label={text.accountsCurrencyLabel}>
-              <Select
-                value={currency}
-                onChange={(event) =>
-                  handleCurrencyChange(event.target.value as CurrencyType)
-                }
-                options={currencyOptions}
+            <FormField
+              label={text.accountsCurrencyLabel}
+              htmlFor="availability-account-create-currency"
+              required
+              error={currencyError}
+            >
+              <CreatableCombobox
+                id="availability-account-create-currency"
+                value={currencyLabel}
+                onChange={handleCurrencyChange}
+                options={currencyOptions.map((option) => option.label)}
+                placeholder={text.accountsCurrencyPlaceholder}
+                customLabel={text.accountsCurrencyCustom}
+                emptyText={text.accountsCurrencyEmpty}
                 disabled={isSaving}
+                hasError={Boolean(currencyError)}
+                leftIcon={<Coins className="h-4 w-4" />}
               />
             </FormField>
 
@@ -200,7 +233,7 @@ export const AvailabilityAccountCreateModal: React.FC<
                   setBalanceText(formatted);
                   setBalanceValue(numeric);
                 }}
-                currencySymbol={currencySymbol}
+                currencySymbol={currencySymbol || resolvedDefault}
                 disabled={isSaving}
               />
             </FormField>
@@ -208,13 +241,19 @@ export const AvailabilityAccountCreateModal: React.FC<
 
           <FormField
             label={text.accountsTypeLabel}
+            htmlFor="availability-account-create-type"
             required
             error={typeError}
           >
-            <Select
+            <SearchableSelect
+              id="availability-account-create-type"
+              ariaLabel={text.accountsTypeLabel}
               value={accountType}
-              onChange={(event) => handleTypeChange(event.target.value)}
-              options={typeOptions}
+              onChange={(value) => handleTypeChange(value)}
+              options={typeOptions.filter((option) => option.value)}
+              placeholder={text.accountsTypePlaceholder}
+              searchable={false}
+              clearable={false}
               hasError={Boolean(typeError)}
               disabled={isSaving}
             />

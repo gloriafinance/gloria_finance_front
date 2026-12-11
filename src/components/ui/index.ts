@@ -11,6 +11,7 @@ export * from './Pagination';
 export * from './Modal';
 export * from './FormField';
 export * from './Input';
+export * from './CreatableCombobox';
 export * from './Select';
 export * from './SearchableSelect';
 export * from './Textarea';

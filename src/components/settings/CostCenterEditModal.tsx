@@ -7,7 +7,15 @@ import {
   DEFAULT_COST_CENTER_CATEGORY,
   getCostCenterCategoryOptions,
 } from '../../i18n/costCenterCategories';
-import { Button, FormField, Input, Modal, Select, Switch, Textarea } from '../ui';
+import {
+  Button,
+  FormField,
+  Input,
+  Modal,
+  SearchableSelect,
+  Switch,
+  Textarea,
+} from '../ui';
 
 interface CostCenterEditModalProps {
   center: ApiCostCenter;
@@ -120,12 +128,20 @@ export const CostCenterEditModal: React.FC<CostCenterEditModalProps> = ({
             />
           </FormField>
 
-          <FormField label={text.costCenterCategoryLabel} required>
-            <Select
+          <FormField
+            label={text.costCenterCategoryLabel}
+            htmlFor="cost-center-edit-category"
+            required
+          >
+            <SearchableSelect
+              id="cost-center-edit-category"
+              ariaLabel={text.costCenterCategoryLabel}
               value={form.category}
-              onChange={(event) => updateField('category', event.target.value)}
+              onChange={(value) => updateField('category', value)}
               options={categoryOptions}
               disabled={isSaving}
+              searchable={false}
+              clearable={false}
             />
           </FormField>
           {selectedCategory && (

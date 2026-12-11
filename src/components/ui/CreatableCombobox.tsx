@@ -2,9 +2,10 @@ import { Check, Plus } from 'lucide-react';
 import React, { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useMountEffect } from '../../hooks/use-mount-effect';
-import { Input } from '../ui';
+import { Input } from './Input';
 
-interface CreatableComboboxProps {
+export interface CreatableComboboxProps {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   options: string[];
@@ -17,6 +18,7 @@ interface CreatableComboboxProps {
 }
 
 export const CreatableCombobox: React.FC<CreatableComboboxProps> = ({
+  id,
   value,
   onChange,
   options,
@@ -163,6 +165,7 @@ export const CreatableCombobox: React.FC<CreatableComboboxProps> = ({
   return (
     <div className="relative w-full min-w-0">
       <Input
+        id={id}
         ref={inputRef}
         value={query}
         onChange={(event) => handleChange(event.target.value)}

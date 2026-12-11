@@ -303,6 +303,10 @@ export interface Translations {
     accountsTypePlaceholder: string;
     accountsTypeRequired: string;
     accountsCurrencyLabel: string;
+    accountsCurrencyPlaceholder: string;
+    accountsCurrencyCustom: string;
+    accountsCurrencyEmpty: string;
+    accountsCurrencyRequired: string;
     currencyReal: string;
     currencyBolivar: string;
     currencyDollar: string;
@@ -1991,6 +1995,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypePlaceholder: "Selecione o tipo",
       accountsTypeRequired: "Selecione o tipo da conta.",
       accountsCurrencyLabel: "Moeda",
+      accountsCurrencyPlaceholder: "Selecione ou digite a moeda",
+      accountsCurrencyCustom: "Usar",
+      accountsCurrencyEmpty: "Nenhuma moeda encontrada",
+      accountsCurrencyRequired: "Informe a moeda.",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
       currencyDollar: "Dólar",
@@ -3858,6 +3866,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypePlaceholder: "Selecciona el tipo",
       accountsTypeRequired: "Selecciona el tipo de cuenta.",
       accountsCurrencyLabel: "Moneda",
+      accountsCurrencyPlaceholder: "Selecciona o escribe la moneda",
+      accountsCurrencyCustom: "Usar",
+      accountsCurrencyEmpty: "No se encontró ninguna moneda",
+      accountsCurrencyRequired: "Ingresa la moneda.",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
       currencyDollar: "Dólar",
@@ -5727,6 +5739,10 @@ export const translations: Record<SupportedLang, Translations> = {
       accountsTypePlaceholder: "Select the type",
       accountsTypeRequired: "Select the account type.",
       accountsCurrencyLabel: "Currency",
+      accountsCurrencyPlaceholder: "Select or type the currency",
+      accountsCurrencyCustom: "Use",
+      accountsCurrencyEmpty: "No currency found",
+      accountsCurrencyRequired: "Enter the currency.",
       currencyReal: "Real",
       currencyBolivar: "Bolívar",
       currencyDollar: "Dollar",
