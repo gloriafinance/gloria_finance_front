@@ -10,15 +10,19 @@ import {
   ExternalLink,
   HelpCircle,
   Info,
+  Landmark,
   Link2,
   ShieldCheck,
 } from 'lucide-react';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useConnectAsaasAccountMutation } from '../hooks/useAsaasConnection';
+import { useAuthStore } from '../store/useAuthStore';
+import { useGloriaStore } from '../store/useGloriaStore';
 import { asaasIntegrationCopy } from '../i18n/asaasIntegration';
 import { useTranslation } from '../i18n/useTranslation';
-import { Button, FormField, Input } from '../components/ui';
+import { isBrazilCountry } from '../lib/countries';
+import { Button, EmptyState, FormField, Input } from '../components/ui';
 
 type ConnectStep = 'form' | 'success';
 
@@ -41,6 +45,11 @@ export const AsaasConnectPage: React.FC = () => {
   const { currentLang } = useTranslation();
   const copy = asaasIntegrationCopy[currentLang];
   const connectMutation = useConnectAsaasAccountMutation();
+  const churchCountry = useGloriaStore((state) => state.church?.country);
+  const authCountry = useAuthStore((state) => state.country);
+  const knownCountries = [authCountry, churchCountry].filter(Boolean);
+  const isBrazil =
+    knownCountries.length > 0 && knownCountries.every(isBrazilCountry);
 
   const [step, setStep] = useState<ConnectStep>('form');
   const [connectionName, setConnectionName] = useState('');
@@ -104,14 +113,42 @@ export const AsaasConnectPage: React.FC = () => {
   const connectedName =
     connectMutation.variables?.connectionName || connectionName;
 
-  const steps =
-    step === 'success'
-      ? [
-          copy.stepperInstructions,
-          copy.stepperApiKey,
-          copy.stepperConfirmation,
-        ]
-      : [copy.stepperInstructions, copy.stepperApiKey, copy.stepperConfirmation];
+  const steps = [
+    copy.stepperInstructions,
+    copy.stepperApiKey,
+    copy.stepperConfirmation,
+  ];
+
+  if (!isBrazil) {
+    return (
+      <div className="space-y-4">
+        <Button
+          variant="outline"
+          size="md"
+          icon={<ArrowLeft className="h-4 w-4" />}
+          onClick={() => navigate('/settings')}
+        >
+          {copy.back}
+        </Button>
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <EmptyState
+            icon={<Landmark className="h-5 w-5" />}
+            title={copy.brazilOnlyTitle}
+            description={copy.brazilOnlyDescription}
+            action={
+              <Button
+                variant="primary"
+                size="md"
+                onClick={() => navigate('/settings')}
+              >
+                {copy.back}
+              </Button>
+            }
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5">

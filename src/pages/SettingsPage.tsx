@@ -9,6 +9,7 @@ import {
   IntegrationsApiService,
 } from '../services/integrationsApiService';
 import { useAuthStore } from '../store/useAuthStore';
+import { isBrazilCountry } from '../lib/countries';
 import { useGloriaStore } from '../store/useGloriaStore';
 
 export const SettingsPage: React.FC = () => {
@@ -23,6 +24,15 @@ export const SettingsPage: React.FC = () => {
   const whatsappConfig = useGloriaStore((s) => s.whatsappConfig);
   const updateWhatsAppConfig = useGloriaStore((s) => s.updateWhatsAppConfig);
   const isTelegramBotConnected = useAuthStore((s) => s.isTelegramBotConnected);
+  const churchCountry = useGloriaStore((s) => s.church?.country);
+  const authCountry = useAuthStore((s) => s.country);
+  const knownCountries = [
+    churchProfile?.country,
+    authCountry,
+    churchCountry,
+  ].filter(Boolean);
+  const isBrazil =
+    knownCountries.length > 0 && knownCountries.every(isBrazilCountry);
 
   const [telegramToken, setTelegramToken] = useState<string | null>(null);
 
@@ -65,6 +75,7 @@ export const SettingsPage: React.FC = () => {
         isConnectingTelegram={connectTelegramMutation.isPending}
         telegramConnectError={telegramConnectError}
         onConnectTelegram={handleConnectTelegram}
+        isBrazil={isBrazil}
       />
 
       <TelegramConnectModal

@@ -26,6 +26,8 @@ import {
 import { Badge, Button, ConfirmDialog, EmptyState, LoadingState } from '../ui';
 import { useMountEffect } from '../../hooks/use-mount-effect';
 import { asaasIntegrationCopy } from '../../i18n/asaasIntegration';
+import { useAuthStore } from '../../store/useAuthStore';
+import { isBrazilCountry } from '../../lib/countries';
 import { AsaasHowItWorksModal } from '../integrations/AsaasHowItWorksModal';
 import { AvailabilityAccountCreateModal } from './AvailabilityAccountCreateModal';
 import { AvailabilityAccountEditModal } from './AvailabilityAccountEditModal';
@@ -65,6 +67,10 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   const text = t.financialConfiguration;
   const asaasCopy = asaasIntegrationCopy[currentLang];
   const navigate = useNavigate();
+  const authCountry = useAuthStore((state) => state.country);
+  const knownCountries = [authCountry, church.country].filter(Boolean);
+  const isBrazil =
+    knownCountries.length > 0 && knownCountries.every(isBrazilCountry);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isAsaasHowOpen, setIsAsaasHowOpen] = useState(false);
@@ -251,7 +257,8 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         </Button>
       </header>
 
-      {/* Asaas / Gateway Connection Banner */}
+      {/* Asaas / Gateway Connection Banner (Brazil only) */}
+      {isBrazil && (
       <div className="flex flex-col justify-between gap-4 rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-5 text-xs sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
           <div className="rounded-xl bg-blue-600 p-2.5 font-bold text-white">
@@ -297,6 +304,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           </Button>
         </div>
       </div>
+      )}
 
       {isLoading ? (
         <LoadingState compact title={text.accountsLoading} />

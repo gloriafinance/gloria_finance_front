@@ -45,6 +45,8 @@ export interface AsaasIntegrationCopy {
   breadcrumbIntegrations: string;
   pageTitle: string;
   pageSubtitle: string;
+  brazilOnlyTitle: string;
+  brazilOnlyDescription: string;
   stepperInstructions: string;
   stepperApiKey: string;
   stepperConfirmation: string;
@@ -146,6 +148,9 @@ export const asaasIntegrationCopy: Record<
     pageTitle: 'Conectar conta Asaas',
     pageSubtitle:
       'Conecte sua conta e automatize o recebimento e a conciliação das contribuições da sua igreja.',
+    brazilOnlyTitle: 'Integração disponível apenas para igrejas do Brasil',
+    brazilOnlyDescription:
+      'A conexão com o Asaas está disponível apenas para igrejas brasileiras. Fale com o administrador da sua igreja se precisar de ajuda.',
     stepperInstructions: 'Instruções',
     stepperApiKey: 'API Key',
     stepperConfirmation: 'Confirmação',
@@ -248,6 +253,9 @@ export const asaasIntegrationCopy: Record<
     pageTitle: 'Conectar cuenta Asaas',
     pageSubtitle:
       'Conecta tu cuenta y automatiza el cobro y la conciliación de las contribuciones de tu iglesia.',
+    brazilOnlyTitle: 'Integración disponible solo para iglesias de Brasil',
+    brazilOnlyDescription:
+      'La conexión con Asaas está disponible solo para iglesias brasileñas. Habla con el administrador de tu iglesia si necesitas ayuda.',
     stepperInstructions: 'Instrucciones',
     stepperApiKey: 'API Key',
     stepperConfirmation: 'Confirmación',
@@ -348,6 +356,9 @@ export const asaasIntegrationCopy: Record<
     pageTitle: 'Connect Asaas account',
     pageSubtitle:
       'Connect your account and automate collection and reconciliation of your church contributions.',
+    brazilOnlyTitle: 'Integration available only for churches in Brazil',
+    brazilOnlyDescription:
+      'The Asaas connection is available only for Brazilian churches. Contact your church administrator if you need help.',
     stepperInstructions: 'Instructions',
     stepperApiKey: 'API Key',
     stepperConfirmation: 'Confirmation',

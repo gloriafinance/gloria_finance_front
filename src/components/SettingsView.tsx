@@ -27,6 +27,7 @@ interface SettingsViewProps {
   isConnectingTelegram: boolean;
   telegramConnectError: Error | null;
   onConnectTelegram: () => void;
+  isBrazil: boolean;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -42,17 +43,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   isConnectingTelegram,
   telegramConnectError,
   onConnectTelegram,
+  isBrazil,
 }) => {
   const { t, currentLang } = useTranslation();
   const asaasCopy = asaasIntegrationCopy[currentLang];
   const [searchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
   const initialTab: SettingsSubTab =
-    tabParam === 'integrations' ||
-    tabParam === 'departments' ||
-    tabParam === 'whatsapp'
-      ? tabParam
-      : 'church';
+    isBrazil && tabParam === 'integrations'
+      ? 'integrations'
+      : tabParam === 'departments' || tabParam === 'whatsapp'
+        ? tabParam
+        : 'church';
   const [subTab, setSubTab] = useState<SettingsSubTab>(initialTab);
 
   const tabs: TabItem<SettingsSubTab>[] = [
@@ -61,11 +63,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       label: t.settingsPage.churchTab,
       icon: <Church className="w-4 h-4" />,
     },
-    {
-      id: 'integrations',
-      label: asaasCopy.settingsTab,
-      icon: <Link2 className="w-4 h-4" />,
-    },
+    ...(isBrazil
+      ? [
+          {
+            id: 'integrations' as const,
+            label: asaasCopy.settingsTab,
+            icon: <Link2 className="w-4 h-4" />,
+          },
+        ]
+      : []),
     {
       id: 'departments',
       label: t.departments.settingsTab,
@@ -106,7 +112,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         />
       )}
 
-      {subTab === 'integrations' && (
+      {isBrazil && subTab === 'integrations' && (
         <IntegrationsTab
           asaasConnected={Boolean(churchProfile?.asaasConnect)}
         />
