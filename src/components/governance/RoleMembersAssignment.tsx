@@ -9,6 +9,7 @@ import {
   Church,
 } from 'lucide-react';
 import { Member, RbacRole } from '../../types/gloria';
+import { Button, Select } from '../ui';
 
 interface RoleMembersAssignmentProps {
   activeRole: RbacRole;
@@ -97,7 +98,7 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
           </div>
 
           <div className="flex-1 w-full flex items-center gap-2">
-            <select
+            <Select
               value={selectedMemberToAdd}
               onChange={(e) => setSelectedMemberToAdd(e.target.value)}
               className="flex-1 px-3 py-2 text-xs bg-white border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-[#462371]"
@@ -108,7 +109,7 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
                   {m.name} ({m.ministry || 'Sin ministerio asignado'})
                 </option>
               ))}
-            </select>
+            </Select>
 
             <button
               type="button"
@@ -189,7 +190,7 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
                   {/* Reassign Role Dropdown */}
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-bold text-slate-400">Cambiar a:</span>
-                    <select
+                    <Select
                       value={member.role}
                       onChange={(e) => onUpdateMemberRole(member.id, e.target.value)}
                       className="px-2 py-1 text-[11px] font-bold bg-white border border-slate-300 rounded-lg text-slate-700 focus:outline-none focus:border-[#462371]"
@@ -199,7 +200,7 @@ export const RoleMembersAssignment: React.FC<RoleMembersAssignmentProps> = ({
                           {r.name}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
                 </div>
               </div>

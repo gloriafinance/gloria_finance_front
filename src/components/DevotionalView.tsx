@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Select } from './ui';
 import {
   BookOpen,
   Calendar,
@@ -1170,7 +1171,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <select
+              <Select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-xs focus:outline-none focus:border-[#462371]"
@@ -1180,9 +1181,9 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                 <option value="approved">Aprobados</option>
                 <option value="sent">Enviados</option>
                 <option value="pending">Pendientes</option>
-              </select>
+              </Select>
 
-              <select
+              <Select
                 value={audienceFilter}
                 onChange={(e) => setAudienceFilter(e.target.value)}
                 className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-xs focus:outline-none focus:border-[#462371]"
@@ -1192,9 +1193,9 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                 <option value="women">Damas</option>
                 <option value="men">Caballeros</option>
                 <option value="kids">Niños</option>
-              </select>
+              </Select>
 
-              <select
+              <Select
                 value={channelFilter}
                 onChange={(e) => setChannelFilter(e.target.value)}
                 className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-xs focus:outline-none focus:border-[#462371]"
@@ -1202,7 +1203,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                 <option value="all">Todos los canales</option>
                 <option value="push">Notificación App (Push)</option>
                 <option value="whatsapp">Mensaje WhatsApp</option>
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -1632,7 +1633,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                   <label className="font-bold text-slate-900 block mb-1 text-xs font-gloria-title">
                     Audiencia <span className="text-rose-500">*</span>
                   </label>
-                  <select
+                  <Select
                     value={plan.audience}
                     onChange={(e) => setPlan({ ...plan, audience: e.target.value as any })}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-900 focus:outline-none focus:border-[#462371] text-xs"
@@ -1642,7 +1643,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                     <option value="women">Damas (Ministerio Femenino)</option>
                     <option value="men">Caballeros (Hombres de Valor)</option>
                     <option value="kids">Niños (Escuela Dominical)</option>
-                  </select>
+                  </Select>
                   <span className="text-[10px] text-slate-400 mt-1 block">
                     Destinatarios del mensaje devocional
                   </span>
@@ -1660,7 +1661,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                     Hora local: {new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
-                <select
+                <Select
                   value={plan.timezone}
                   onChange={(e) => setPlan({ ...plan, timezone: e.target.value })}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-900 focus:outline-none focus:border-[#462371] text-xs"
@@ -1670,7 +1671,7 @@ export const DevotionalView: React.FC<DevotionalViewProps> = ({ church, onOpenAs
                       {tz.label} ({tz.offset}) — {tz.country}
                     </option>
                   ))}
-                </select>
+                </Select>
                 <span className="text-[10px] text-slate-500 mt-1 block font-gloria-subtitle">
                   Hora local de la iglesia: {plan.timezone}
                 </span>

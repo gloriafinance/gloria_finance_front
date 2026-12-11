@@ -566,7 +566,7 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
             <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">
               {t.purchases.modal.taxDocType}
             </label>
-            <select
+            <Select
               value={taxDocType}
               onChange={(e) =>
                 setTaxDocType(
@@ -579,7 +579,7 @@ export const FormPurchaseCredit: React.FC<FormPurchaseCreditProps> = ({
               <option value="RECEIPT">{t.purchases.modal.docReceipt}</option>
               <option value="CONTRACT">{t.purchases.modal.docContract}</option>
               <option value="OTHER">{t.purchases.modal.docOther}</option>
-            </select>
+            </Select>
           </div>
 
           <div>

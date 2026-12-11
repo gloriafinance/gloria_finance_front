@@ -11,7 +11,7 @@ import {
   Tag,
 } from 'lucide-react';
 import { PatrimonyItem, ChurchTenant } from '../types/gloria';
-import { PageHeader, PageHeaderAction } from './ui';
+import { PageHeader, PageHeaderAction, Select } from './ui';
 
 interface PatrimonyViewProps {
   items: PatrimonyItem[];
@@ -218,7 +218,7 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="font-semibold text-slate-700 block mb-1">Categoría</label>
-                  <select
+                  <Select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
                     className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
@@ -228,7 +228,7 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
                     <option value="computers">Computación</option>
                     <option value="furniture">Mobiliario</option>
                     <option value="real_estate">Inmuebles</option>
-                  </select>
+                  </Select>
                 </div>
 
                 <div>
@@ -259,7 +259,7 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
 
                 <div>
                   <label className="font-semibold text-slate-700 block mb-1">Estado</label>
-                  <select
+                  <Select
                     value={condition}
                     onChange={(e) => setCondition(e.target.value as any)}
                     className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
@@ -267,7 +267,7 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
                     <option value="excellent">Excelente</option>
                     <option value="good">Bueno</option>
                     <option value="needs_repair">Requiere Reparación</option>
-                  </select>
+                  </Select>
                 </div>
               </div>
 

@@ -1,5 +1,7 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from './Button';
+import { Select } from './Select';
 
 export interface PaginationProps {
   currentPage: number;
@@ -51,38 +53,40 @@ export const Pagination: React.FC<PaginationProps> = ({
         {onItemsPerPageChange && (
           <div className="flex items-center gap-2">
             <span className="text-[11px] text-slate-500">{perPageLabel}</span>
-            <select
-              value={itemsPerPage}
-              onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
-              className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-[#462371]"
-            >
-              <option value={10}>10</option>
-              <option value={20}>20</option>
-              <option value={50}>50</option>
-              <option value={100}>100</option>
-            </select>
+            <div className="w-20">
+              <Select
+                sizeVariant="sm"
+                value={String(itemsPerPage)}
+                onChange={(event) =>
+                  onItemsPerPageChange(Number(event.target.value))
+                }
+                aria-label={perPageLabel}
+                options={[10, 20, 50, 100].map((value) => ({
+                  value: String(value),
+                  label: String(value),
+                }))}
+              />
+            </div>
           </div>
         )}
 
         <div className="flex items-center gap-1.5">
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="xs"
+            icon={<ChevronLeft className="w-4 h-4" />}
             disabled={!canGoPrev}
             onClick={() => onPageChange(currentPage - 1)}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             aria-label="Página anterior"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
+          />
+          <Button
+            variant="outline"
+            size="xs"
+            icon={<ChevronRight className="w-4 h-4" />}
             disabled={!canGoNext}
             onClick={() => onPageChange(currentPage + 1)}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             aria-label="Próxima página"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          />
         </div>
       </div>
     </div>

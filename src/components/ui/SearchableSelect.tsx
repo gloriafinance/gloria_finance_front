@@ -18,6 +18,7 @@ export interface SearchableSelectProps {
   id?: string;
   ariaLabel?: string;
   sizeVariant?: 'sm' | 'md' | 'lg';
+  fullWidth?: boolean;
   /** Hide the integrated search box for short option lists. */
   searchable?: boolean;
   placeholder?: string;
@@ -39,6 +40,7 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
   id,
   ariaLabel,
   sizeVariant = 'md',
+  fullWidth = true,
   searchable = true,
   placeholder = 'Selecione...',
   searchPlaceholder = 'Buscar...',
@@ -203,7 +205,12 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
   };
 
   return (
-    <div ref={containerRef} className={`relative w-full min-w-0 font-sans ${className}`}>
+    <div
+      ref={containerRef}
+      className={`relative min-w-0 font-sans ${
+        fullWidth ? 'w-full' : 'inline-block w-auto'
+      } ${className}`}
+    >
       <button
         ref={buttonRef}
         id={id}
@@ -214,7 +221,9 @@ export const SearchableSelect: React.FC<SearchableSelectProps> = ({
         aria-expanded={isOpen}
         aria-haspopup="listbox"
         aria-label={ariaLabel}
-        className={`w-full min-w-0 bg-slate-50/80 dark:bg-slate-800/80 border rounded-xl text-left flex items-center justify-between gap-2 transition-all outline-hidden ${
+        className={`${
+          fullWidth ? 'w-full' : 'w-auto'
+        } min-w-0 bg-slate-50/80 dark:bg-slate-800/80 border rounded-xl text-left flex items-center justify-between gap-2 transition-all outline-hidden ${
           sizeVariant === 'lg'
             ? 'h-12 px-3.5 text-sm'
             : sizeVariant === 'sm'
