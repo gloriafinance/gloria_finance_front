@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, MessageSquare } from 'lucide-react';
 import type { WhatsAppConfig } from '../../types/gloria';
+import { Button, Checkbox, FormField, Input } from '../ui';
 
 interface WhatsAppTabProps {
   whatsappConfig: WhatsAppConfig;
@@ -47,80 +48,61 @@ export const WhatsAppTab: React.FC<WhatsAppTabProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="font-semibold text-slate-700 block mb-1">Meta App ID</label>
-            <input
+          <FormField label="Meta App ID" htmlFor="whatsapp-meta-app-id">
+            <Input
+              id="whatsapp-meta-app-id"
               type="text"
               value={waForm.metaAppId}
               onChange={(e) => setWaForm({ ...waForm, metaAppId: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371] font-mono"
+              className="font-mono"
             />
-          </div>
+          </FormField>
 
-          <div>
-            <label className="font-semibold text-slate-700 block mb-1">
-              Número Emisor Registrado
-            </label>
-            <input
+          <FormField
+            label="Número Emisor Registrado"
+            htmlFor="whatsapp-sender-phone"
+          >
+            <Input
+              id="whatsapp-sender-phone"
               type="text"
               value={waForm.senderPhone}
               onChange={(e) => setWaForm({ ...waForm, senderPhone: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
             />
-          </div>
+          </FormField>
         </div>
 
         <div className="pt-3 border-t border-slate-100 space-y-3">
           <h4 className="font-bold text-slate-800">Mensajes Automáticos Activos</h4>
 
           <div className="space-y-2">
-            <label className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={waForm.sendTitheReceipt}
-                onChange={(e) =>
-                  setWaForm({ ...waForm, sendTitheReceipt: e.target.checked })
-                }
-                className="rounded text-[#462371] focus:ring-[#462371] w-4 h-4"
-              />
-              <div>
-                <span className="font-bold text-slate-800 block">
-                  Envío de Comprobante de Diezmo / Ofrenda
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  Cuando se confirme una entrada asignada a un miembro, se le envía un PDF con agradecimiento pastoral.
-                </span>
-              </div>
-            </label>
+            <Checkbox
+              id="whatsapp-send-tithe-receipt"
+              checked={waForm.sendTitheReceipt}
+              onChange={(e) =>
+                setWaForm({ ...waForm, sendTitheReceipt: e.target.checked })
+              }
+              className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200"
+              label="Envío de Comprobante de Diezmo / Ofrenda"
+              description="Cuando se confirme una entrada asignada a un miembro, se le envía un PDF con agradecimiento pastoral."
+            />
 
-            <label className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={waForm.sendScheduleReminder}
-                onChange={(e) =>
-                  setWaForm({ ...waForm, sendScheduleReminder: e.target.checked })
-                }
-                className="rounded text-[#462371] focus:ring-[#462371] w-4 h-4"
-              />
-              <div>
-                <span className="font-bold text-slate-800 block">
-                  Recordatorio de Turnos Ministeriales
-                </span>
-                <span className="text-[11px] text-slate-500">
-                  Envío 24 horas antes del culto a voluntarios de alabanza, ujieres y multimedia.
-                </span>
-              </div>
-            </label>
+            <Checkbox
+              id="whatsapp-send-schedule-reminder"
+              checked={waForm.sendScheduleReminder}
+              onChange={(e) =>
+                setWaForm({ ...waForm, sendScheduleReminder: e.target.checked })
+              }
+              className="w-full p-3 rounded-xl bg-slate-50 border border-slate-200"
+              label="Recordatorio de Turnos Ministeriales"
+              description="Envío 24 horas antes del culto a voluntarios de alabanza, ujieres y multimedia."
+            />
           </div>
         </div>
 
         <div className="pt-3 flex justify-end">
-          <button
-            type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#462371] hover:bg-[#321856] active:bg-[#321856] text-white font-bold text-xs shadow-md shadow-purple-950/20"
-          >
+          <Button type="submit" variant="primary" size="md">
             Guardar Configuración WhatsApp
-          </button>
+          </Button>
         </div>
       </div>
     </form>

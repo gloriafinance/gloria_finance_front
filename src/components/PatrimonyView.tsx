@@ -2,16 +2,24 @@ import React, { useState } from 'react';
 import {
   Package,
   Plus,
-  Search,
   MapPin,
   User,
-  Shield,
   Calendar,
-  DollarSign,
-  Tag,
 } from 'lucide-react';
 import { PatrimonyItem, ChurchTenant } from '../types/gloria';
-import { PageHeader, PageHeaderAction, Select } from './ui';
+import {
+  Badge,
+  Button,
+  FormField,
+  Input,
+  Modal,
+  MoneyInput,
+  PageHeader,
+  PageHeaderAction,
+  SearchInput,
+  Select,
+} from './ui';
+import { cleanCurrency, resolveCurrencySymbol } from '../lib/formatters';
 
 interface PatrimonyViewProps {
   items: PatrimonyItem[];
@@ -31,9 +39,12 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
   const [name, setName] = useState('');
   const [category, setCategory] = useState<PatrimonyItem['category']>('sound_multimedia');
   const [acquisitionValue, setAcquisitionValue] = useState('');
+  const [valueError, setValueError] = useState('');
   const [location, setLocation] = useState('Cabina de Sonido Central');
   const [condition, setCondition] = useState<PatrimonyItem['condition']>('excellent');
   const [responsiblePerson, setResponsiblePerson] = useState('');
+
+  const currencySymbol = resolveCurrencySymbol(church.currency);
 
   const totalPatrimonyValue = items.reduce((sum, item) => sum + item.currentValue, 0);
 
@@ -45,11 +56,20 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
       i.responsiblePerson.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
+  const closeAddModal = () => {
+    setIsAddModalOpen(false);
+    setValueError('');
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !acquisitionValue) return;
+    if (!name.trim()) return;
+    if (!acquisitionValue.trim()) {
+      setValueError('Ingresa el valor de compra.');
+      return;
+    }
 
-    const val = parseFloat(acquisitionValue);
+    const val = cleanCurrency(acquisitionValue, currencySymbol);
     onAddItem({
       name: name.trim(),
       category,
@@ -64,6 +84,7 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
     setName('');
     setAcquisitionValue('');
     setResponsiblePerson('');
+    setValueError('');
     setIsAddModalOpen(false);
   };
 
@@ -71,27 +92,27 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
     switch (cond) {
       case 'excellent':
         return (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800">
+          <Badge variant="success" size="sm">
             Excelente
-          </span>
+          </Badge>
         );
       case 'good':
         return (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-100 text-blue-800">
+          <Badge variant="info" size="sm">
             Bueno
-          </span>
+          </Badge>
         );
       case 'needs_repair':
         return (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#FF9E01]/15 text-[#9e6200] border border-[#FF9E01]/30">
+          <Badge variant="warning" size="sm">
             Requiere Mantención
-          </span>
+          </Badge>
         );
       default:
         return (
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-red-100 text-red-800">
+          <Badge variant="danger" size="sm">
             Dañado
-          </span>
+          </Badge>
         );
     }
   };
@@ -136,16 +157,11 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
 
       {/* Search */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar por código, nombre de equipo, ubicación o responsable..."
-            className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#462371]"
-          />
-        </div>
+        <SearchInput
+          value={searchTerm}
+          onChange={setSearchTerm}
+          placeholder="Buscar por código, nombre de equipo, ubicación o responsable..."
+        />
       </div>
 
       {/* Grid of Items */}
@@ -198,110 +214,108 @@ export const PatrimonyView: React.FC<PatrimonyViewProps> = ({
       </div>
 
       {/* Add Modal */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Registrar Bien Patrimonial</h3>
-            <form onSubmit={handleSubmit} className="space-y-3 text-xs">
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">Nombre del Activo</label>
-                <input
+      <Modal isOpen={isAddModalOpen} onClose={closeAddModal} size="md">
+        <Modal.Header
+          title="Registrar Bien Patrimonial"
+          icon={<Package className="w-5 h-5" />}
+          onClose={closeAddModal}
+        />
+
+        <Modal.Body>
+          <form id="patrimony-add-form" onSubmit={handleSubmit} className="space-y-3 text-xs">
+            <FormField label="Nombre del Activo" htmlFor="patrimony-name" required>
+              <Input
+                id="patrimony-name"
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="ej: Micrófono Inalámbrico Shure Beta 58A"
+              />
+            </FormField>
+
+            <div className="grid grid-cols-2 gap-3">
+              <FormField label="Categoría" htmlFor="patrimony-category">
+                <Select
+                  id="patrimony-category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value as PatrimonyItem['category'])}
+                >
+                  <option value="sound_multimedia">Audio & Video</option>
+                  <option value="instruments">Instrumentos</option>
+                  <option value="computers">Computación</option>
+                  <option value="furniture">Mobiliario</option>
+                  <option value="real_estate">Inmuebles</option>
+                </Select>
+              </FormField>
+
+              <FormField
+                label="Valor Compra"
+                htmlFor="patrimony-acquisition-value"
+                required
+                error={valueError}
+              >
+                <MoneyInput
+                  id="patrimony-acquisition-value"
+                  required
+                  value={acquisitionValue}
+                  onChange={(formatted) => {
+                    setAcquisitionValue(formatted);
+                    if (formatted) setValueError('');
+                  }}
+                  currencySymbol={currencySymbol}
+                  placeholder="250000"
+                />
+              </FormField>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <FormField label="Ubicación" htmlFor="patrimony-location" required>
+                <Input
+                  id="patrimony-location"
                   type="text"
                   required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="ej: Micrófono Inalámbrico Shure Beta 58A"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="ej: Altar Principal"
                 />
-              </div>
+              </FormField>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Categoría</label>
-                  <Select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
-                  >
-                    <option value="sound_multimedia">Audio & Video</option>
-                    <option value="instruments">Instrumentos</option>
-                    <option value="computers">Computación</option>
-                    <option value="furniture">Mobiliario</option>
-                    <option value="real_estate">Inmuebles</option>
-                  </Select>
-                </div>
-
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Valor Compra</label>
-                  <input
-                    type="number"
-                    required
-                    value={acquisitionValue}
-                    onChange={(e) => setAcquisitionValue(e.target.value)}
-                    placeholder="250000"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Ubicación</label>
-                  <input
-                    type="text"
-                    required
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="ej: Altar Principal"
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
-                  />
-                </div>
-
-                <div>
-                  <label className="font-semibold text-slate-700 block mb-1">Estado</label>
-                  <Select
-                    value={condition}
-                    onChange={(e) => setCondition(e.target.value as any)}
-                    className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
-                  >
-                    <option value="excellent">Excelente</option>
-                    <option value="good">Bueno</option>
-                    <option value="needs_repair">Requiere Reparación</option>
-                  </Select>
-                </div>
-              </div>
-
-              <div>
-                <label className="font-semibold text-slate-700 block mb-1">Responsable / Custodio</label>
-                <input
-                  type="text"
-                  required
-                  value={responsiblePerson}
-                  onChange={(e) => setResponsiblePerson(e.target.value)}
-                  placeholder="ej: David Gutiérrez (Sonidista)"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:border-[#462371]"
-                />
-              </div>
-
-              <div className="pt-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold"
+              <FormField label="Estado" htmlFor="patrimony-condition">
+                <Select
+                  id="patrimony-condition"
+                  value={condition}
+                  onChange={(e) => setCondition(e.target.value as PatrimonyItem['condition'])}
                 >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-[#462371] hover:bg-[#321856] active:bg-[#321856] text-white font-bold shadow-sm shadow-purple-950/20"
-                >
-                  Registrar Activo
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+                  <option value="excellent">Excelente</option>
+                  <option value="good">Bueno</option>
+                  <option value="needs_repair">Requiere Reparación</option>
+                </Select>
+              </FormField>
+            </div>
+
+            <FormField label="Responsable / Custodio" htmlFor="patrimony-responsible" required>
+              <Input
+                id="patrimony-responsible"
+                type="text"
+                required
+                value={responsiblePerson}
+                onChange={(e) => setResponsiblePerson(e.target.value)}
+                placeholder="ej: David Gutiérrez (Sonidista)"
+              />
+            </FormField>
+          </form>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <Button variant="outline" size="md" onClick={closeAddModal}>
+            Cancelar
+          </Button>
+          <Button variant="primary" size="md" type="submit" form="patrimony-add-form">
+            Registrar Activo
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </div>
   );
 };

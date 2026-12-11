@@ -3,11 +3,9 @@ import React, { useState, useRef, useMemo } from 'react';
 import {
   Calendar,
   Building2,
-  Layers,
   FileText,
   CheckCircle2,
   Sparkles,
-  Loader2,
   AlertCircle,
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
@@ -21,7 +19,7 @@ import {
 } from '../../types/gloria';
 import { SaveCashPurchaseInput } from '../../services/purchaseApiService';
 import { useReadPurchasePdfMutation } from '../../hooks/usePurchaseApiQueries';
-import { FormField, Input, Select, Button } from '../ui';
+import { FormField, Input, Select, Button, MoneyInput } from '../ui';
 
 interface FormPurchaseCashProps {
   id?: string;
@@ -90,10 +88,8 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
   };
 
   // Handle Tax input mask
-  const handleTaxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value;
-    const digits = rawVal.replace(/\D/g, '');
-    if (!digits) {
+  const handleTaxChange = (masked: string, numTax: number) => {
+    if (!masked) {
       setTaxInput('');
       setTax(0);
       const itemsSum = Number(
@@ -108,8 +104,6 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
       }
       return;
     }
-    const masked = CurrencyFormatter.formatInput(digits, activeCurrencySymbol);
-    const numTax = CurrencyFormatter.cleanCurrency(masked, activeCurrencySymbol);
     setTaxInput(masked);
     setTax(numTax);
 
@@ -125,16 +119,12 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
   };
 
   // Handle Total input mask
-  const handleTotalChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value;
-    const digits = rawVal.replace(/\D/g, '');
-    if (!digits) {
+  const handleTotalChange = (masked: string, numTotal: number) => {
+    if (!masked) {
       setTotalInput('');
       setTotal(0);
       return;
     }
-    const masked = CurrencyFormatter.formatInput(digits, activeCurrencySymbol);
-    const numTotal = CurrencyFormatter.cleanCurrency(masked, activeCurrencySymbol);
     setTotalInput(masked);
     setTotal(numTotal);
     setValidationError(null);
@@ -319,12 +309,10 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
 
       {/* Row 1: Concept & Cost Center */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-            <Layers className="w-3.5 h-3.5 text-[#462371] dark:text-purple-400" />
-            <span>{t.purchases.modal.financialConcept}</span>
-            <span className="text-rose-500">*</span>
-          </label>
+        <FormField
+          label={t.purchases.modal.financialConcept}
+          required
+        >
           <FinancialConceptSelect
             required
             concepts={concepts}
@@ -339,13 +327,15 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
             placeholder={t.conceptSelect.selectPlaceholder}
             filterType="PURCHASE"
           />
-        </div>
+        </FormField>
 
         <FormField
           label={t.purchases.modal.costCenter}
+          htmlFor="purchase-cash-cost-center"
           required
         >
           <Select
+            id="purchase-cash-cost-center"
             required
             leftIcon={<Building2 className="w-3.5 h-3.5 text-[#462371] dark:text-purple-400" />}
             value={costCenterId}
@@ -365,10 +355,12 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <FormField
           label={t.purchases.modal.availabilityAccount}
+          htmlFor="purchase-cash-account"
           required
           hint={activeCurrencySymbol}
         >
           <Select
+            id="purchase-cash-account"
             required
             leftIcon={<Building2 className="w-3.5 h-3.5 text-[#462371] dark:text-purple-400" />}
             value={availabilityAccountId}
@@ -385,9 +377,11 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
 
         <FormField
           label={t.purchases.modal.purchaseDate}
+          htmlFor="purchase-cash-date"
           required
         >
           <Input
+            id="purchase-cash-date"
             type="date"
             required
             leftIcon={<Calendar className="w-3.5 h-3.5 text-[#462371] dark:text-purple-400" />}
@@ -398,8 +392,13 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
       </div>
 
       {/* Row 3: Description */}
-      <FormField label={t.purchases.modal.description} required>
+      <FormField
+        label={t.purchases.modal.description}
+        htmlFor="purchase-cash-description"
+        required
+      >
         <Input
+          id="purchase-cash-description"
           type="text"
           required
           value={description}
@@ -417,53 +416,32 @@ export const FormPurchaseCash: React.FC<FormPurchaseCashProps> = ({
 
       {/* Row 4: Tax & Total matching AddRecordModal pattern */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <div>
-          <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-            <span>{t.purchases.modal.tax}</span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-              {activeCurrencySymbol}
-            </span>
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 font-bold font-mono text-xs">
-              {activeCurrencySymbol}
-            </div>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={taxInput}
-              onChange={handleTaxChange}
-              placeholder={CurrencyFormatter.getPlaceholder(activeCurrencySymbol)}
-              className="w-full pl-12 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold font-mono text-slate-900 dark:text-white focus:outline-none focus:border-[#462371] text-right"
-            />
-          </div>
-        </div>
+        <FormField
+          label={t.purchases.modal.tax}
+          htmlFor="purchase-cash-tax"
+        >
+          <MoneyInput
+            id="purchase-cash-tax"
+            currencySymbol={activeCurrencySymbol}
+            value={taxInput}
+            onChange={handleTaxChange}
+            placeholder={CurrencyFormatter.getPlaceholder(activeCurrencySymbol)}
+          />
+        </FormField>
 
-        <div>
-          <label className="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center justify-between">
-            <span>
-              {t.purchases.modal.total}
-              <span className="text-rose-500 ml-1">*</span>
-            </span>
-            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950/60 text-[#462371] dark:text-purple-300">
-              {activeCurrencySymbol}
-            </span>
-          </label>
-          <div className="relative">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500 font-bold font-mono text-xs">
-              {activeCurrencySymbol}
-            </div>
-            <input
-              type="text"
-              required
-              inputMode="numeric"
-              value={totalInput}
-              onChange={handleTotalChange}
-              placeholder={CurrencyFormatter.getPlaceholder(activeCurrencySymbol)}
-              className="w-full pl-12 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold font-mono text-slate-900 dark:text-white focus:outline-none focus:border-[#462371] text-right"
-            />
-          </div>
-        </div>
+        <FormField
+          label={t.purchases.modal.total}
+          htmlFor="purchase-cash-total"
+          required
+        >
+          <MoneyInput
+            id="purchase-cash-total"
+            currencySymbol={activeCurrencySymbol}
+            value={totalInput}
+            onChange={handleTotalChange}
+            placeholder={CurrencyFormatter.getPlaceholder(activeCurrencySymbol)}
+          />
+        </FormField>
       </div>
 
       <VoucherUpload

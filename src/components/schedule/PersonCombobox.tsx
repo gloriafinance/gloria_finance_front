@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { useMountEffect } from '../../hooks/use-mount-effect';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ChurchMember } from '../../services/memberApiService';
-import { Input } from '../ui';
+import { Button, Input } from '../ui';
 import type { SchedulePersonValue } from './scheduleFormTypes';
 
 interface PersonComboboxProps {
@@ -235,7 +235,7 @@ export const PersonCombobox: React.FC<PersonComboboxProps> = ({
             }}
             onMouseDown={(event) => event.preventDefault()}
           >
-            <div className="overflow-y-auto p-1">
+            <div role="listbox" className="overflow-y-auto p-1">
               {membersLoading ? (
                 <div className="py-6 px-3 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -249,22 +249,29 @@ export const PersonCombobox: React.FC<PersonComboboxProps> = ({
                 options.map((option, index) => {
                   if (option.type === 'guest') {
                     return (
-                      <button
+                      <Button
                         key="guest"
                         type="button"
+                        variant="ghost"
+                        size="sm"
+                        fullWidth
+                        role="option"
+                        aria-selected={false}
                         onMouseEnter={() => setHighlightedIndex(index)}
                         onClick={selectGuest}
-                        className={`w-full px-3 py-2 text-left rounded-xl text-xs flex items-center gap-2 transition-colors ${
+                        className={`justify-start py-2 [&>span]:w-full ${
                           index === highlightedIndex
-                            ? 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white'
-                            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                            ? 'bg-slate-50! text-slate-900! dark:bg-slate-800! dark:text-white!'
+                            : ''
                         }`}
                       >
-                        <UserPlus className="w-4 h-4 text-[#462371] dark:text-purple-300 shrink-0" />
-                        <span className="truncate">
-                          {t.schedule.useAsGuest}: "{trimmedQuery}"
+                        <span className="flex w-full items-center gap-2">
+                          <UserPlus className="w-4 h-4 text-[#462371] dark:text-purple-300 shrink-0" />
+                          <span className="truncate">
+                            {t.schedule.useAsGuest}: "{trimmedQuery}"
+                          </span>
                         </span>
-                      </button>
+                      </Button>
                     );
                   }
 
@@ -272,33 +279,40 @@ export const PersonCombobox: React.FC<PersonComboboxProps> = ({
                   const isSelected = value.memberId === member.memberId;
 
                   return (
-                    <button
+                    <Button
                       key={member.memberId}
                       type="button"
+                      variant="ghost"
+                      size="sm"
+                      fullWidth
+                      role="option"
+                      aria-selected={isSelected}
                       onMouseEnter={() => setHighlightedIndex(index)}
                       onClick={() => selectMember(member)}
-                      className={`w-full px-3 py-2 text-left rounded-xl text-xs flex items-center justify-between gap-2 transition-colors ${
+                      className={`justify-start py-2 [&>span]:w-full ${
                         isSelected
-                          ? 'bg-purple-50 dark:bg-purple-950/40 text-[#462371] dark:text-purple-300 font-bold'
+                          ? 'bg-purple-50! text-[#462371]! font-bold! dark:bg-purple-950/40! dark:text-purple-300!'
                           : index === highlightedIndex
-                          ? 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white'
-                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          ? 'bg-slate-50! text-slate-900! dark:bg-slate-800! dark:text-white!'
+                          : ''
                       }`}
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate font-semibold">
-                          {member.name}
-                        </div>
-                        {memberSublabel(member) && (
-                          <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
-                            {memberSublabel(member)}
-                          </div>
+                      <span className="flex w-full items-center justify-between gap-2">
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold">
+                            {member.name}
+                          </span>
+                          {memberSublabel(member) && (
+                            <span className="block text-[11px] font-mono text-slate-400 dark:text-slate-500 truncate mt-0.5">
+                              {memberSublabel(member)}
+                            </span>
+                          )}
+                        </span>
+                        {isSelected && (
+                          <Check className="w-3.5 h-3.5 text-[#462371] dark:text-purple-300 shrink-0" />
                         )}
-                      </div>
-                      {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#462371] dark:text-purple-300 shrink-0" />
-                      )}
-                    </button>
+                      </span>
+                    </Button>
                   );
                 })
               )}

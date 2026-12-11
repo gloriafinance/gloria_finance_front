@@ -10,6 +10,7 @@ import { Modal } from '../ui/Modal';
 import { FormField } from '../ui/FormField';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
+import { Checkbox } from '../ui/Checkbox';
 import { Button } from '../ui/Button';
 
 interface PaymentAccountPayableModalProps {
@@ -131,9 +132,9 @@ export const PaymentAccountPayableModal: React.FC<PaymentAccountPayableModalProp
           {payable.installments && payable.installments.length > 1 && (
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="font-bold text-slate-800 dark:text-slate-200 text-[11px]">
+                <p className="font-bold text-slate-800 dark:text-slate-200 text-[11px]">
                   Parcelas a Liquidar:
-                </label>
+                </p>
                 <span className="text-[10px] text-slate-400">
                   Selecciona cuotas a amortizar
                 </span>
@@ -173,12 +174,12 @@ export const PaymentAccountPayableModal: React.FC<PaymentAccountPayableModalProp
                       }`}
                     >
                       <div className="flex items-center gap-2">
-                        <input
-                          type="checkbox"
+                        <Checkbox
+                          id={`payable-installment-${inst.id}`}
                           disabled={isPaid}
                           checked={isSelected || isPaid}
                           readOnly
-                          className="rounded text-[#3bd501] focus:ring-[#3bd501]"
+                          className="pointer-events-none"
                         />
                         <div>
                           <span className="font-bold text-xs text-slate-900 dark:text-white">
@@ -209,8 +210,13 @@ export const PaymentAccountPayableModal: React.FC<PaymentAccountPayableModalProp
           )}
 
           {/* Valor a Pagar Input */}
-          <FormField label={`Valor a Pagar (${church.currency})`} required>
+          <FormField
+            label={`Valor a Pagar (${church.currency})`}
+            htmlFor="payable-payment-amount"
+            required
+          >
             <Input
+              id="payable-payment-amount"
               type="number"
               required
               value={payAmountInput}
@@ -223,47 +229,58 @@ export const PaymentAccountPayableModal: React.FC<PaymentAccountPayableModalProp
           {/* Conta de Disponibilidade */}
           <FormField
             label="Conta de Disponibilidade / Tesouraria"
+            htmlFor="payable-payment-account"
             required
             hint={
               isMovementBank ? 'Movimento Bancário' : 'Caixa Físico / Espécie'
             }
           >
             <Select
+              id="payable-payment-account"
               value={payAccountId}
               onChange={(e) => setPayAccountId(e.target.value)}
-            >
-              {accounts.map((acc) => {
+              options={accounts.map((acc) => {
                 const isCash =
                   acc.type === 'cash' ||
                   acc.name.toLowerCase().includes('caja') ||
                   acc.name.toLowerCase().includes('efectivo');
-                return (
-                  <option key={acc.id} value={acc.id}>
-                    {acc.name} — {acc.bank} {acc.accountNumber ? `(${acc.accountNumber})` : ''} · Saldo:{' '}
-                    {formatCurrency(acc.balance, church.currency)} {isCash ? '· [CAIXA]' : '· [BANCO]'}
-                  </option>
-                );
+                return {
+                  value: acc.id,
+                  label: `${acc.name} — ${acc.bank} ${
+                    acc.accountNumber ? `(${acc.accountNumber})` : ''
+                  } · Saldo: ${formatCurrency(acc.balance, church.currency)} ${
+                    isCash ? '· [CAIXA]' : '· [BANCO]'
+                  }`,
+                };
               })}
-            </Select>
+            />
           </FormField>
 
           {/* Centro de Custo & Data */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <FormField label="Centro de Custo" required>
+            <FormField
+              label="Centro de Custo"
+              htmlFor="payable-payment-cost-center"
+              required
+            >
               <Select
+                id="payable-payment-cost-center"
                 value={payCostCenterId}
                 onChange={(e) => setPayCostCenterId(e.target.value)}
-              >
-                {costCenters.map((cc) => (
-                  <option key={cc.id} value={cc.id}>
-                    {cc.name}
-                  </option>
-                ))}
-              </Select>
+                options={costCenters.map((cc) => ({
+                  value: cc.id,
+                  label: cc.name,
+                }))}
+              />
             </FormField>
 
-            <FormField label="Data do Pagamento" required>
+            <FormField
+              label="Data do Pagamento"
+              htmlFor="payable-payment-date"
+              required
+            >
               <Input
+                id="payable-payment-date"
                 type="date"
                 required
                 value={payDate}

@@ -376,7 +376,7 @@ export const ViewAccountPayableModal: React.FC<ViewAccountPayableModalProps> = (
 
         {onOpenPayment && hasPayablePendingInstallments(payable) && (
           <Button
-            variant="success"
+            variant="primary"
             size="md"
             icon={<CheckCircle className="w-4 h-4" />}
             onClick={() => onOpenPayment(payable)}

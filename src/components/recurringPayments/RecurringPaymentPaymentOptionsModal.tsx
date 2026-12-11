@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { ApiRecurringPaymentCompetence } from '../../services/recurringPaymentApiService';
-import { Badge, Modal } from '../ui';
+import { Badge, Button, Modal } from '../ui';
 import { competenceHeadingLabel } from './recurringPaymentMonth';
 import { RecurringPaymentContextSummary } from './RecurringPaymentContextSummary';
 
@@ -147,6 +147,12 @@ export const RecurringPaymentPaymentOptionsModal: React.FC<
           </div>
         </div>
       </Modal.Body>
+
+      <Modal.Footer>
+        <Button variant="outline" size="md" onClick={onClose}>
+          {t.common.close}
+        </Button>
+      </Modal.Footer>
     </Modal>
   );
 };

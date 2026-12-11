@@ -27,7 +27,7 @@ import { useTranslation } from "../i18n/useTranslation";
 import { useAuthStore } from "../store/useAuthStore";
 import { useGloriaStore } from "../store/useGloriaStore";
 import { ChurchTenant } from "../types/gloria";
-import { Tooltip } from "./ui";
+import { Button, Tooltip } from "./ui";
 export type GloriaTab =
   | "dashboard"
   | "records"
@@ -323,15 +323,16 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
             title={`${effectiveChurchName} (${effectiveChurchLocation})`}
             onClick={toggleSidebar}
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="xs"
+            icon={<PanelLeftOpen className="w-4 h-4 text-[#462371] dark:text-purple-300" />}
             onClick={toggleSidebar}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-[#462371] hover:bg-slate-100 dark:text-slate-500 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
             title={t.sidebar.expandSidebar}
             aria-label={t.sidebar.expandSidebar}
-          >
-            <PanelLeftOpen className="w-4 h-4 text-[#462371] dark:text-purple-300" />
-          </button>
+            className="h-8 w-8"
+          />
         </div>
       )}
 
@@ -353,39 +354,40 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
                   const Icon = item.icon;
 
                   return (
-                    <button
+                    <Button
                       key={item.id}
+                      variant={isActive ? "primary" : "ghost"}
+                      size="sm"
+                      fullWidth
                       onClick={() => handleNavigation(item)}
                       title={item.label}
-                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all group cursor-pointer ${
-                        isActive
-                          ? "bg-[#462371] text-white shadow-sm shadow-[#462371]/25 font-bold"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-[#462371] dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-                      }`}
+                      className="group justify-start py-2 [&>span]:w-full"
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <Icon
-                          className={`w-4 h-4 shrink-0 transition-colors ${
-                            isActive
-                              ? "text-white"
-                              : "text-slate-400 group-hover:text-[#462371] dark:text-slate-500 dark:group-hover:text-purple-300"
-                          }`}
-                        />
-                        <span className="truncate">{item.label}</span>
-                      </div>
-
-                      {item.badge !== undefined && item.badge > 0 && (
-                        <span
-                          className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
-                            isActive
-                              ? "bg-[#FF9E01] text-[#321856]"
-                              : "bg-rose-500 text-white"
-                          }`}
-                        >
-                          {item.badge}
+                      <span className="flex w-full items-center justify-between gap-2">
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon
+                            className={`w-4 h-4 shrink-0 transition-colors ${
+                              isActive
+                                ? "text-white"
+                                : "text-slate-400 group-hover:text-[#462371] dark:text-slate-500 dark:group-hover:text-purple-300"
+                            }`}
+                          />
+                          <span className="truncate">{item.label}</span>
                         </span>
-                      )}
-                    </button>
+
+                        {item.badge !== undefined && item.badge > 0 && (
+                          <span
+                            className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full ${
+                              isActive
+                                ? "bg-[#FF9E01] text-[#321856]"
+                                : "bg-rose-500 text-white"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </span>
+                    </Button>
                   );
                 })}
               </div>
@@ -414,14 +416,13 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
                       label={item.label}
                       className="group flex justify-center"
                     >
-                      <button
+                      <Button
+                        variant={isActive ? "primary" : "ghost"}
+                        size="sm"
                         onClick={() => handleNavigation(item)}
-                        className={`w-11 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer relative ${
-                          isActive
-                            ? "bg-[#462371] text-white shadow-sm shadow-[#462371]/25"
-                            : "text-slate-500 hover:bg-slate-100 hover:text-[#462371] dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
-                        }`}
                         aria-label={item.label}
+                        title={item.label}
+                        className="relative h-10 w-11"
                       >
                         <Icon
                           className={`w-5 h-5 transition-colors ${
@@ -435,7 +436,7 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
                             {item.badge}
                           </span>
                         )}
-                      </button>
+                      </Button>
                     </Tooltip>
                   );
                 })}
@@ -448,38 +449,47 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
       {/* 3. Gloria AI Floating trigger banner */}
       {!isSidebarCollapsed ? (
         <div className="p-3">
-          <button
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            fullWidth
             onClick={() => openAssistant()}
-            className="w-full flex items-center justify-between p-3 rounded-xl bg-purple-50/70 hover:bg-purple-50 border border-purple-100 hover:border-purple-200 dark:bg-purple-950/30 dark:hover:bg-purple-950/50 dark:border-purple-900/50 dark:hover:border-purple-800 text-slate-900 dark:text-white shadow-xs transition-all text-xs group cursor-pointer"
+            className="group justify-start py-3 [&>span]:w-full"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-1.5 rounded-lg bg-purple-100 text-[#462371] dark:bg-purple-900/60 dark:text-purple-200 shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="text-left min-w-0">
-                <span className="block font-bold text-slate-900 dark:text-white group-hover:text-[#462371] dark:group-hover:text-purple-200 transition-colors leading-tight">
-                  {t.header.gloriaAi}
+            <span className="flex w-full items-center justify-between gap-2">
+              <span className="flex items-center gap-2.5 min-w-0">
+                <span className="p-1.5 rounded-lg bg-purple-100 text-[#462371] dark:bg-purple-900/60 dark:text-purple-200 shrink-0">
+                  <Sparkles className="w-4 h-4" />
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block leading-tight truncate">
-                  {t.header.aiTitle}
+                <span className="text-left min-w-0">
+                  <span className="block font-bold text-slate-900 dark:text-white leading-tight">
+                    {t.header.gloriaAi}
+                  </span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block leading-tight truncate">
+                    {t.header.aiTitle}
+                  </span>
                 </span>
-              </div>
-            </div>
-            <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[#462371] dark:text-purple-300 border border-purple-200 dark:border-purple-900/60 shrink-0">
-              IA
+              </span>
+              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 text-[#462371] dark:text-purple-300 border border-purple-200 dark:border-purple-900/60 shrink-0">
+                IA
+              </span>
             </span>
-          </button>
+          </Button>
         </div>
       ) : (
         <div className="p-2 flex justify-center">
           <Tooltip label={t.header.gloriaAi} className="group">
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              icon={<Sparkles className="w-5 h-5 transition-transform group-hover:scale-110" />}
               onClick={() => openAssistant()}
-              className="w-11 h-10 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-100 hover:border-purple-200 dark:bg-purple-950/40 dark:hover:bg-purple-950/70 dark:border-purple-900/60 text-[#462371] dark:text-purple-300 flex items-center justify-center shadow-xs transition-all cursor-pointer"
-              aria-label="Gloria AI"
-            >
-              <Sparkles className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            </button>
+              aria-label={t.header.gloriaAi}
+              title={t.header.gloriaAi}
+              className="h-10 w-11"
+            />
           </Tooltip>
         </div>
       )}
@@ -501,14 +511,16 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
                 </span>
               </div>
             </div>
-            <button
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              icon={<LogOut className="w-4 h-4" />}
               onClick={handleLogout}
               title={t.sidebar.logout}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-500 dark:hover:text-rose-300 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
               aria-label={t.sidebar.logout}
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+              className="h-8 w-8"
+            />
           </div>
         </div>
       ) : (
@@ -525,14 +537,16 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
             </div>
           </div>
 
-          <button
+          <Button
+            type="button"
+            variant="ghost"
+            size="xs"
+            icon={<LogOut className="w-4 h-4" />}
             onClick={handleLogout}
             title={t.sidebar.logout}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-500 dark:hover:text-rose-300 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
             aria-label={t.sidebar.logout}
-          >
-            <LogOut className="w-4 h-4" />
-          </button>
+            className="h-8 w-8"
+          />
         </div>
       )}
     </aside>

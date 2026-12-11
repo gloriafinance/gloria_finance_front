@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  X,
   Download,
   Printer,
   FileCheck,
@@ -89,30 +88,34 @@ export const VoucherModal: React.FC<VoucherModalProps> = ({
       >
         {voucherUrl && (
           <div className="flex items-center gap-1.5 mr-1">
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={handleOpenExternal}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label="Abrir en pestaña nueva"
               title="Abrir en pestaña nueva"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </button>
-            <button
+              icon={<ExternalLink className="w-4 h-4" />}
+            />
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={handleDownload}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              aria-label="Descargar archivo"
               title="Descargar archivo"
-            >
-              <Download className="w-4 h-4" />
-            </button>
-            <button
+              icon={<Download className="w-4 h-4" />}
+            />
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               onClick={handlePrint}
-              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors hidden sm:inline-flex cursor-pointer"
+              aria-label="Imprimir"
               title="Imprimir"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
+              icon={<Printer className="w-4 h-4" />}
+              className="max-sm:hidden"
+            />
           </div>
         )}
       </Modal.Header>
@@ -211,13 +214,17 @@ export const VoucherModal: React.FC<VoucherModalProps> = ({
                   </div>
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
                     <span className="truncate">{fileName}</span>
-                    <button
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
                       onClick={handleOpenExternal}
-                      className="text-[#462371] dark:text-purple-400 font-bold hover:underline inline-flex items-center gap-1"
+                      icon={<ExternalLink className="w-3.5 h-3.5" />}
+                      iconPosition="right"
+                      className="font-semibold hover:underline"
                     >
-                      <span>Abrir en pantalla completa</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </button>
+                      Abrir en pantalla completa
+                    </Button>
                   </div>
                 </div>
               ) : (
@@ -232,13 +239,17 @@ export const VoucherModal: React.FC<VoucherModalProps> = ({
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-1">
                     <span className="truncate font-mono">{fileName}</span>
-                    <button
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="xs"
                       onClick={handleOpenExternal}
-                      className="text-[#462371] dark:text-purple-400 font-bold hover:underline inline-flex items-center gap-1"
+                      icon={<ExternalLink className="w-3 h-3" />}
+                      iconPosition="right"
+                      className="font-semibold hover:underline"
                     >
-                      <span>Ver imagen original</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </button>
+                      Ver imagen original
+                    </Button>
                   </div>
                 </div>
               )
