@@ -92,6 +92,13 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   const [deleteError, setDeleteError] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimeout = useRef<number | null>(null);
+  /**
+   * If the bank was registered but the availability account failed, keep its
+   * id so a retry does not create a duplicate bank.
+   */
+  const pendingBankRef = useRef<{ signature: string; bankId: string } | null>(
+    null
+  );
 
   const showToast = (message: string) => {
     if (toastTimeout.current) window.clearTimeout(toastTimeout.current);
@@ -107,13 +114,27 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
     let bankId: string | undefined;
 
     if (input.bank) {
-      const bank = await onCreateBank(input.bank);
-      bankId = bank.bankId;
+      const signature = JSON.stringify(input.bank);
+      if (pendingBankRef.current?.signature === signature) {
+        bankId = pendingBankRef.current.bankId;
+      } else {
+        const bank = await onCreateBank(input.bank);
+        bankId = bank.bankId;
+        pendingBankRef.current = { signature, bankId };
+      }
+    } else {
+      pendingBankRef.current = null;
     }
 
     const result = await onCreateAccount({ ...input.account, source: bankId });
+    pendingBankRef.current = null;
     showToast(text.accountsCreateSuccess);
     return result;
+  };
+
+  const handleCloseCreate = () => {
+    pendingBankRef.current = null;
+    setIsCreateOpen(false);
   };
 
   const handleUpdate = async (input: UpdateAvailabilityAccountInput) => {
@@ -431,7 +452,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
         <AvailabilityAccountCreateModal
           defaultSymbol={baseSymbol}
           isSaving={isCreatingAccount || isCreatingBank}
-          onClose={() => setIsCreateOpen(false)}
+          onClose={handleCloseCreate}
           onSave={handleCreate}
         />
       )}
