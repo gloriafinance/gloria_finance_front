@@ -66,9 +66,12 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
   const { t, currentLang } = useTranslation();
   const text = t.financialConfiguration;
   const authCountry = useAuthStore((state) => state.country);
+  const authAsaasConnected = useAuthStore((state) => state.asaasConnect);
   const knownCountries = [authCountry, church.country].filter(Boolean);
   const isBrazil =
     knownCountries.length > 0 && knownCountries.every(isBrazilCountry);
+  const asaasConnected =
+    Boolean(authAsaasConnected) || Boolean(church.asaasConnect);
 
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [isAsaasHowOpen, setIsAsaasHowOpen] = useState(false);
@@ -257,7 +260,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
       </header>
 
       {/* Only invite Brazilian churches that have not connected Asaas yet. */}
-      {isBrazil && !church.asaasConnect && (
+      {isBrazil && !asaasConnected && (
         <AsaasHero
           connected={false}
           onConnect={() => setIsAsaasConnectOpen(true)}
@@ -405,7 +408,7 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
           setIsAsaasHowOpen(false);
           setIsAsaasConnectOpen(true);
         }}
-        connected={Boolean(church.asaasConnect)}
+        connected={asaasConnected}
       />
 
       {isCreateOpen && (
