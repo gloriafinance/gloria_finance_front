@@ -172,6 +172,7 @@ export interface Translations {
     systemGovernance: string;
     dashboard: string;
     records: string;
+    contributions: string;
     commitments: string;
     purchases: string;
     recurringPayments: string;
@@ -1901,6 +1902,7 @@ export const translations: Record<SupportedLang, Translations> = {
       systemGovernance: "Sistema & Governança",
       dashboard: "Painel Executivo",
       records: "Livro Caixa / Razão",
+      contributions: "Contribuições",
       commitments: "Contas a Pagar / Receber",
       purchases: "Compras",
       recurringPayments: "Pagamentos Recorrentes",
@@ -3813,6 +3815,7 @@ export const translations: Record<SupportedLang, Translations> = {
       systemGovernance: "Sistema & Gobernanza",
       dashboard: "Panel Ejecutivo",
       records: "Libro Mayor / Asientos",
+      contributions: "Contribuciones",
       commitments: "Cuentas por Pagar / Cobrar",
       purchases: "Compras",
       recurringPayments: "Pagos Recurrentes",
@@ -5727,6 +5730,7 @@ export const translations: Record<SupportedLang, Translations> = {
       systemGovernance: "System & Governance",
       dashboard: "Executive Dashboard",
       records: "General Ledger / Entries",
+      contributions: "Contributions",
       commitments: "Accounts Payable & Receivable",
       purchases: "Purchases",
       recurringPayments: "Recurring Payments",

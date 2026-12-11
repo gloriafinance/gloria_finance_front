@@ -4,6 +4,7 @@ import {
   CalendarDays,
   FileCheck2,
   FileSpreadsheet,
+  HandCoins,
   Landmark,
   LayoutDashboard,
   LogOut,
@@ -31,6 +32,7 @@ import { Button, Tooltip } from "./ui";
 export type GloriaTab =
   | "dashboard"
   | "records"
+  | "contributions"
   | "commitments"
   | "purchases"
   | "recurring_payments"
@@ -170,6 +172,12 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
           path: "/records",
           label: t.sidebar.records,
           icon: Receipt,
+        },
+        {
+          id: "contributions",
+          path: "/contributions",
+          label: t.sidebar.contributions,
+          icon: HandCoins,
         },
         {
           id: "commitments",
