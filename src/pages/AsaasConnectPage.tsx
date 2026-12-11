@@ -308,6 +308,16 @@ export const AsaasConnectPage: React.FC = () => {
               <p>{copy.infoLine}</p>
             </div>
 
+            {serverError && (
+              <div
+                role="alert"
+                className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-[11px] text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
+              >
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <p>{serverError}</p>
+              </div>
+            )}
+
             <form
               id="asaas-connect-form"
               onSubmit={handleSubmit}
@@ -389,16 +399,6 @@ export const AsaasConnectPage: React.FC = () => {
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>{copy.apiKeyHint}</p>
               </div>
-
-              {serverError && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-[11px] text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
-                >
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <p>{serverError}</p>
-                </div>
-              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <Button
