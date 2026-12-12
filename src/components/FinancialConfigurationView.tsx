@@ -6,13 +6,13 @@ import type {
   ApiCostCenter,
   FinancialConcept,
   FinancialConceptPix,
-  FinancialMonth,
   FilterFinancialConceptRequest,
 } from '../types/gloria';
 import type {
   CreateBankInput,
   CreateBankResponse,
 } from '../services/bankApiService';
+import type { FinancialMonthApiRecord } from '../services/financialMonthsApiService';
 import { ConceptsTab } from './settings/ConceptsTab';
 import { CostCentersTab } from './settings/CostCentersTab';
 import { AccountsTab } from './settings/AccountsTab';
@@ -77,8 +77,13 @@ interface FinancialConfigurationViewProps {
   isCreatingCostCenter: boolean;
   onUpdateCostCenter: (input: UpdateCostCenterInput) => Promise<unknown>;
   isUpdatingCostCenter: boolean;
-  financialMonths: FinancialMonth[];
-  onToggleMonthStatus: (monthId: string) => void;
+  financialMonths: FinancialMonthApiRecord[];
+  financialMonthsYear: number;
+  financialMonthsLoading: boolean;
+  financialMonthsError: unknown;
+  onRetryFinancialMonths: () => void;
+  isTogglingMonth: string | null;
+  onToggleMonthStatus: (month: FinancialMonthApiRecord) => Promise<void>;
 }
 
 export const FinancialConfigurationView: React.FC<
@@ -118,6 +123,11 @@ export const FinancialConfigurationView: React.FC<
   onUpdateCostCenter,
   isUpdatingCostCenter,
   financialMonths,
+  financialMonthsYear,
+  financialMonthsLoading,
+  financialMonthsError,
+  onRetryFinancialMonths,
+  isTogglingMonth,
   onToggleMonthStatus,
 }) => {
   const { t } = useTranslation();
@@ -233,7 +243,11 @@ export const FinancialConfigurationView: React.FC<
       {subTab === 'months' && (
         <FinancialMonthsTab
           financialMonths={financialMonths}
-          churchCurrency={church.currency}
+          year={financialMonthsYear}
+          isLoading={financialMonthsLoading}
+          error={financialMonthsError}
+          onRetry={onRetryFinancialMonths}
+          isTogglingMonth={isTogglingMonth}
           onToggleMonthStatus={onToggleMonthStatus}
         />
       )}

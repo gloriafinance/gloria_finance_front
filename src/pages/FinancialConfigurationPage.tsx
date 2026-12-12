@@ -14,6 +14,10 @@ import {
   useUpdateCostCenterMutation,
 } from '../hooks/useFinancialRecordsApiQueries';
 import { useCreateBankMutation } from '../hooks/useBankApiQueries';
+import {
+  useFinancialMonthsQuery,
+  useToggleFinancialMonthMutation,
+} from '../hooks/useFinancialMonthsApiQueries';
 import { ConceptType, FilterFinancialConceptRequest, StatementCategory } from '../types/gloria';
 
 export const FinancialConfigurationPage: React.FC = () => {
@@ -27,6 +31,17 @@ export const FinancialConfigurationPage: React.FC = () => {
   const deleteAvailabilityAccountMutation = useDeleteAvailabilityAccountMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
+  const financialMonthsYear = new Date().getFullYear();
+  const {
+    data: financialMonths = [],
+    isLoading: financialMonthsLoading,
+    isFetching: financialMonthsRefreshing,
+    error: financialMonthsError,
+    refetch: refetchFinancialMonths,
+  } = useFinancialMonthsQuery(financialMonthsYear);
+  const toggleFinancialMonthMutation = useToggleFinancialMonthMutation(
+    financialMonthsYear,
+  );
   const {
     data: apiConcepts = [],
     isLoading: conceptsLoading,
@@ -49,23 +64,23 @@ export const FinancialConfigurationPage: React.FC = () => {
     error: availabilityAccountsError,
     refetch: refetchAvailabilityAccounts,
   } = useAvailabilityAccountsQuery();
-  const financialMonths = useGloriaStore((s) => s.financialMonths);
-
-  const updateMonthStatus = useGloriaStore((s) => s.updateMonthStatus);
-
   const handleRefresh = () => {
     void Promise.all([
       refetchConcepts(),
       refetchCostCenters(),
       refetchAvailabilityAccounts(),
+      refetchFinancialMonths(),
     ]);
   };
 
-  const handleToggleMonthStatus = (monthId: string) => {
-    const month = financialMonths.find((m) => m.id === monthId);
-    if (!month) return;
-    const newStatus = month.status === 'OPEN' ? 'CLOSED' : 'OPEN';
-    updateMonthStatus(monthId, newStatus);
+  const handleToggleMonthStatus = async (
+    month: (typeof financialMonths)[number],
+  ) => {
+    await toggleFinancialMonthMutation.mutateAsync({
+      action: month.closed ? 'open' : 'close',
+      month: month.month,
+      year: month.year,
+    });
   };
 
   return (
@@ -96,7 +111,8 @@ export const FinancialConfigurationPage: React.FC = () => {
       isRefreshing={
         conceptsRefreshing ||
         costCentersRefreshing ||
-        availabilityAccountsRefreshing
+        availabilityAccountsRefreshing ||
+        financialMonthsRefreshing
       }
       onRefresh={handleRefresh}
       conceptFilters={conceptFilters}
@@ -124,6 +140,13 @@ export const FinancialConfigurationPage: React.FC = () => {
       onUpdateCostCenter={(input) => updateCostCenterMutation.mutateAsync(input)}
       isUpdatingCostCenter={updateCostCenterMutation.isPending}
       financialMonths={financialMonths}
+      financialMonthsYear={financialMonthsYear}
+      financialMonthsLoading={financialMonthsLoading}
+      financialMonthsError={financialMonthsError}
+      onRetryFinancialMonths={() => void refetchFinancialMonths()}
+      isTogglingMonth={toggleFinancialMonthMutation.isPending && toggleFinancialMonthMutation.variables
+        ? `${toggleFinancialMonthMutation.variables.year}-${toggleFinancialMonthMutation.variables.month}`
+        : null}
       onToggleMonthStatus={handleToggleMonthStatus}
     />
   );

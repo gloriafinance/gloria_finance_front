@@ -353,6 +353,25 @@ export interface Translations {
     currencyTether: string;
     currencyGrams: string;
     monthsTab: string;
+    monthsTitle: string;
+    monthsSubtitle: string;
+    fiscalYear: string;
+    financialMonth: string;
+    monthStatus: string;
+    monthAudit: string;
+    monthAction: string;
+    monthOpen: string;
+    monthClosed: string;
+    closeMonth: string;
+    reopenMonth: string;
+    monthsLoading: string;
+    monthsErrorTitle: string;
+    monthsErrorDescription: string;
+    monthsEmptyTitle: string;
+    monthsEmptyDescription: string;
+    monthClosedSuccess: string;
+    monthReopenedSuccess: string;
+    monthUpdateError: string;
     conceptCatalog: string;
     conceptSubtitle: string;
     newConcept: string;
@@ -2087,6 +2106,25 @@ export const translations: Record<SupportedLang, Translations> = {
       currencyTether: "Tether",
       currencyGrams: "Gramas",
       monthsTab: "Meses Financeiros",
+      monthsTitle: "Meses financeiros e fechamento contábil",
+      monthsSubtitle: "Abra ou feche períodos para proteger os lançamentos contábeis.",
+      fiscalYear: "Ano fiscal",
+      financialMonth: "Mês financeiro",
+      monthStatus: "Status do mês",
+      monthAudit: "Fechamento / auditoria",
+      monthAction: "Ação",
+      monthOpen: "Aberto",
+      monthClosed: "Fechado",
+      closeMonth: "Fechar mês",
+      reopenMonth: "Reabrir mês",
+      monthsLoading: "Carregando meses financeiros...",
+      monthsErrorTitle: "Não foi possível carregar os meses",
+      monthsErrorDescription: "Confira a conexão e tente carregar os meses novamente.",
+      monthsEmptyTitle: "Nenhum mês financeiro encontrado",
+      monthsEmptyDescription: "Os períodos financeiros desta igreja aparecerão aqui.",
+      monthClosedSuccess: "Mês financeiro fechado com sucesso.",
+      monthReopenedSuccess: "Mês financeiro reaberto com sucesso.",
+      monthUpdateError: "Não foi possível atualizar o mês financeiro.",
       conceptCatalog: "Catálogo de Conceitos Financeiros (Plano de Contas)",
       conceptSubtitle: "Classificação contábil e efeito de cada conceito financeiro.",
       newConcept: "Novo Conceito",
@@ -4000,6 +4038,25 @@ export const translations: Record<SupportedLang, Translations> = {
       currencyTether: "Tether",
       currencyGrams: "Gramos",
       monthsTab: "Meses Financieros",
+      monthsTitle: "Meses financieros y cierre contable",
+      monthsSubtitle: "Abre o cierra períodos para proteger los registros contables.",
+      fiscalYear: "Año fiscal",
+      financialMonth: "Mes financiero",
+      monthStatus: "Estado del mes",
+      monthAudit: "Cierre / auditoría",
+      monthAction: "Acción",
+      monthOpen: "Abierto",
+      monthClosed: "Cerrado",
+      closeMonth: "Cerrar mes",
+      reopenMonth: "Reabrir mes",
+      monthsLoading: "Cargando meses financieros...",
+      monthsErrorTitle: "No se pudieron cargar los meses",
+      monthsErrorDescription: "Revisa la conexión e intenta cargar los meses nuevamente.",
+      monthsEmptyTitle: "No se encontraron meses financieros",
+      monthsEmptyDescription: "Los períodos financieros de esta iglesia aparecerán aquí.",
+      monthClosedSuccess: "Mes financiero cerrado correctamente.",
+      monthReopenedSuccess: "Mes financiero reabierto correctamente.",
+      monthUpdateError: "No se pudo actualizar el mes financiero.",
       conceptCatalog: "Catálogo de Conceptos Financieros (Plan de Cuentas)",
       conceptSubtitle: "Clasificación contable y efecto de cada concepto financiero.",
       newConcept: "Nuevo Concepto",
@@ -5915,6 +5972,25 @@ export const translations: Record<SupportedLang, Translations> = {
       currencyTether: "Tether",
       currencyGrams: "Grams",
       monthsTab: "Financial Months",
+      monthsTitle: "Financial months and period closing",
+      monthsSubtitle: "Open or close periods to protect accounting entries.",
+      fiscalYear: "Fiscal year",
+      financialMonth: "Financial month",
+      monthStatus: "Month status",
+      monthAudit: "Closing / audit",
+      monthAction: "Action",
+      monthOpen: "Open",
+      monthClosed: "Closed",
+      closeMonth: "Close month",
+      reopenMonth: "Reopen month",
+      monthsLoading: "Loading financial months...",
+      monthsErrorTitle: "Could not load financial months",
+      monthsErrorDescription: "Check the connection and try loading the months again.",
+      monthsEmptyTitle: "No financial months found",
+      monthsEmptyDescription: "This church's financial periods will appear here.",
+      monthClosedSuccess: "Financial month closed successfully.",
+      monthReopenedSuccess: "Financial month reopened successfully.",
+      monthUpdateError: "Could not update the financial month.",
       conceptCatalog: "Financial Concepts Catalog (Chart of Accounts)",
       conceptSubtitle: "Accounting classification and effect of each financial concept.",
       newConcept: "New Concept",
