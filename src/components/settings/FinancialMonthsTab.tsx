@@ -1,8 +1,16 @@
-import React from 'react';
-import { Lock, Unlock } from 'lucide-react';
-import type { FinancialMonth } from '../../types/gloria';
+import React, { useState } from 'react';
+import { Calendar, CheckCircle2, Lock, RefreshCw, Unlock } from 'lucide-react';
+import type { FinancialMonthApiRecord } from '../../services/financialMonthsApiService';
+import { formatDateDDMMYYYY } from '../../lib/formatters';
+import { useTranslation } from '../../i18n/useTranslation';
 import {
+  Badge,
   Button,
+  DataTable,
+  EmptyState,
+  FormField,
+  LoadingState,
+  Select,
   Table,
   TableBody,
   TableCell,
@@ -12,94 +20,175 @@ import {
 } from '../ui';
 
 interface FinancialMonthsTabProps {
-  financialMonths: FinancialMonth[];
-  churchCurrency: string;
-  onToggleMonthStatus: (monthId: string) => void;
+  financialMonths: FinancialMonthApiRecord[];
+  year: number;
+  availableYears: number[];
+  onYearChange: (year: number) => void;
+  isLoading: boolean;
+  error: unknown;
+  onRetry: () => void;
+  isTogglingMonth: string | null;
+  onToggleMonthStatus: (month: FinancialMonthApiRecord) => Promise<void>;
 }
 
 export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
   financialMonths,
-  churchCurrency,
+  year,
+  availableYears,
+  onYearChange,
+  isLoading,
+  error,
+  onRetry,
+  isTogglingMonth,
   onToggleMonthStatus,
 }) => {
+  const { t, currentLang } = useTranslation();
+  const text = t.financialConfiguration;
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [actionSuccess, setActionSuccess] = useState<string | null>(null);
+
+  const getMonthName = (month: FinancialMonthApiRecord) =>
+    new Intl.DateTimeFormat(currentLang, {
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(month.year, month.month - 1, 1));
+
+  const handleToggleMonthStatus = async (month: FinancialMonthApiRecord) => {
+    setActionError(null);
+    setActionSuccess(null);
+
+    try {
+      await onToggleMonthStatus(month);
+      setActionSuccess(
+        month.closed ? text.monthReopenedSuccess : text.monthClosedSuccess,
+      );
+    } catch (toggleError) {
+      setActionError(
+        toggleError instanceof Error ? toggleError.message : text.monthUpdateError,
+      );
+    }
+  };
+
+  const toolbar = (
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 w-full">
+      <div>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+          {text.monthsTitle}
+        </h3>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          {text.monthsSubtitle}
+        </p>
+      </div>
+      <div className="w-full sm:w-44">
+        <FormField label={text.fiscalYear} htmlFor="financial-month-year">
+          <Select
+            id="financial-month-year"
+            aria-label={text.fiscalYear}
+            sizeVariant="sm"
+            value={String(year)}
+            options={availableYears.map((availableYear) => ({
+              value: String(availableYear),
+              label: String(availableYear),
+            }))}
+            onChange={(event) => onYearChange(Number(event.target.value))}
+          />
+        </FormField>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-4">
-      <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h3 className="text-sm font-bold text-slate-900">
-            Meses Financieros & Cierre Contable (Período 2026)
-          </h3>
-          <p className="text-xs text-slate-500">
-            Bloquea o desbloquea meses para proteger los libros contables tras la auditoría pastoral
-          </p>
+      {actionSuccess && (
+        <div
+          className="flex items-center gap-2 rounded-xl border border-[#3bd501]/30 bg-[#3bd501]/10 px-4 py-3 text-xs font-semibold text-[#1e6b00] dark:text-[#52e817]"
+          role="status"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          {actionSuccess}
         </div>
-        <div className="text-xs text-slate-500">
-          Año Fiscal: <strong className="text-slate-800">2026</strong>
+      )}
+      {actionError && (
+        <div
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300"
+          role="alert"
+        >
+          {actionError}
         </div>
-      </div>
+      )}
 
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+      <DataTable toolbar={toolbar}>
+        {isLoading ? (
+          <LoadingState compact title={text.monthsLoading} />
+        ) : error ? (
+          <EmptyState
+            icon={<RefreshCw className="w-5 h-5" />}
+            title={text.monthsErrorTitle}
+            description={error instanceof Error ? error.message : text.monthsErrorDescription}
+            action={
+              <Button variant="outline" size="sm" onClick={onRetry}>
+                {text.retry}
+              </Button>
+            }
+          />
+        ) : financialMonths.length === 0 ? (
+          <EmptyState
+            icon={<Calendar className="w-5 h-5" />}
+            title={text.monthsEmptyTitle}
+            description={text.monthsEmptyDescription}
+          />
+        ) : (
           <Table>
             <TableHeader>
-              <tr>
-                <TableHead>Mes Financiero</TableHead>
-                <TableHead align="right">Total Entradas</TableHead>
-                <TableHead align="right">Total Salidas</TableHead>
-                <TableHead align="right">Superávit / Déficit</TableHead>
-                <TableHead align="center">Estado del Mes</TableHead>
-                <TableHead align="center">Cierre / Auditoría</TableHead>
-                <TableHead align="center">Acción</TableHead>
-              </tr>
+              <TableRow>
+                <TableHead>{text.financialMonth}</TableHead>
+                <TableHead align="center">{text.monthStatus}</TableHead>
+                <TableHead align="center">{text.monthAudit}</TableHead>
+                <TableHead align="center">{text.monthAction}</TableHead>
+              </TableRow>
             </TableHeader>
             <TableBody>
-              {financialMonths.map((fm) => {
-                const balance = fm.totalIncome - fm.totalExpense;
-                const isClosed = fm.status === 'CLOSED';
+              {financialMonths.map((month) => {
+                const monthKey = `${month.year}-${month.month}`;
+                const isToggling = isTogglingMonth === monthKey;
 
                 return (
-                  <TableRow key={fm.id}>
-                    <TableCell className="font-bold text-slate-900 dark:text-white">{fm.monthName}</TableCell>
-                    <TableCell align="right" className="font-mono text-emerald-700 dark:text-emerald-400 font-semibold">
-                      +{churchCurrency} {fm.totalIncome.toLocaleString('es-CL')}
-                    </TableCell>
-                    <TableCell align="right" className="font-mono text-red-700 dark:text-rose-400 font-semibold">
-                      -{churchCurrency} {fm.totalExpense.toLocaleString('es-CL')}
-                    </TableCell>
-                    <TableCell align="right" className="font-mono font-bold text-slate-900 dark:text-white">
-                      {churchCurrency} {balance.toLocaleString('es-CL')}
+                  <TableRow key={month.financialMonthId}>
+                    <TableCell className="font-bold text-slate-900 dark:text-white capitalize">
+                      {getMonthName(month)}
                     </TableCell>
                     <TableCell align="center">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase flex items-center justify-center gap-1 w-24 mx-auto ${
-                          isClosed
-                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700'
-                            : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800'
-                        }`}
+                      <Badge
+                        variant={month.closed ? 'neutral' : 'success'}
+                        size="sm"
+                        icon={
+                          month.closed ? (
+                            <Lock className="w-3 h-3" />
+                          ) : (
+                            <Unlock className="w-3 h-3" />
+                          )
+                        }
                       >
-                        {isClosed ? (
-                          <>
-                            <Lock className="w-3 h-3 text-slate-600" /> Cerrado
-                          </>
-                        ) : (
-                          <>
-                            <Unlock className="w-3 h-3 text-emerald-600" /> Abierto
-                          </>
-                        )}
-                      </span>
+                        {month.closed ? text.monthClosed : text.monthOpen}
+                      </Badge>
                     </TableCell>
-                    <TableCell align="center" className="text-[11px] text-slate-500">
-                      {fm.closedBy || '—'}
+                    <TableCell align="center" className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {month.closedBy || '—'}
+                      {month.closedAt && (
+                        <div className="font-mono tabular-nums">
+                          {formatDateDDMMYYYY(month.closedAt)}
+                        </div>
+                      )}
                     </TableCell>
                     <TableCell align="center">
                       <Button
                         type="button"
-                        variant={isClosed ? 'outline' : 'primary'}
+                        variant={month.closed ? 'outline' : 'success'}
                         size="xs"
-                        onClick={() => onToggleMonthStatus(fm.id)}
-                        className="px-3"
+                        isLoading={isToggling}
+                        onClick={() => void handleToggleMonthStatus(month)}
                       >
-                        {isClosed ? 'Reabrir Mes' : 'Cerrar Mes'}
+                        {month.closed ? text.reopenMonth : text.closeMonth}
                       </Button>
                     </TableCell>
                   </TableRow>
@@ -107,8 +196,8 @@ export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
               })}
             </TableBody>
           </Table>
-        </div>
-      </div>
+        )}
+      </DataTable>
     </div>
   );
 };
