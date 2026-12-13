@@ -22,6 +22,12 @@ import { ConceptType, FilterFinancialConceptRequest, StatementCategory } from '.
 
 export const FinancialConfigurationPage: React.FC = () => {
   const [conceptFilters, setConceptFilters] = useState<FilterFinancialConceptRequest>({});
+  const currentYear = new Date().getFullYear();
+  const [financialMonthsYear, setFinancialMonthsYear] = useState(currentYear);
+  const financialMonthYears = Array.from(
+    { length: 7 },
+    (_, index) => currentYear + 1 - index,
+  );
   const saveConceptMutation = useSaveFinancialConceptMutation();
   const createCostCenterMutation = useCreateCostCenterMutation();
   const updateCostCenterMutation = useUpdateCostCenterMutation();
@@ -31,7 +37,6 @@ export const FinancialConfigurationPage: React.FC = () => {
   const deleteAvailabilityAccountMutation = useDeleteAvailabilityAccountMutation();
   const createStaticPixMutation = useCreateStaticFinancialConceptPixMutation();
   const church = useGloriaStore((s) => s.church);
-  const financialMonthsYear = new Date().getFullYear();
   const {
     data: financialMonths = [],
     isLoading: financialMonthsLoading,
@@ -141,6 +146,8 @@ export const FinancialConfigurationPage: React.FC = () => {
       isUpdatingCostCenter={updateCostCenterMutation.isPending}
       financialMonths={financialMonths}
       financialMonthsYear={financialMonthsYear}
+      financialMonthYears={financialMonthYears}
+      onFinancialMonthsYearChange={setFinancialMonthsYear}
       financialMonthsLoading={financialMonthsLoading}
       financialMonthsError={financialMonthsError}
       onRetryFinancialMonths={() => void refetchFinancialMonths()}

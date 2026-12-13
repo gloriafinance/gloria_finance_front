@@ -79,6 +79,8 @@ interface FinancialConfigurationViewProps {
   isUpdatingCostCenter: boolean;
   financialMonths: FinancialMonthApiRecord[];
   financialMonthsYear: number;
+  financialMonthYears: number[];
+  onFinancialMonthsYearChange: (year: number) => void;
   financialMonthsLoading: boolean;
   financialMonthsError: unknown;
   onRetryFinancialMonths: () => void;
@@ -124,6 +126,8 @@ export const FinancialConfigurationView: React.FC<
   isUpdatingCostCenter,
   financialMonths,
   financialMonthsYear,
+  financialMonthYears,
+  onFinancialMonthsYearChange,
   financialMonthsLoading,
   financialMonthsError,
   onRetryFinancialMonths,
@@ -242,8 +246,11 @@ export const FinancialConfigurationView: React.FC<
 
       {subTab === 'months' && (
         <FinancialMonthsTab
+          key={financialMonthsYear}
           financialMonths={financialMonths}
           year={financialMonthsYear}
+          availableYears={financialMonthYears}
+          onYearChange={onFinancialMonthsYearChange}
           isLoading={financialMonthsLoading}
           error={financialMonthsError}
           onRetry={onRetryFinancialMonths}

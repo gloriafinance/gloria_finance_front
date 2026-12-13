@@ -8,7 +8,9 @@ import {
   Button,
   DataTable,
   EmptyState,
+  FormField,
   LoadingState,
+  Select,
   Table,
   TableBody,
   TableCell,
@@ -20,6 +22,8 @@ import {
 interface FinancialMonthsTabProps {
   financialMonths: FinancialMonthApiRecord[];
   year: number;
+  availableYears: number[];
+  onYearChange: (year: number) => void;
   isLoading: boolean;
   error: unknown;
   onRetry: () => void;
@@ -30,6 +34,8 @@ interface FinancialMonthsTabProps {
 export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
   financialMonths,
   year,
+  availableYears,
+  onYearChange,
   isLoading,
   error,
   onRetry,
@@ -73,9 +79,21 @@ export const FinancialMonthsTab: React.FC<FinancialMonthsTabProps> = ({
           {text.monthsSubtitle}
         </p>
       </div>
-      <Badge variant="purple" size="sm">
-        {text.fiscalYear}: {year}
-      </Badge>
+      <div className="w-full sm:w-44">
+        <FormField label={text.fiscalYear} htmlFor="financial-month-year">
+          <Select
+            id="financial-month-year"
+            aria-label={text.fiscalYear}
+            sizeVariant="sm"
+            value={String(year)}
+            options={availableYears.map((availableYear) => ({
+              value: String(availableYear),
+              label: String(availableYear),
+            }))}
+            onChange={(event) => onYearChange(Number(event.target.value))}
+          />
+        </FormField>
+      </div>
     </div>
   );
 
