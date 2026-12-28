@@ -349,7 +349,7 @@ export const Header: React.FC<HeaderProps> = ({
               icon={<Plus className="w-4 h-4 stroke-[3]" />}
               onClick={() => handleOpenAddRecord()}
             >
-              <span>{t.common.newRecord}</span>
+              <span className="hidden sm:inline">{t.common.newRecord}</span>
             </Button>
           )}
         </div>
