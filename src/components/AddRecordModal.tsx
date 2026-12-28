@@ -6,7 +6,7 @@ import {
   FileSpreadsheet,
   FileText,
 } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useTranslation } from "../i18n/useTranslation";
 import { CurrencyFormatter, isManualRecordDate, manualRecordAmountInput } from "../lib/formatters";
 import type { ChurchTenant } from "../types/gloria";
@@ -58,6 +58,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState<boolean>(false);
 
   // UI state
+  const submitting = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -167,14 +168,21 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     setFilePreviewUrl(null);
     setValidationError(null);
     setSuccessMessage(null);
+    submitting.current = false;
     setIsSubmitting(false);
+  };
+
+  const closeIfIdle = () => {
+    if (submitting.current) return;
+    resetForm();
+    onClose();
   };
 
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setValidationError(null);
-    if (catalogUnavailable || isSubmitting) return;
+    if (catalogUnavailable || submitting.current) return;
 
     // 1. Validation matching FormFinancialRecordValidator (gloria_finance_front)
     if (!isManualRecordDate(date)) {
@@ -202,6 +210,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
       return;
     }
 
+    submitting.current = true;
     try {
       setIsSubmitting(true);
       const payload: CreateFinancialRecordDto = {
@@ -223,6 +232,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     } catch (err: any) {
       const errMsg = err?.message === "AUTH_REQUIRED" ? t.addRecord.errGenericSave : err?.message || t.addRecord.errGenericSave;
       setValidationError(errMsg);
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };
@@ -233,20 +243,15 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     <>
       <Modal
         isOpen={isOpen}
-        onClose={() => {
-          resetForm();
-          onClose();
-        }}
+        onClose={closeIfIdle}
+        closeOnEsc={!isSubmitting}
         size="lg"
       >
         <Modal.Header
           title={t.addRecord.title}
           subtitle={church.name || "Gloria Finance ERP"}
           icon={<FileSpreadsheet className="w-5 h-5" />}
-          onClose={() => {
-            resetForm();
-            onClose();
-          }}
+          onClose={isSubmitting ? undefined : closeIfIdle}
         />
 
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
@@ -386,10 +391,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
               variant="outline"
               size="md"
               disabled={isSubmitting}
-              onClick={() => {
-                resetForm();
-                onClose();
-              }}
+              onClick={closeIfIdle}
             >
               {t.common.cancel}
             </Button>

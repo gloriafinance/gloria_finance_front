@@ -14,7 +14,7 @@ import {
 } from '../hooks/useFinancialRecordsApiQueries';
 import { useDashboardAvailabilityAccountsQuery } from '../hooks/useDashboardApiQueries';
 import { BankAccount } from '../types/gloria';
-import { resolveCurrencySymbol } from '../lib/formatters';
+import { isManualRecordCurrency, resolveCurrencySymbol } from '../lib/formatters';
 
 export const RootLayout: React.FC = () => {
   const isDarkMode = useGloriaStore((s) => s.isDarkMode);
@@ -67,7 +67,7 @@ export const RootLayout: React.FC = () => {
     typeof account.availabilityAccountId === 'string' && account.availabilityAccountId.length > 0 &&
     account.availabilityAccountId.trim() === account.availabilityAccountId &&
     typeof account.accountName === 'string' && account.accountName.trim().length > 0 &&
-    typeof account.symbol === 'string' && account.symbol.length > 0 && account.symbol.trim() === account.symbol &&
+    isManualRecordCurrency(account.symbol) &&
     ['BANK', 'CASH', 'WALLET'].includes(account.accountType)
   ).map((account) => ({
     id: account.availabilityAccountId, name: account.accountName,

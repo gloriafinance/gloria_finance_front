@@ -48,3 +48,23 @@ rolling release is safe.
 This branch does not open a pull request, publish a preview or trigger a
 deployment. Development tests use synthetic records and local/stubbed HTTP
 only; no production operation has been performed.
+
+The modal rejects another submission and remains open while an API result is
+pending. This is a client-side guard, not server idempotency: a lost response
+does not prove that no record was committed. Verify the ledger before manually
+retrying an uncertain operation.
+
+## Local regression checks
+
+Run `bun test`, `npx tsc --noEmit`, and `npm run build` with
+`GLORIA_API_BASE_URL=http://127.0.0.1:1` and
+`GLORIA_PUBLIC_APP_URL=http://127.0.0.1:1`. The optional real Chromium
+regression (`test/manual-record-browser.mjs`) uses a synthetic form fixture:
+in another terminal run `npx vite --host 127.0.0.1 --port 38168 --strictPort`
+with those same local environment variables. Point `PLAYWRIGHT_CORE_MODULE`
+at an externally installed Playwright Core module (tested 1.58.2) and
+`CHROMIUM_EXECUTABLE` at a local Chromium binary, then run
+`node test/manual-record-browser.mjs`. Optional `CHROMIUM_ARGS` is a JSON
+array of local browser launch arguments. No browser dependencies are added to
+the app. It blocks requests to any destination except loopback and tests the
+real modal's currency switches and pending-submit guard.

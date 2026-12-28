@@ -315,11 +315,17 @@ export function decimalNumberLiteral(value: number): string {
   return digits.slice(0, position) + "." + digits.slice(position);
 }
 
+// Only the known API currency symbols and existing explicit fiat aliases.
+export function isManualRecordCurrency(symbol: unknown): symbol is string {
+  return typeof symbol === "string" &&
+    (CurrencyFormatter.fiatCurrencySymbols.includes(symbol) || ["g", "S", "₿"].includes(symbol));
+}
+
 export function manualRecordAmountInput(value: string, symbol: string): {
   formatted: string;
   amount: number | null;
 } {
-  if (/[^\d.,]/.test(value)) return { formatted: value, amount: null };
+  if (!isManualRecordCurrency(symbol) || /[^\d.,]/.test(value)) return { formatted: value, amount: null };
   const digits = value.replace(/\D/g, "");
   if (!digits) return { formatted: "", amount: null };
   const scale = CurrencyFormatter.getPlaceholder(symbol).split(/[.,]/)[1].length;
