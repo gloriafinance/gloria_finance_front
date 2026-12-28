@@ -1150,6 +1150,8 @@ export interface Translations {
     errConceptRequired: string;
     errAccountRequired: string;
     errAmountPositive: string;
+    errCostCenterRequired: string;
+    errCatalogUnavailable: string;
     errDescriptionRequired: string;
     errVoucherRequired: string;
     errFileSize: string;
@@ -3004,6 +3006,8 @@ export const translations: Record<SupportedLang, Translations> = {
       errConceptRequired: "Selecione um conceito financeiro.",
       errAccountRequired: "Selecione uma conta de disponibilidade.",
       errAmountPositive: "Informe um valor maior que zero.",
+      errCostCenterRequired: "Selecione um centro de custo ativo.",
+      errCatalogUnavailable: "Os cadastros financeiros ativos não estão disponíveis.",
       errDescriptionRequired: "A descrição é obrigatória.",
       errVoucherRequired:
         "O comprovante bancário é obrigatório para contas bancárias.",
@@ -4940,6 +4944,8 @@ export const translations: Record<SupportedLang, Translations> = {
       errConceptRequired: "Seleccione un concepto financiero.",
       errAccountRequired: "Seleccione una cuenta de disponibilidad.",
       errAmountPositive: "Ingrese un monto mayor a cero.",
+      errCostCenterRequired: "Seleccione un centro de costo activo.",
+      errCatalogUnavailable: "Los catálogos financieros activos no están disponibles.",
       errDescriptionRequired: "La descripción es obligatoria.",
       errVoucherRequired:
         "El comprobante bancario es obligatorio para cuentas bancarias.",
@@ -6862,6 +6868,8 @@ export const translations: Record<SupportedLang, Translations> = {
       errConceptRequired: "Select a financial concept.",
       errAccountRequired: "Select an availability account.",
       errAmountPositive: "Enter an amount greater than zero.",
+      errCostCenterRequired: "Select an active cost center.",
+      errCatalogUnavailable: "Active financial catalogs are unavailable.",
       errDescriptionRequired: "Description is required.",
       errVoucherRequired: "Bank voucher is required for bank accounts.",
       errFileSize: "Selected file exceeds the 10 MB limit.",

@@ -6,7 +6,7 @@
  * - PATCH /api/v1/finance/financial-record/cancel/{financialRecordId}
  */
 import { buildApiUrl } from "../lib/apiConfig";
-import { formatToApiDate } from "../lib/formatters";
+import { decimalNumberLiteral, formatToApiDate, isManualRecordDate } from "../lib/formatters";
 import { gloriaApiFetch } from "./dashboardApiService";
 
 import { useAuthStore } from "../store/useAuthStore";
@@ -64,40 +64,13 @@ export interface ApiFinancialRecordItem {
 }
 
 export interface CreateFinancialRecordDto {
-  churchId: string;
   amount: number;
-  date: string; // ISO date-time
-  description: string;
+  date: string; // YYYY-MM-DD
   financialConceptId: string;
   availabilityAccountId: string;
+  description?: string;
   costCenterId?: string;
-  source: "MANUAL" | "AUTO" | "IMPORTED";
-  status: "PENDING" | "CLEARED" | "RECONCILED" | "VOID";
-  createdBy: string;
-  voucher?: string;
-  bankingOperation?: {
-    churchId: string;
-    amount: number;
-    description: string;
-    date: string;
-    financialRecordType:
-      | "INCOME"
-      | "OUTGO"
-      | "PURCHASE"
-      | "TRANSFER"
-      | "REVERSAL";
-    source: "MANUAL" | "AUTO" | "IMPORTED";
-    status: "PENDING" | "CLEARED" | "RECONCILED" | "VOID";
-    financialConcept: any;
-    costCenter?: any;
-    availabilityAccount?: any;
-    createdBy: string;
-    voucher?: string;
-    reference?: {
-      type: string;
-      entityId: string;
-    };
-  };
+  file?: File;
 }
 
 export interface CreateFinancialRecordResponse {
@@ -152,24 +125,39 @@ export const FinancialRecordsApiService = {
    * Soporta tanto JSON directo como FormData cuando se adjunta un archivo/comprobante (file)
    */
   async createRecord(
-    payload: CreateFinancialRecordDto | FormData,
+    payload: CreateFinancialRecordDto,
   ): Promise<CreateFinancialRecordResponse> {
-    if (payload instanceof FormData) {
-      return gloriaApiFetch<CreateFinancialRecordResponse>(
-        "/api/v1/finance/financial-record",
-        {
-          method: "POST",
-          body: payload,
-        },
-      );
+    if (!useAuthStore.getState().token) throw new Error("AUTH_REQUIRED");
+
+    const { amount, date, financialConceptId, availabilityAccountId, description, costCenterId, file } = payload;
+    const exactId = (id: string) => typeof id === "string" && id.length > 0 && id.trim() === id;
+    if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0 ||
+        !isManualRecordDate(date) || !exactId(financialConceptId) || !exactId(availabilityAccountId) ||
+        (costCenterId !== undefined && !exactId(costCenterId)) ||
+        (description !== undefined && typeof description !== "string") ||
+        (file !== undefined && !(file instanceof File))) {
+      throw new Error("INVALID_MANUAL_RECORD");
+    }
+
+    const fields = { amount, date, financialConceptId, availabilityAccountId, description, costCenterId };
+    let body: string | FormData;
+    if (file) {
+      const form = new FormData();
+      form.append("amount", decimalNumberLiteral(amount));
+      form.append("date", date);
+      form.append("financialConceptId", financialConceptId);
+      form.append("availabilityAccountId", availabilityAccountId);
+      if (description !== undefined) form.append("description", description);
+      if (costCenterId !== undefined) form.append("costCenterId", costCenterId);
+      form.append("file", file);
+      body = form;
+    } else {
+      body = JSON.stringify(fields);
     }
 
     return gloriaApiFetch<CreateFinancialRecordResponse>(
       "/api/v1/finance/financial-record",
-      {
-        method: "POST",
-        body: JSON.stringify(payload),
-      },
+      { method: "POST", body },
     );
   },
 
