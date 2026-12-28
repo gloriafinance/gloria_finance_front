@@ -386,6 +386,22 @@ export function getLocaleForSymbol(currencyOrSymbol?: string): string {
   }
 }
 
+/** Format the account movement date from the canonical backend UTC ISO timestamp. */
+export function formatAccountLastUpdate(
+  value: string | null,
+  locale: string
+): string | null {
+  if (typeof value !== "string") return null;
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime()) || date.toISOString() !== value) {
+    return null;
+  }
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(date);
+}
+
 export function formatDateDDMMYYYY(dateStr?: string | null): string {
   if (!dateStr) return "—";
   const str = String(dateStr).trim();

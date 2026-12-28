@@ -181,7 +181,7 @@ export interface ApiAvailabilityAccount {
   balance: number;
   active: boolean;
   accountType: 'BANK' | 'CASH' | 'WALLET' | 'INVESTMENT' | string;
-  lastMove?: string;
+  lastUpdate: string | null;
   createdAt?: string;
   symbol: string;
   source?: {
