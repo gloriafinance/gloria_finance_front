@@ -52,9 +52,9 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
 }) => {
   return (
     <div
-      className={`px-6 py-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4 shrink-0 bg-white dark:bg-slate-900 ${className}`}
+      className={`px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 sm:gap-4 shrink-0 bg-white dark:bg-slate-900 ${className}`}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         {onBack && (
           <button
             type="button"
@@ -73,12 +73,12 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
         )}
         <div className="min-w-0">
           {title && (
-            <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight truncate">
+            <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight break-words">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
               {subtitle}
             </p>
           )}
