@@ -40,8 +40,8 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
   return (
     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs space-y-4 font-sans">
       {/* Header with Title and Mode Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-3">
-        <div className="space-y-0.5">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80 pb-3">
+        <div className="min-w-0 max-w-full space-y-0.5">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-[#462371] dark:text-purple-400" />
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -53,9 +53,9 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
           {/* Mode toggle */}
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-xs font-semibold">
+          <div className="inline-flex max-w-full flex-wrap p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700/60 text-xs font-semibold">
             <Button
               type="button"
               variant={chartMode === 'bars' ? 'outline' : 'ghost'}
@@ -131,7 +131,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
         {chartMode === 'bars' ? (
           /* Mode 1: Side-by-side grouped bars */
           <div className="space-y-3">
-            <div className="h-56 flex items-end justify-between gap-1 sm:gap-2 xl:gap-6 pt-6 px-2 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="relative h-56 flex items-end justify-between gap-1 sm:gap-2 xl:gap-6 pt-6 px-2 border-b border-slate-200/80 dark:border-slate-800">
               {data.map((item, idx) => {
                 const incomeHeight = Math.max(12, Math.round((item.income / maxBarValue) * 160));
                 const expenseHeight = Math.max(12, Math.round((item.expense / maxBarValue) * 160));
@@ -142,11 +142,11 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                     key={item.monthKey}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
-                    className="flex-1 min-w-0 flex flex-col items-center justify-end h-full relative cursor-pointer group"
+                    className="flex-1 min-w-0 flex flex-col items-center justify-end h-full cursor-pointer group"
                   >
                     {/* Hover Tooltip */}
                     {isHovered && (
-                      <div className="absolute -top-12 z-30 bg-slate-900 text-white text-[10px] font-mono py-1 px-2.5 rounded-lg shadow-lg pointer-events-none whitespace-nowrap animate-fade-in flex items-center gap-2">
+                      <div className="absolute left-1/2 top-0 z-30 w-max max-w-full -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono py-1 px-2.5 rounded-lg shadow-lg pointer-events-none animate-fade-in flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
                         <span className="text-emerald-400 font-bold">+{formatMoney(item.income)}</span>
                         <span>·</span>
                         <span className="text-rose-400 font-bold">-{formatMoney(item.expense)}</span>
@@ -221,11 +221,11 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                     key={item.monthKey}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
-                    className="flex-1 min-w-0 flex flex-col items-center justify-center h-full relative cursor-pointer group"
+                    className="flex-1 min-w-0 flex flex-col items-center justify-center h-full cursor-pointer group"
                   >
                     {/* Hover Tooltip */}
                     {isHovered && (
-                      <div className="absolute top-2 z-30 bg-slate-900 text-white text-[10px] font-mono py-1 px-2.5 rounded-lg shadow-lg pointer-events-none whitespace-nowrap animate-fade-in flex items-center gap-1.5">
+                      <div className="absolute left-1/2 top-2 z-30 w-max max-w-full -translate-x-1/2 bg-slate-900 text-white text-[10px] font-mono py-1 px-2.5 rounded-lg shadow-lg pointer-events-none animate-fade-in flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
                         <span>{item.fullLabel}:</span>
                         <strong className={isPositive ? 'text-emerald-400' : 'text-rose-400'}>
                           {isPositive ? '+' : ''}
@@ -235,7 +235,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                     )}
 
                     {/* Column from Zero line */}
-                    <div className="h-full w-full flex flex-col justify-center items-center">
+                    <div className="relative h-full w-full flex flex-col justify-center items-center">
                       {isPositive ? (
                         <div className="flex flex-col items-center justify-end h-1/2 w-full pb-0.5">
                           <div
@@ -265,18 +265,17 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                       ) : (
                         <div className="h-1/2 w-full" />
                       )}
+                      {/* Month Label */}
+                      <span
+                        className={`text-[10px] sm:text-xs whitespace-nowrap mt-2 transition-colors font-medium absolute bottom-1 ${
+                          isHovered
+                            ? 'font-bold text-[#462371] dark:text-purple-400'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {item.shortLabel}
+                      </span>
                     </div>
-
-                    {/* Month Label */}
-                    <span
-                      className={`text-[10px] sm:text-xs whitespace-nowrap mt-2 transition-colors font-medium absolute bottom-1 ${
-                        isHovered
-                          ? 'font-bold text-[#462371] dark:text-purple-400'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
-                      {item.shortLabel}
-                    </span>
                   </div>
                 );
               })}
