@@ -21,6 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import React from "react";
+import { useMountEffect } from "../hooks/use-mount-effect";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAccountsPayableQuery } from "../hooks/useAccountPayableApiQueries";
 import { useChurchProfileQuery } from "../hooks/useChurchProfileQuery";
@@ -126,6 +127,17 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   const isSidebarCollapsed = useGloriaStore((s) => s.isSidebarCollapsed);
   const toggleSidebar = useGloriaStore((s) => s.toggleSidebar);
   const setSidebarCollapsed = useGloriaStore((s) => s.setSidebarCollapsed);
+
+  useMountEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && window.matchMedia("(max-width: 767px)").matches) {
+        setSidebarCollapsed(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  });
 
   // Dedicated Auth & Session Store
   const currentUser = useAuthStore((s) => s.currentUser);
@@ -311,11 +323,6 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
       )}
       <aside
       id="gloria-sidebar-navigation"
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
-          setSidebarCollapsed(true);
-        }
-      }}
       className={`${
         isSidebarCollapsed
           ? "w-20 max-md:hidden"
