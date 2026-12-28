@@ -101,12 +101,12 @@ export const RootLayout: React.FC = () => {
   const closeAssistant = useGloriaStore((s) => s.closeAssistant);
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-canvas dark:bg-canvas-dark text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased transition-colors duration-200">
+    <div className="h-screen w-full max-w-full overflow-hidden bg-canvas dark:bg-canvas-dark text-slate-800 dark:text-slate-100 flex flex-col font-sans antialiased transition-colors duration-200">
       {/* Top Header */}
       <Header />
 
       {/* Main Workspace with 100% full-height sidebar and independent scrollable outlet */}
-      <div className="flex flex-1 min-h-0 overflow-hidden">
+      <div className="relative flex flex-1 min-h-0 overflow-hidden">
         {/* Left Navigation Sidebar - 100% height of the remaining viewport */}
         <Sidebar />
 

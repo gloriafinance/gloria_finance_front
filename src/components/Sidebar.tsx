@@ -21,6 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import React from "react";
+import { useMountEffect } from "../hooks/use-mount-effect";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAccountsPayableQuery } from "../hooks/useAccountPayableApiQueries";
 import { useChurchProfileQuery } from "../hooks/useChurchProfileQuery";
@@ -125,6 +126,18 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   const openAssistant = useGloriaStore((s) => s.openAssistant);
   const isSidebarCollapsed = useGloriaStore((s) => s.isSidebarCollapsed);
   const toggleSidebar = useGloriaStore((s) => s.toggleSidebar);
+  const setSidebarCollapsed = useGloriaStore((s) => s.setSidebarCollapsed);
+
+  useMountEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && window.matchMedia("(max-width: 767px)").matches) {
+        setSidebarCollapsed(true);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  });
 
   // Dedicated Auth & Session Store
   const currentUser = useAuthStore((s) => s.currentUser);
@@ -282,6 +295,11 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
       props.onSelectTab(item.id);
     }
     navigate(item.path);
+
+    // Close the mobile drawer after navigation without changing desktop collapse state.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setSidebarCollapsed(true);
+    }
   };
 
   const handleLogout = () => {
@@ -291,9 +309,24 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   };
 
   return (
-    <aside
-      className={`${
-        isSidebarCollapsed ? "w-20" : "w-64"
+    <>
+      {!isSidebarCollapsed && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          aria-label={t.sidebar.collapseSidebar}
+          title={t.sidebar.collapseSidebar}
+          onClick={toggleSidebar}
+          className="md:hidden absolute inset-0 z-20 rounded-none p-0 bg-slate-950/30 hover:bg-slate-950/30"
+        />
+      )}
+      <aside
+        id="gloria-sidebar-navigation"
+        className={`${
+        isSidebarCollapsed
+          ? "w-20 max-md:hidden"
+          : "w-64 max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:shadow-2xl"
       } bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex flex-col h-full border-r border-slate-200/80 dark:border-slate-800 shrink-0 select-none transition-all duration-300 ease-in-out relative z-30`}
     >
       {/* 1. Active Tenant Presentation (Dynamic Church Session) */}
@@ -558,5 +591,6 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
         </div>
       )}
     </aside>
+    </>
   );
 };
