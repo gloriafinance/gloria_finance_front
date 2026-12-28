@@ -131,7 +131,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
         {chartMode === 'bars' ? (
           /* Mode 1: Side-by-side grouped bars */
           <div className="space-y-3">
-            <div className="h-56 flex items-end justify-between gap-2 sm:gap-6 pt-6 px-2 border-b border-slate-200/80 dark:border-slate-800">
+            <div className="h-56 flex items-end justify-between gap-1 sm:gap-2 xl:gap-6 pt-6 px-2 border-b border-slate-200/80 dark:border-slate-800">
               {data.map((item, idx) => {
                 const incomeHeight = Math.max(12, Math.round((item.income / maxBarValue) * 160));
                 const expenseHeight = Math.max(12, Math.round((item.expense / maxBarValue) * 160));
@@ -142,7 +142,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                     key={item.monthKey}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
-                    className="flex-1 flex flex-col items-center justify-end h-full relative cursor-pointer group"
+                    className="flex-1 min-w-0 flex flex-col items-center justify-end h-full relative cursor-pointer group"
                   >
                     {/* Hover Tooltip */}
                     {isHovered && (
@@ -158,7 +158,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                       {/* Income Bar */}
                       <div
                         style={{ height: `${incomeHeight}px` }}
-                        className={`w-3.5 sm:w-6 rounded-t-md transition-all duration-300 ${
+                        className={`w-full min-w-0 max-w-3.5 sm:max-w-6 rounded-t-md transition-all duration-300 ${
                           isHovered
                             ? 'bg-[#3bd501] shadow-md shadow-[#3bd501]/30'
                             : 'bg-[#3bd501]/90 dark:bg-[#3bd501]/80'
@@ -168,7 +168,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                       {/* Expense Bar */}
                       <div
                         style={{ height: `${expenseHeight}px` }}
-                        className={`w-3.5 sm:w-6 rounded-t-md transition-all duration-300 ${
+                        className={`w-full min-w-0 max-w-3.5 sm:max-w-6 rounded-t-md transition-all duration-300 ${
                           isHovered
                             ? 'bg-rose-500 shadow-md shadow-rose-500/20'
                             : 'bg-slate-300 dark:bg-slate-700'
@@ -179,7 +179,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
 
                     {/* Month Label */}
                     <span
-                      className={`text-xs mt-2 transition-colors font-medium ${
+                      className={`text-[10px] sm:text-xs whitespace-nowrap mt-2 transition-colors font-medium ${
                         isHovered
                           ? 'font-bold text-[#462371] dark:text-purple-400'
                           : 'text-slate-500 dark:text-slate-400'
@@ -193,7 +193,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
             </div>
 
             {/* Legend */}
-            <div className="flex items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-xs bg-[#3bd501]" />
                 <span className="font-medium">Receitas Operacionais</span>
@@ -207,7 +207,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
         ) : (
           /* Mode 2: Net Surplus / Deficit Area & Flow */
           <div className="space-y-3">
-            <div className="h-56 flex items-center justify-between gap-2 sm:gap-6 px-2 relative border-b border-slate-200/80 dark:border-slate-800">
+            <div className="h-56 flex items-center justify-between gap-1 sm:gap-2 xl:gap-6 px-2 relative border-b border-slate-200/80 dark:border-slate-800">
               {/* Zero baseline */}
               <div className="absolute left-0 right-0 top-1/2 border-t border-dashed border-slate-300 dark:border-slate-700 pointer-events-none" />
 
@@ -221,7 +221,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                     key={item.monthKey}
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
-                    className="flex-1 flex flex-col items-center justify-center h-full relative cursor-pointer group"
+                    className="flex-1 min-w-0 flex flex-col items-center justify-center h-full relative cursor-pointer group"
                   >
                     {/* Hover Tooltip */}
                     {isHovered && (
@@ -240,7 +240,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                         <div className="flex flex-col items-center justify-end h-1/2 w-full pb-0.5">
                           <div
                             style={{ height: `${barHeight}px` }}
-                            className={`w-6 sm:w-10 rounded-t-md transition-all ${
+                            className={`w-full max-w-6 sm:max-w-10 rounded-t-md transition-all ${
                               isHovered
                                 ? 'bg-[#3bd501] shadow-md shadow-[#3bd501]/30'
                                 : 'bg-[#3bd501]/90 dark:bg-[#3bd501]/80'
@@ -255,7 +255,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
                         <div className="flex flex-col items-center justify-start h-1/2 w-full pt-0.5">
                           <div
                             style={{ height: `${barHeight}px` }}
-                            className={`w-6 sm:w-10 rounded-b-md transition-all ${
+                            className={`w-full max-w-6 sm:max-w-10 rounded-b-md transition-all ${
                               isHovered
                                 ? 'bg-rose-500 shadow-md shadow-rose-500/20'
                                 : 'bg-rose-600/90 dark:bg-rose-500/80'
@@ -269,7 +269,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
 
                     {/* Month Label */}
                     <span
-                      className={`text-xs mt-2 transition-colors font-medium absolute bottom-1 ${
+                      className={`text-[10px] sm:text-xs whitespace-nowrap mt-2 transition-colors font-medium absolute bottom-1 ${
                         isHovered
                           ? 'font-bold text-[#462371] dark:text-purple-400'
                           : 'text-slate-500 dark:text-slate-400'
@@ -283,7 +283,7 @@ export const DashboardFinancialCharts: React.FC<DashboardFinancialChartsProps> =
             </div>
 
             {/* Legend */}
-            <div className="flex items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400 pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-xs bg-[#3bd501]" />
                 <span className="font-medium">Superávit (Resultado Positivo)</span>
