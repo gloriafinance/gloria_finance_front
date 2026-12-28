@@ -16,6 +16,7 @@ import type { ApiAvailabilityAccount } from '../../services/dashboardApiService'
 import { useTranslation } from '../../i18n/useTranslation';
 import {
   formatCurrency,
+  formatAccountLastUpdate,
   getCurrencySymbol,
   getLocaleForSymbol,
   isSameCurrency,
@@ -230,15 +231,6 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
     );
   };
 
-  const formatDate = (value?: string) => {
-    if (!value) return null;
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return null;
-    return new Intl.DateTimeFormat(currentLang, { dateStyle: 'medium' }).format(
-      date
-    );
-  };
-
   const renderAccountMeta = (account: ApiAvailabilityAccount) => {
     const instruction = account.source?.bankInstruction;
     const parts: string[] = [];
@@ -340,7 +332,10 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
             const symbol = resolveCurrencySymbol(account.symbol || baseSymbol);
             const isForeignCurrency = !isSameCurrency(symbol, baseSymbol);
             const meta = renderAccountMeta(account);
-            const lastMove = formatDate(account.lastMove);
+            const lastUpdate = formatAccountLastUpdate(
+              account.lastUpdate,
+              currentLang
+            );
 
             return (
               <article
@@ -396,11 +391,9 @@ export const AccountsTab: React.FC<AccountsTabProps> = ({
                   )}
                 </div>
 
-                {lastMove && (
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {text.accountsLastMove}: {lastMove}
-                  </p>
-                )}
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {text.accountsLastMove}: {lastUpdate ?? '—'}
+                </p>
 
                 <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
                   <Button
