@@ -95,6 +95,12 @@ const ChurchAvatar: React.FC<ChurchAvatarProps> = ({
 
   return (
     <div
+      id="gloria-sidebar-navigation"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+          setSidebarCollapsed(true);
+        }
+      }}
       className={`${sizeClass} bg-purple-50 dark:bg-purple-950/60 border border-purple-100 dark:border-purple-900/60 flex items-center justify-center text-[#462371] dark:text-purple-300 font-black font-gloria-title shrink-0 overflow-hidden ${className}`}
       onClick={onClick}
       title={title}
@@ -125,6 +131,7 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   const openAssistant = useGloriaStore((s) => s.openAssistant);
   const isSidebarCollapsed = useGloriaStore((s) => s.isSidebarCollapsed);
   const toggleSidebar = useGloriaStore((s) => s.toggleSidebar);
+  const setSidebarCollapsed = useGloriaStore((s) => s.setSidebarCollapsed);
 
   // Dedicated Auth & Session Store
   const currentUser = useAuthStore((s) => s.currentUser);
@@ -282,6 +289,11 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
       props.onSelectTab(item.id);
     }
     navigate(item.path);
+
+    // Close the mobile drawer after navigation without changing desktop collapse state.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setSidebarCollapsed(true);
+    }
   };
 
   const handleLogout = () => {
