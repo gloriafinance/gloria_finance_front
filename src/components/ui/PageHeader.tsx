@@ -22,9 +22,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs font-sans ${className}`}
+      className={`flex flex-col md:flex-row md:flex-wrap items-start md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs font-sans ${className}`}
     >
-      <div className="space-y-1">
+      <div className="min-w-0 max-w-full space-y-1">
         {eyebrow && (
           <span className="text-xs font-bold text-[#462371] dark:text-purple-400 uppercase tracking-wider block">
             {eyebrow}
@@ -53,7 +53,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       </div>
 
       {actions && (
-        <div className="flex items-center gap-2.5 w-full md:w-auto shrink-0 flex-wrap">
+        <div className="flex items-center gap-2.5 w-full md:w-auto min-w-0 max-w-full shrink-0 flex-wrap">
           {actions}
         </div>
       )}

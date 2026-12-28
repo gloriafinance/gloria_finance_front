@@ -75,6 +75,7 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
     <div className="space-y-4 font-sans">
       {/* 1. Standard Page Header */}
       <PageHeader
+        className="relative"
         eyebrow={t.sidebar.treasuryAccounting}
         title={t.records.title}
         subtitle={t.records.subtitle}
@@ -86,6 +87,8 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
                 variant="outline"
                 size="md"
                 onClick={onRefresh}
+                title={t.common.update}
+                aria-label={t.common.update}
                 disabled={isFetching}
                 icon={
                   <RefreshCw
@@ -102,7 +105,7 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
             )}
 
             {/* Export Dropdown */}
-            <div ref={menuRef} className="relative inline-block text-left">
+            <div ref={menuRef} className="sm:relative inline-block text-left">
               <Button
                 variant="outline"
                 size="md"
@@ -132,7 +135,7 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
                 <div
                   role="menu"
                   aria-orientation="vertical"
-                  className="absolute right-0 mt-2 w-60 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 z-50 animate-fade-in space-y-1 font-sans"
+                  className="absolute left-4 right-4 top-full mt-2 ml-auto max-w-60 sm:left-auto sm:right-0 sm:top-auto sm:w-60 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-xl p-1.5 z-50 animate-fade-in space-y-1 font-sans"
                 >
                   <Button
                     type="button"
@@ -141,7 +144,7 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
                     size="sm"
                     fullWidth
                     onClick={() => handleSelectFormat("csv")}
-                    className="group justify-start py-2"
+                    className="group justify-start py-2 [&>span]:min-w-0 [&>span]:shrink [&>span]:whitespace-normal"
                   >
                     <span className="flex items-center gap-2.5 text-left">
                       <span className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-200/60 dark:border-emerald-800/60 group-hover:scale-105 transition-transform">
@@ -164,7 +167,7 @@ export const RecordsHeader: React.FC<RecordsHeaderProps> = ({
                     size="sm"
                     fullWidth
                     onClick={() => handleSelectFormat("pdf")}
-                    className="group justify-start py-2"
+                    className="group justify-start py-2 [&>span]:min-w-0 [&>span]:shrink [&>span]:whitespace-normal"
                   >
                     <span className="flex items-center gap-2.5 text-left">
                       <span className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 border border-rose-200/60 dark:border-rose-800/60 group-hover:scale-105 transition-transform">

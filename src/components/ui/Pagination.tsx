@@ -34,10 +34,10 @@ export const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <div
-      className={`flex flex-col sm:flex-row items-center justify-between gap-4 py-3 px-4 text-xs font-sans text-slate-500 dark:text-slate-400 select-none ${className}`}
+      className={`flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3 sm:gap-4 py-3 px-4 text-xs font-sans text-slate-500 dark:text-slate-400 select-none ${className}`}
     >
       {/* Page indicator & total items */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         <span>
           {pageLabel} <strong className="text-slate-800 dark:text-slate-200">{currentPage}</strong> de{' '}
           <strong className="text-slate-800 dark:text-slate-200">{safeTotalPages}</strong>
@@ -49,11 +49,11 @@ export const Pagination: React.FC<PaginationProps> = ({
       </div>
 
       {/* Per page selector + Navigation buttons */}
-      <div className="flex items-center gap-4">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-center gap-2 sm:gap-4">
         {onItemsPerPageChange && (
           <div className="flex items-center gap-2">
             <span className="text-[11px] text-slate-500">{perPageLabel}</span>
-            <div className="w-20">
+            <div className="w-20 shrink-0">
               <Select
                 sizeVariant="sm"
                 value={String(itemsPerPage)}

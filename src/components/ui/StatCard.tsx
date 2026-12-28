@@ -78,23 +78,23 @@ export const StatCard: React.FC<StatCardProps> = ({
 
   return (
     <div
-      className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-3 font-sans ${className}`}
+      className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xs min-w-0 flex flex-col justify-between space-y-3 font-sans ${className}`}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1 min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1 min-w-0 flex-[1_1_10rem]">
           <span
-            className={`text-[10px] font-bold uppercase tracking-wider block truncate ${styles.labelText}`}
+            className={`text-[10px] font-bold uppercase tracking-wider block break-words ${styles.labelText}`}
           >
             {label}
           </span>
           <div
-            className={`text-xl sm:text-2xl font-black font-mono tracking-tight truncate ${valueClassName || styles.valueText}`}
+            className={`text-xl sm:text-2xl font-black font-mono tracking-tight [overflow-wrap:anywhere] ${valueClassName || styles.valueText}`}
           >
             {value}
           </div>
           {subtitle && (
             <span
-              className={`text-[11px] block truncate ${
+              className={`text-[11px] block break-words ${
                 subtitleHighlight
                   ? `${styles.iconText} font-semibold`
                   : 'text-slate-500 dark:text-slate-400'
@@ -105,7 +105,7 @@ export const StatCard: React.FC<StatCardProps> = ({
           )}
 
           {trend && (
-            <div className="flex items-center gap-1.5 pt-0.5 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
               <span
                 className={`inline-flex items-center gap-0.5 font-bold ${
                   trend.isPositive
@@ -124,7 +124,7 @@ export const StatCard: React.FC<StatCardProps> = ({
                 </span>
               </span>
               {trend.label && (
-                <span className="text-[11px] text-slate-400 dark:text-slate-500 truncate">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 break-words">
                   {trend.label}
                 </span>
               )}
@@ -133,7 +133,7 @@ export const StatCard: React.FC<StatCardProps> = ({
         </div>
 
         <div
-          className={`p-3 rounded-2xl shrink-0 flex items-center justify-center ${styles.iconBg} ${styles.iconText}`}
+          className={`p-3 rounded-2xl ml-auto shrink-0 flex items-center justify-center ${styles.iconBg} ${styles.iconText}`}
         >
           {icon}
         </div>
