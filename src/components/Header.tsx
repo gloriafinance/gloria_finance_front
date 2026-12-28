@@ -144,6 +144,8 @@ export const Header: React.FC<HeaderProps> = ({
                   : t.sidebar.collapseSidebar
               }
               aria-label="Toggle sidebar"
+              aria-expanded={!isSidebarCollapsed}
+              aria-controls="gloria-sidebar-navigation"
               className="h-8 w-8"
             />
 
