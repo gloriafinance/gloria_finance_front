@@ -111,7 +111,7 @@ export const RootLayout: React.FC = () => {
         <Sidebar />
 
         {/* Dynamic Page Outlet with independent vertical scrolling */}
-        <main className="flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden bg-canvas dark:bg-canvas-dark p-5 sm:p-7">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto bg-canvas dark:bg-canvas-dark p-5 sm:p-7">
           <Outlet />
         </main>
       </div>
