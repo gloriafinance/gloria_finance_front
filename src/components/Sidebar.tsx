@@ -293,7 +293,9 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   return (
     <aside
       className={`${
-        isSidebarCollapsed ? "w-20" : "w-64"
+        isSidebarCollapsed
+          ? "w-20 max-md:hidden"
+          : "w-64 max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:shadow-2xl"
       } bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex flex-col h-full border-r border-slate-200/80 dark:border-slate-800 shrink-0 select-none transition-all duration-300 ease-in-out relative z-30`}
     >
       {/* 1. Active Tenant Presentation (Dynamic Church Session) */}
