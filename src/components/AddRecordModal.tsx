@@ -5,87 +5,39 @@ import {
   CheckCircle2,
   FileSpreadsheet,
   FileText,
-  Layers,
-  Loader2,
-  X,
 } from "lucide-react";
-import React, { useMemo, useState } from "react";
-import { useMountEffect } from "../hooks/use-mount-effect";
+import React, { useMemo, useRef, useState } from "react";
 import { useTranslation } from "../i18n/useTranslation";
-import {
-  CurrencyFormatter,
-  cleanCurrency,
-  formatAmountInputMask,
-  isFiatCurrency,
-} from "../lib/formatters";
-import {
-  INITIAL_CONCEPTS,
-  INITIAL_COST_CENTERS,
-} from "../services/gloriaStore";
-import {
-  BankAccount,
-  ChurchTenant,
-  CostCenter,
-  FinancialConcept,
-  FinancialRecord,
-} from "../types/gloria";
+import { CurrencyFormatter, isManualRecordDate, manualRecordAmountInput } from "../lib/formatters";
+import type { ChurchTenant } from "../types/gloria";
+import type { CreateFinancialRecordDto, CreateFinancialRecordResponse } from "../services/financialRecordsApiService";
 import { VoucherUpload } from "./common/VoucherUpload";
 import { FinancialConceptSelect } from "./common/FinancialConceptSelect";
 import { Modal, FormField, Input, Select, Button } from "./ui";
 
-export interface CreateRecordSubmitPayload extends Omit<
-  FinancialRecord,
-  "id" | "status"
-> {
-  rawFile?: File | null;
-  status?: string;
-}
-
 interface AddRecordModalProps {
   isOpen: boolean;
   onClose: () => void;
-  accounts: BankAccount[];
+  accounts: { id: string; name: string; accountType: string; symbol: string }[];
   church: ChurchTenant;
-  concepts?: FinancialConcept[];
-  costCenters?: CostCenter[];
-  onSave: (record: CreateRecordSubmitPayload) => Promise<any> | void;
+  concepts: { id: string; name: string; type: string; description?: string }[];
+  costCenters: { id: string; name: string }[];
+  onSave: (record: CreateFinancialRecordDto) => Promise<CreateFinancialRecordResponse>;
 }
 
 export const AddRecordModal: React.FC<AddRecordModalProps> = ({
   isOpen,
   onClose,
-  accounts,
+  accounts: validAccounts,
   church,
-  concepts: propConcepts,
-  costCenters: propCostCenters,
+  concepts: availableConcepts,
+  costCenters,
   onSave,
 }) => {
   const { t, currentLang } = useTranslation();
 
   // Keep CurrencyFormatter in sync with active locale
   CurrencyFormatter.updateLocale(currentLang);
-
-  // 1. Concepts list: exclude PURCHASE concepts matching Gloria Finance (gloria_finance_front)
-  const availableConcepts = useMemo(() => {
-    const list =
-      propConcepts && propConcepts.length > 0 ? propConcepts : INITIAL_CONCEPTS;
-    return list.filter((c) => c.type !== "PURCHASE" && c.active !== false);
-  }, [propConcepts]);
-
-  // 2. Cost Centers list
-  const costCenters = useMemo(() => {
-    return propCostCenters && propCostCenters.length > 0
-      ? propCostCenters
-      : INITIAL_COST_CENTERS;
-  }, [propCostCenters]);
-
-  // 3. Availability Accounts list: exclude INVESTMENT accounts matching Gloria Finance
-  const validAccounts = useMemo(() => {
-    return accounts.filter((a) => {
-      const accType = (a.accountType || "").toUpperCase();
-      return accType !== "INVESTMENT";
-    });
-  }, [accounts]);
 
   // Form state matching FormFinanceRecord (gloria_finance_front: form_finance_record_state.dart)
   const [date, setDate] = useState<string>(() =>
@@ -97,14 +49,8 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
   const [availabilityAccountId, setAvailabilityAccountId] =
     useState<string>("");
 
-  // Dynamic currency symbol initialized from church session
-  const [symbolFormatMoney, setSymbolFormatMoney] = useState<string>(() => {
-    return church.currency || church.symbolFormatMoney || "R$";
-  });
-
   // Amount state
-  const [amountInput, setAmountInput] = useState<string>("");
-  const [rawAmount, setRawAmount] = useState<number>(0);
+  const [amountDraft, setAmountDraft] = useState<{ formatted: string; amount: number | null; symbol: string } | null>(null);
 
   // Voucher File state (only active when availability account is BANK)
   const [file, setFile] = useState<File | null>(null);
@@ -112,16 +58,11 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
   const [isPreviewModalOpen, setIsPreviewModalOpen] = useState<boolean>(false);
 
   // UI state
+  const submitting = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [validationError, setValidationError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-
-  // One-time initialization on mount
-  useMountEffect(() => {
-    const initialSym = church.currency || church.symbolFormatMoney || "R$";
-    setSymbolFormatMoney(initialSym);
-  });
 
   // Derived: Selected Concept object
   const selectedConcept = useMemo(() => {
@@ -129,7 +70,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
   }, [availableConcepts, financialConceptId]);
 
   // Concept Type: INCOME or OUTGO
-  const conceptType = selectedConcept?.type || "INCOME";
+  const conceptType = selectedConcept?.type;
   const isOutgo = conceptType === "OUTGO";
 
   // Derived: Selected Availability Account object
@@ -137,27 +78,13 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     return validAccounts.find((a) => a.id === availabilityAccountId) || null;
   }, [validAccounts, availabilityAccountId]);
 
-  // Derived: isMovementBank (Strictly check if selected account type is BANK)
-  const isMovementBank = useMemo(() => {
-    if (!selectedAccount) return false;
-    const accType = (selectedAccount.accountType || "").toUpperCase();
-    if (accType === "BANK") return true;
-    if (accType === "CASH" || accType === "WALLET" || accType === "INVESTMENT")
-      return false;
-
-    // Fallback based on name/bank
-    const nameStr = (selectedAccount.name || "").toLowerCase();
-    const bankStr = (selectedAccount.bank || "").toLowerCase();
-    return (
-      bankStr.includes("banco") ||
-      nameStr.includes("banco") ||
-      nameStr.includes("bank") ||
-      bankStr.includes("santander") ||
-      bankStr.includes("itau") ||
-      bankStr.includes("bradesco") ||
-      bankStr.includes("brasil")
-    );
-  }, [selectedAccount]);
+  const isMovementBank = selectedAccount?.accountType === "BANK";
+  const symbolFormatMoney = selectedAccount?.symbol;
+  const currentAmount = amountDraft?.symbol === symbolFormatMoney ? amountDraft : null;
+  const amountInput = currentAmount?.formatted ?? "";
+  const rawAmount = currentAmount?.amount ?? null;
+  const catalogUnavailable = validAccounts.length === 0 || availableConcepts.length === 0 ||
+    (isOutgo && costCenters.length === 0);
 
   // Handler: When user selects a financial concept
   const handleConceptChange = (conceptId: string) => {
@@ -180,42 +107,20 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     setAvailabilityAccountId(accId);
     setValidationError(null);
     const found = validAccounts.find((a) => a.id === accId);
-    if (found) {
-      // Dynamically update currency symbol from the selected account
-      if (found.symbol && found.symbol !== symbolFormatMoney) {
-        setSymbolFormatMoney(found.symbol);
-        // Recalculate formatted input matching precision of new symbol
-        if (amountInput) {
-          const digits = amountInput.replace(/\D/g, "");
-          const reformatted = CurrencyFormatter.formatInput(digits, found.symbol);
-          setAmountInput(reformatted);
-          setRawAmount(CurrencyFormatter.cleanCurrency(reformatted));
-        }
-      }
-
-      // Check if account is not BANK: clear attached voucher file
-      const isBank = (found.accountType || "").toUpperCase() === "BANK";
-      if (!isBank) {
-        setFile(null);
-        setFilePreviewUrl(null);
-      }
+    if (found?.symbol !== symbolFormatMoney) {
+      setAmountDraft(null);
+    }
+    if (found?.accountType !== "BANK") {
+      setFile(null);
+      setFilePreviewUrl(null);
     }
   };
 
-  // Handler: Amount input typing with dynamic format masking matching Dart getInputFormatters
   const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawVal = e.target.value;
-    const digitsOnly = rawVal.replace(/\D/g, "");
-    if (!digitsOnly) {
-      setAmountInput("");
-      setRawAmount(0);
-      return;
-    }
-    const masked = CurrencyFormatter.formatInput(digitsOnly, symbolFormatMoney);
-    const numeric = CurrencyFormatter.cleanCurrency(masked);
-    setAmountInput(masked);
-    setRawAmount(numeric);
-    setValidationError(null);
+    if (!symbolFormatMoney) return;
+    const { formatted, amount } = manualRecordAmountInput(e.target.value, symbolFormatMoney);
+    setAmountDraft({ formatted, amount, symbol: symbolFormatMoney });
+    setValidationError(amount === null && formatted ? t.addRecord.errAmountPositive : null);
   };
 
   // File selection handlers
@@ -258,61 +163,64 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     setCostCenterId("");
     setDescription("");
     setAvailabilityAccountId("");
-    setAmountInput("");
-    setRawAmount(0);
+    setAmountDraft(null);
     setFile(null);
     setFilePreviewUrl(null);
     setValidationError(null);
     setSuccessMessage(null);
+    submitting.current = false;
     setIsSubmitting(false);
+  };
+
+  const closeIfIdle = () => {
+    if (submitting.current) return;
+    resetForm();
+    onClose();
   };
 
   // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setValidationError(null);
+    if (catalogUnavailable || submitting.current) return;
 
     // 1. Validation matching FormFinancialRecordValidator (gloria_finance_front)
-    if (!date) {
+    if (!isManualRecordDate(date)) {
       setValidationError(t.addRecord.errDateRequired);
       return;
     }
 
-    if (!financialConceptId) {
+    if (!selectedConcept) {
       setValidationError(t.addRecord.errConceptRequired);
       return;
     }
 
-    if (!availabilityAccountId) {
+    if (!selectedAccount) {
       setValidationError(t.addRecord.errAccountRequired);
       return;
     }
 
-    if (rawAmount <= 0) {
+    if (rawAmount === null || rawAmount <= 0) {
       setValidationError(t.addRecord.errAmountPositive);
       return;
     }
 
-    if (!description.trim()) {
-      setValidationError(t.addRecord.errDescriptionRequired);
+    if (isOutgo && !costCenters.some((center) => center.id === costCenterId)) {
+      setValidationError(t.addRecord.errCostCenterRequired);
       return;
     }
 
+    submitting.current = true;
     try {
       setIsSubmitting(true);
-      const payload: CreateRecordSubmitPayload = {
-        type: isOutgo ? "expense" : "income",
-        concept: description.trim(),
-        category: isOutgo ? "operational" : "tithes",
+      const payload: CreateFinancialRecordDto = {
         amount: rawAmount,
-        date: date,
-        accountId: availabilityAccountId,
-        costCenterId: isOutgo && costCenterId ? costCenterId : undefined,
-        financialConceptId: financialConceptId,
-        paymentMethod: isMovementBank ? "transfer" : "cash",
-        hasAttachment: Boolean(file),
-        rawFile: file,
-        status: "CLEARED",
+        date,
+        financialConceptId,
+        availabilityAccountId,
+        costCenterId: isOutgo ? costCenterId : undefined,
+        description: description.trim() || undefined,
+        file: isMovementBank ? file ?? undefined : undefined,
       };
 
       await onSave(payload);
@@ -322,9 +230,9 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
         onClose();
       }, 700);
     } catch (err: any) {
-      console.error("[AddRecordModal] Error saving record:", err);
-      const errMsg = err?.message || t.addRecord.errGenericSave;
+      const errMsg = err?.message === "AUTH_REQUIRED" ? t.addRecord.errGenericSave : err?.message || t.addRecord.errGenericSave;
       setValidationError(errMsg);
+      submitting.current = false;
       setIsSubmitting(false);
     }
   };
@@ -335,29 +243,24 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
     <>
       <Modal
         isOpen={isOpen}
-        onClose={() => {
-          resetForm();
-          onClose();
-        }}
+        onClose={closeIfIdle}
+        closeOnEsc={!isSubmitting}
         size="lg"
       >
         <Modal.Header
           title={t.addRecord.title}
           subtitle={church.name || "Gloria Finance ERP"}
           icon={<FileSpreadsheet className="w-5 h-5" />}
-          onClose={() => {
-            resetForm();
-            onClose();
-          }}
+          onClose={isSubmitting ? undefined : closeIfIdle}
         />
 
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
           <Modal.Body className="space-y-4">
             {/* Feedback Banners */}
-            {validationError && (
+            {(validationError || catalogUnavailable) && (
               <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/50 flex items-start gap-2.5 text-rose-700 dark:text-rose-300 animate-shake">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span className="font-medium text-xs">{validationError}</span>
+                <span className="font-medium text-xs">{validationError || t.addRecord.errCatalogUnavailable}</span>
               </div>
             )}
 
@@ -387,6 +290,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
                 <FinancialConceptSelect
                   required
                   concepts={availableConcepts}
+                  autoFetch={false}
                   value={financialConceptId}
                   onChange={handleConceptChange}
                   placeholder={t.addRecord.conceptPlaceholder}
@@ -398,16 +302,17 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
             {/* Row 2: Cost Center (Visible ONLY when selected concept type is OUTGO) */}
             {isOutgo && (
               <div className="animate-fade-in">
-                <FormField label={t.addRecord.costCenter}>
+                <FormField label={t.addRecord.costCenter} required>
                   <Select
                     leftIcon={<Building2 className="w-3.5 h-3.5 text-[#462371] dark:text-purple-400" />}
+                    required
                     value={costCenterId}
                     onChange={(e) => setCostCenterId(e.target.value)}
                   >
                     <option value="">{t.addRecord.selectCostCenter}</option>
                     {costCenters.map((cc) => (
                       <option key={cc.id} value={cc.id}>
-                        {cc.name} {cc.code ? `(${cc.code})` : ""}
+                        {cc.name}
                       </option>
                     ))}
                   </Select>
@@ -416,10 +321,9 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
             )}
 
             {/* Row 3: Description */}
-            <FormField label={t.addRecord.description} required>
+            <FormField label={t.addRecord.description}>
               <Input
                 type="text"
-                required
                 value={description}
                 onChange={(e) => {
                   setDescription(e.target.value);
@@ -434,7 +338,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
               <FormField
                 label={t.addRecord.account}
                 required
-                tooltip={selectedAccount?.accountType || "BANK"}
+                tooltip={selectedAccount?.accountType}
               >
                 <Select
                   required
@@ -455,15 +359,16 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
                 <Input
                   type="text"
                   required
+                  disabled={!symbolFormatMoney}
                   inputMode="numeric"
                   value={amountInput}
                   onChange={handleAmountChange}
-                  placeholder={CurrencyFormatter.getPlaceholder(symbolFormatMoney)}
-                  leftIcon={
+                  placeholder={symbolFormatMoney ? CurrencyFormatter.getPlaceholder(symbolFormatMoney) : undefined}
+                  leftIcon={symbolFormatMoney && (
                     <span className="font-bold font-mono text-xs text-[#462371] dark:text-purple-400">
                       {symbolFormatMoney}
                     </span>
-                  }
+                  )}
                   className="font-mono font-bold text-right"
                 />
               </FormField>
@@ -486,10 +391,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
               variant="outline"
               size="md"
               disabled={isSubmitting}
-              onClick={() => {
-                resetForm();
-                onClose();
-              }}
+              onClick={closeIfIdle}
             >
               {t.common.cancel}
             </Button>
@@ -498,6 +400,7 @@ export const AddRecordModal: React.FC<AddRecordModalProps> = ({
               variant="primary"
               size="md"
               isLoading={isSubmitting}
+              disabled={catalogUnavailable || rawAmount === null}
             >
               {t.addRecord.save}
             </Button>

@@ -302,6 +302,54 @@ export class CurrencyFormatter {
   }
 }
 
+// Number's shortest round-trippable decimal, without exponent notation.
+export function decimalNumberLiteral(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) throw new Error("INVALID_AMOUNT");
+  const [mantissa, exponent] = String(value).split("e");
+  if (exponent === undefined) return mantissa;
+  const [whole, fraction = ""] = mantissa.split(".");
+  const digits = whole + fraction;
+  const position = whole.length + Number(exponent);
+  if (position <= 0) return "0." + "0".repeat(-position) + digits;
+  if (position >= digits.length) return digits + "0".repeat(position - digits.length);
+  return digits.slice(0, position) + "." + digits.slice(position);
+}
+
+// Only the known API currency symbols and existing explicit fiat aliases.
+export function isManualRecordCurrency(symbol: unknown): symbol is string {
+  return typeof symbol === "string" &&
+    (CurrencyFormatter.fiatCurrencySymbols.includes(symbol) || ["g", "S", "₿"].includes(symbol));
+}
+
+export function manualRecordAmountInput(value: string, symbol: string): {
+  formatted: string;
+  amount: number | null;
+} {
+  if (!isManualRecordCurrency(symbol) || /[^\d.,]/.test(value)) return { formatted: value, amount: null };
+  const digits = value.replace(/\D/g, "");
+  if (!digits) return { formatted: "", amount: null };
+  const scale = CurrencyFormatter.getPlaceholder(symbol).split(/[.,]/)[1].length;
+  const padded = digits.padStart(scale + 1, "0");
+  const whole = padded.slice(0, -scale).replace(/^0+(?=\d)/, "");
+  const fraction = padded.slice(-scale).replace(/0+$/, "");
+  const exact = whole + (fraction ? "." + fraction : "");
+  // Reject precision loss before displaying a rounded mask.
+  const amount = Number(exact);
+  if (!Number.isFinite(amount) || amount <= 0 || decimalNumberLiteral(amount) !== exact) {
+    return { formatted: value, amount: null };
+  }
+  const formatted = CurrencyFormatter.formatInput(digits, symbol);
+  return CurrencyFormatter.cleanCurrency(formatted, symbol) === amount
+    ? { formatted, amount }
+    : { formatted: value, amount: null };
+}
+
+export function isManualRecordDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith("0000")) return false;
+  const date = new Date(value + "T00:00:00.000Z");
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 // Backward-compatible exports
 export const FIAT_CURRENCY_SYMBOLS = CurrencyFormatter.fiatCurrencySymbols;
 

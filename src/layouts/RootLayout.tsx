@@ -9,21 +9,18 @@ import { useAuthStore } from '../store/useAuthStore';
 import { useMountEffect } from '../hooks/use-mount-effect';
 import {
   useCreateFinancialRecordMutation,
-  useFinancialConceptsQuery,
+  useManualFinancialConceptsQuery,
   useCostCentersQuery,
 } from '../hooks/useFinancialRecordsApiQueries';
 import { useDashboardAvailabilityAccountsQuery } from '../hooks/useDashboardApiQueries';
-import { BankAccount, FinancialConcept, CostCenter } from '../types/gloria';
-import { resolveCurrencySymbol } from '../lib/formatters';
+import { BankAccount } from '../types/gloria';
+import { isManualRecordCurrency, resolveCurrencySymbol } from '../lib/formatters';
 
 export const RootLayout: React.FC = () => {
   const isDarkMode = useGloriaStore((s) => s.isDarkMode);
   const church = useGloriaStore((s) => s.church);
   const localAccounts = useGloriaStore((s) => s.accounts);
   const records = useGloriaStore((s) => s.records);
-  const members = useGloriaStore((s) => s.members);
-  const localConcepts = useGloriaStore((s) => s.concepts);
-  const localCostCenters = useGloriaStore((s) => s.costCenters);
 
   // Authenticated Session Store Context
   const sessionChurch = useAuthStore((s) => s.churchSession);
@@ -63,41 +60,27 @@ export const RootLayout: React.FC = () => {
     }));
   }, [rawApiAccounts, localAccounts]);
 
-  // Real Financial Concepts from Gloria Finance API
-  const { data: rawApiConcepts = [] } = useFinancialConceptsQuery();
-  const concepts: FinancialConcept[] = React.useMemo(() => {
-    if (rawApiConcepts.length === 0) return localConcepts;
-    return rawApiConcepts.map((c: any) => ({
-      id: c.financialConceptId || c.id,
-      name: c.name || 'Concepto',
-      description: c.description || c.name || '',
-      code: c.code || '',
-      type: c.type || 'INCOME',
-      statementCategory: c.statementCategory || 'OTHER',
-      active: c.active !== false,
-      affectsCashFlow: c.affectsCashFlow ?? true,
-      affectsResult: c.affectsResult ?? true,
-      affectsBalance: c.affectsBalance ?? true,
-      isOperational: c.isOperational ?? true,
-    }));
-  }, [rawApiConcepts, localConcepts]);
-
-  // Real Cost Centers from Gloria Finance API
-  const { data: rawApiCostCenters = [] } = useCostCentersQuery();
-  const costCenters: CostCenter[] = React.useMemo(() => {
-    if (rawApiCostCenters.length === 0) return localCostCenters;
-    return rawApiCostCenters.map((cc: any) => ({
-      id: cc.costCenterId || cc.id,
-      name: cc.name || 'Centro de Costo',
-      description: cc.description || '',
-      code: cc.code || '',
-      leader: cc.leader || '',
-      budget: cc.budget || 0,
-      spent: cc.spent || 0,
-      color: '#462371',
-      active: true,
-    }));
-  }, [rawApiCostCenters, localCostCenters]);
+  // The manual form only accepts real, active catalog entries for the authenticated church.
+  const churchId = sessionChurch?.churchId;
+  const manualAccounts = rawApiAccounts.filter((account) =>
+    churchId && account?.churchId === churchId && account.active === true &&
+    typeof account.availabilityAccountId === 'string' && account.availabilityAccountId.length > 0 &&
+    account.availabilityAccountId.trim() === account.availabilityAccountId &&
+    typeof account.accountName === 'string' && account.accountName.trim().length > 0 &&
+    isManualRecordCurrency(account.symbol) &&
+    ['BANK', 'CASH', 'WALLET'].includes(account.accountType)
+  ).map((account) => ({
+    id: account.availabilityAccountId, name: account.accountName,
+    accountType: account.accountType, symbol: account.symbol,
+  }));
+  const conceptsQuery = useManualFinancialConceptsQuery();
+  const costCentersQuery = useCostCentersQuery();
+  const costCenters = (costCentersQuery.isError ? [] : costCentersQuery.data ?? []).filter((center) =>
+    churchId && center?.churchId === churchId && center.active === true &&
+    typeof center.costCenterId === 'string' && center.costCenterId.length > 0 &&
+    center.costCenterId.trim() === center.costCenterId &&
+    typeof center.name === 'string' && center.name.trim().length > 0
+  ).map((center) => ({ id: center.costCenterId, name: center.name }));
 
   // Sync dark mode class once on mount
   useMountEffect(() => {
@@ -137,16 +120,11 @@ export const RootLayout: React.FC = () => {
       <AddRecordModal
         isOpen={isAddRecordOpen}
         onClose={closeAddRecord}
-        accounts={accounts}
+        accounts={manualAccounts}
         church={effectiveChurch}
-        concepts={concepts}
+        concepts={conceptsQuery.isError ? [] : conceptsQuery.data ?? []}
         costCenters={costCenters}
-        onSave={async (payload) => {
-          await createRecordApiAsync({
-            ...payload,
-            status: 'confirmed',
-          });
-        }}
+        onSave={createRecordApiAsync}
       />
 
       {/* Global Gloria AI Assistant Modal */}

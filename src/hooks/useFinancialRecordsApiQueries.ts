@@ -258,56 +258,81 @@ export function useFinancialRecordsQuery(
 /**
  * Hook to query available financial concepts (GET /api/v1/finance/configuration/financial-concepts/{churchId})
  */
-export function useFinancialConceptsQuery(
-  filters: FilterFinancialConceptRequest = {}
-) {
+function financialConceptsQueryOptions(churchId: string, token: string | null, filters: FilterFinancialConceptRequest) {
+  return {
+    queryKey: ["financialConcepts", churchId, token, filters],
+    queryFn: async () => {
+      if (!token || !churchId) return [];
+      const list = await DashboardApiService.getFinancialConcepts(churchId, filters);
+      if (!Array.isArray(list)) {
+        throw new Error("La respuesta de conceptos financieros no es válida.");
+      }
+      return list;
+    },
+    enabled: Boolean(token && churchId),
+    staleTime: 1000 * 60 * 5,
+  };
+}
+
+export function useFinancialConceptsQuery(filters: FilterFinancialConceptRequest = {}) {
   const church = useGloriaStore((s) => s.church);
   const token = useAuthStore((s) => s.token);
   const sessionChurchId = useAuthStore((s) => s.churchSession?.churchId);
   const churchId = sessionChurchId || church?.id || "";
 
-  return useQuery<FinancialConcept[]>({
-    queryKey: ["financialConcepts", churchId, token, filters],
-    queryFn: async () => {
-      if (token && churchId) {
-        const list = await DashboardApiService.getFinancialConcepts(churchId, filters);
-        if (!Array.isArray(list)) {
-          throw new Error("La respuesta de conceptos financieros no es válida.");
-        }
-        return list.map((c: any) => ({
-          id: c.financialConceptId || c.id || c.aggregateId,
-          name: c.name || c.description || "Concepto",
-          description: c.description || "",
-          code: c.code || "",
-          pix: c.pix && typeof c.pix === "object"
-            ? {
-                pixQrCodeId: c.pix.pixQrCodeId,
-                copyPaste: c.pix.copyPaste,
-                encodedImage: c.pix.encodedImage,
-              }
-            : null,
-          type: (c.type === "OUTGO" || c.type === "expense"
-            ? "OUTGO"
-            : c.type === "PURCHASE"
-              ? "PURCHASE"
-              : c.type === "REVERSAL"
-                ? "REVERSAL"
-              : c.type === "TRANSFER"
-                ? "TRANSFER"
-                : "INCOME") as "INCOME" | "OUTGO" | "PURCHASE" | "REVERSAL" | "TRANSFER",
-          statementCategory: c.statementCategory || "OTHER",
-          costCenterId: c.costCenterId,
-          active: c.active !== false,
-          affectsCashFlow: c.affectsCashFlow ?? false,
-          affectsResult: c.affectsResult ?? false,
-          affectsBalance: c.affectsBalance ?? false,
-          isOperational: c.isOperational ?? false,
-        }));
-      }
-      return [];
-    },
-    enabled: Boolean(token && churchId),
-    staleTime: 1000 * 60 * 5,
+  return useQuery({
+    ...financialConceptsQueryOptions(churchId, token, filters),
+    select: (list): FinancialConcept[] => list.map((c: any) => ({
+      id: c.financialConceptId || c.id || c.aggregateId,
+      name: c.name || c.description || "Concepto",
+      description: c.description || "",
+      code: c.code || "",
+      pix: c.pix && typeof c.pix === "object"
+        ? {
+            pixQrCodeId: c.pix.pixQrCodeId,
+            copyPaste: c.pix.copyPaste,
+            encodedImage: c.pix.encodedImage,
+          }
+        : null,
+      type: (c.type === "OUTGO" || c.type === "expense"
+        ? "OUTGO"
+        : c.type === "PURCHASE"
+          ? "PURCHASE"
+          : c.type === "REVERSAL"
+            ? "REVERSAL"
+          : c.type === "TRANSFER"
+            ? "TRANSFER"
+            : "INCOME") as "INCOME" | "OUTGO" | "PURCHASE" | "REVERSAL" | "TRANSFER",
+      statementCategory: c.statementCategory || "OTHER",
+      costCenterId: c.costCenterId,
+      active: c.active !== false,
+      affectsCashFlow: c.affectsCashFlow ?? false,
+      affectsResult: c.affectsResult ?? false,
+      affectsBalance: c.affectsBalance ?? false,
+      isOperational: c.isOperational ?? false,
+    })),
+  });
+}
+
+export function selectManualFinancialConcepts(list: unknown[], churchId: string) {
+  return list.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const concept = entry as Record<string, unknown>;
+    const { financialConceptId, name, type, description } = concept;
+    if (!churchId || concept.churchId !== churchId || concept.active !== true ||
+        typeof financialConceptId !== "string" || !financialConceptId || financialConceptId.trim() !== financialConceptId ||
+        typeof name !== "string" || !name.trim() ||
+        (type !== "INCOME" && type !== "OUTGO" && type !== "REVERSAL")) return [];
+    return [{ id: financialConceptId, name, type, description: typeof description === "string" ? description : undefined }];
+  });
+}
+
+export function useManualFinancialConceptsQuery() {
+  const token = useAuthStore((s) => s.token);
+  const churchId = useAuthStore((s) => s.churchSession?.churchId) || "";
+  return useQuery({
+    ...financialConceptsQueryOptions(churchId, token, {}),
+    select: (list) => selectManualFinancialConcepts(list, churchId),
   });
 }
 
@@ -394,101 +419,11 @@ export function useCreateCostCenterMutation() {
 /**
  * Hook to register new financial entry in API (POST /api/v1/finance/financial-record)
  */
-export interface CreateRecordPayload extends Omit<FinancialRecord, "id"> {
-  rawFile?: File | null;
-}
-
 export function useCreateFinancialRecordMutation() {
   const queryClient = useQueryClient();
-  const saveLocalRecord = useGloriaStore((s) => s.saveRecord);
-  const church = useGloriaStore((s) => s.church);
-  const currentUser = useAuthStore((s) => s.currentUser);
-  const token = useAuthStore((s) => s.token);
-  const sessionChurchId = useAuthStore((s) => s.churchSession?.churchId);
 
   return useMutation({
-    mutationFn: async (recordPayload: CreateRecordPayload) => {
-      saveLocalRecord(recordPayload);
-
-      if (token) {
-        try {
-          const apiMovementType =
-            recordPayload.type === "expense"
-              ? "OUTGO"
-              : recordPayload.type === "transfer"
-                ? "TRANSFER"
-                : "INCOME";
-
-          const churchId = sessionChurchId || church?.id || "";
-          const availabilityAccountId = recordPayload.accountId;
-          const financialConceptId = recordPayload.financialConceptId || "";
-          // Ensure YYYY-MM-DD date format matching convertDateFormat in Flutter
-          const dateStr = recordPayload.date
-            ? recordPayload.date.slice(0, 10)
-            : new Date().toISOString().slice(0, 10);
-
-          // If a file is uploaded, use FormData matching Flutter FinanceRecordService.sendSaveFinanceRecord
-          if (recordPayload.rawFile) {
-            const formData = new FormData();
-            formData.append("amount", String(recordPayload.amount));
-            formData.append("date", dateStr);
-            formData.append("financialConceptId", financialConceptId);
-            formData.append("availabilityAccountId", availabilityAccountId);
-            formData.append("description", recordPayload.concept);
-            if (recordPayload.costCenterId) {
-              formData.append("costCenterId", recordPayload.costCenterId);
-            }
-            if (churchId) {
-              formData.append("churchId", churchId);
-            }
-            formData.append("file", recordPayload.rawFile);
-            return await FinancialRecordsApiService.createRecord(formData);
-          }
-
-          // Standard JSON payload
-          const dto: CreateFinancialRecordDto = {
-            churchId,
-            amount: recordPayload.amount,
-            date: dateStr,
-            description: recordPayload.concept,
-            financialConceptId,
-            availabilityAccountId,
-            costCenterId: recordPayload.costCenterId || undefined,
-            source: "MANUAL",
-            status: "CLEARED",
-            createdBy: currentUser?.email || "admin@gloriafinance.com.br",
-            voucher: recordPayload.voucher,
-            bankingOperation: {
-              churchId,
-              amount: recordPayload.amount,
-              description: recordPayload.concept,
-              date: dateStr,
-              financialRecordType: apiMovementType,
-              source: "MANUAL",
-              status: "CLEARED",
-              financialConcept: {
-                id: financialConceptId,
-                name: recordPayload.concept,
-              },
-              availabilityAccount: {
-                id: availabilityAccountId,
-              },
-              createdBy: currentUser?.email || "admin@gloriafinance.com.br",
-              voucher: recordPayload.voucher,
-            },
-          };
-
-          return await FinancialRecordsApiService.createRecord(dto);
-        } catch (err: any) {
-          console.warn(
-            "[FinancialRecords API] Error al registrar asiento en API remota:",
-            err,
-          );
-          throw err;
-        }
-      }
-      return { message: "Guardado" };
-    },
+    mutationFn: (payload: CreateFinancialRecordDto) => FinancialRecordsApiService.createRecord(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["financialRecords"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
