@@ -291,7 +291,19 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
   };
 
   return (
-    <aside
+    <>
+      {!isSidebarCollapsed && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          aria-label={t.sidebar.collapseSidebar}
+          title={t.sidebar.collapseSidebar}
+          onClick={toggleSidebar}
+          className="md:hidden fixed inset-0 z-20 rounded-none p-0 bg-slate-950/30 hover:bg-slate-950/30"
+        />
+      )}
+      <aside
       className={`${
         isSidebarCollapsed
           ? "w-20 max-md:hidden"
@@ -560,5 +572,6 @@ export const Sidebar: React.FC<SidebarProps> = (props) => {
         </div>
       )}
     </aside>
+    </>
   );
 };
