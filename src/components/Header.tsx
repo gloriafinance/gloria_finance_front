@@ -269,7 +269,7 @@ export const Header: React.FC<HeaderProps> = ({
           </Button>
 
           {/* Notifications */}
-          <div className="relative">
+          <div className="sm:relative">
             <Button
               type="button"
               variant="ghost"
@@ -287,7 +287,7 @@ export const Header: React.FC<HeaderProps> = ({
             </Button>
 
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs z-50 animate-fade-in">
+              <div className="absolute left-4 right-4 top-full mt-2 ml-auto max-w-80 sm:left-auto sm:right-0 sm:top-auto sm:w-80 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2 text-xs z-50 animate-fade-in">
                 <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
                   <span className="font-bold text-slate-900 dark:text-white">
                     {t.header.alertsTitle}
@@ -350,6 +350,8 @@ export const Header: React.FC<HeaderProps> = ({
               size="sm"
               icon={<Plus className="w-4 h-4 stroke-[3]" />}
               onClick={() => handleOpenAddRecord()}
+              title={t.common.newRecord}
+              aria-label={t.common.newRecord}
             >
               <span className="hidden sm:inline">{t.common.newRecord}</span>
             </Button>
