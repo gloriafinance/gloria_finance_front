@@ -106,7 +106,7 @@ export const RootLayout: React.FC = () => {
       <Header />
 
       {/* Main Workspace with 100% full-height sidebar and independent scrollable outlet */}
-      <div className="flex flex-1 min-h-0 overflow-hidden">
+      <div className="relative flex flex-1 min-h-0 overflow-hidden">
         {/* Left Navigation Sidebar - 100% height of the remaining viewport */}
         <Sidebar />
 
