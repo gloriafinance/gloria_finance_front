@@ -9,3 +9,11 @@ coverage/
 .aistudio/
 public/assets/
 .idea
+
+# Locally installed agent skills (pinned by scripts/install-agent-skills.sh)
+/.agents/skills/hallmark/
+/.agents/skills/frontend-design/
+/.agents/skills/ponytail/
+/.claude/skills/hallmark
+/.claude/skills/frontend-design
+/.claude/skills/ponytail
