@@ -1,5 +1,16 @@
 # Instrucciones para Agentes — Gloria Finance ERP
 
+## Skills de diseño e ingeniería para agentes
+
+Antes de implementar o revisar código, verifica las skills locales con `bash scripts/install-agent-skills.sh --check`. En un checkout nuevo, si faltan, ejecuta `bash scripts/install-agent-skills.sh` (instala las versiones oficiales fijadas para Codex y Claude Code). Si el entorno no permite la instalación, registra la limitación y usa las skills disponibles; no inventes que se ejecutaron.
+
+- **Ponytail** (`.agents/skills/ponytail/SKILL.md`): obligatorio para tareas de código y revisión. Reutiliza patrones existentes, evita abstracciones/dependencias innecesarias y realiza la modificación completa más pequeña, con pruebas proporcionales al riesgo.
+- **Frontend Design** (`.agents/skills/frontend-design/SKILL.md`) y **Hallmark** (`.agents/skills/hallmark/SKILL.md`): obligatorios en diseño, UX/UI, componentes y revisión visual. Aplica Hallmark al crear UI o realizar una auditoría/rediseño solicitado; en mantenimiento visual pequeño usa únicamente los criterios pertinentes. No rediseñes una interfaz existente sin solicitud expresa. Verifica móvil/escritorio o los tamaños nativos pertinentes con la interfaz real.
+- Las reglas del repositorio, arquitectura, tokens, identidad visual y flujos aprobados prevalecen. No omitas seguridad, accesibilidad, validaciones, pruebas o requisitos para reducir código. No ejecutes hooks, generación externa de imágenes ni descargas de assets externos sin autorización específica; no introduzcas servicios/API de pago, envíos de datos privados ni dependencias de producción por usar estas skills.
+
+Estas herramientas son de desarrollo; sus archivos locales generados se ignoran en Git. No se ejecutan en build ni deploy.
+
+
 Este documento contiene las reglas y directrices obligatorias para cualquier agente de inteligencia artificial o desarrollador que interactúe con el código de **Gloria Finance ERP**.
 
 ---
